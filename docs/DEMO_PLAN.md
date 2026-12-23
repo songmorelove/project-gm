@@ -1,59 +1,33 @@
-# Demo plan — Police Tero application (current)
+# Project GM — current plan and work log
 
-Updated 14 Oct 2026. Target: demo-ready **14 Nov 2026** (buffer to 21 Nov). Owner: WingZab.
-Full plan with demo script: Claude Doc "Project GM — แผนพัฒนาสู่เดโม Police Tero".
-Older roadmap/history: [PROJECT_PM_ROADMAP.md](PROJECT_PM_ROADMAP.md) (historical evidence, not the current queue).
+Updated 23 Dec 2026. This is the one current plan. Owner: WingZab. (The file keeps its old name because the scheduled
+highlight job, AGENTS.md and other notes point to it.)
 
-## What the demo must prove
+## Now
 
-1. A usable **next-opponent report** for Police Tero.
-2. **Try a line-up** from the latest real XI on the tactics board.
-3. **Post-match data arrives by itself**: official Thai League API + PDFs → validated → on screen, with a run log.
+- **Main product: the players network** (หานักเตะ / หาทีม), live on https://projectgmdata.com since 21 Dec 2026. The Thai
+  League data pages stay on the site as the second part. A summary for agents is in [AGENTS.md](../AGENTS.md).
+- **Agent's part: site development only** (owner, 23 Dec 2026). Promotion posts and clips are not the agent's work unless he asks.
+- **Waiting on the owner:** a try of Google sign-in and photo upload on a real phone; a Resend account, before
+  email alerts can send anything.
+- Regular jobs (highlight reading, data updates, usage check): see AGENTS.md.
 
-## Phases
+## Where older material is
 
-| Phase | Dates | Scope | Exit check |
-|---|---|---|---|
-| 0 Setup | 14–17 Oct | GitHub workflow, short docs, one-click scripts, demo mode without login | build + tests green in cloud |
-| 1 Data | 18–27 Oct | `tl-sync` pipeline: official API + PDFs → parsed → validated → published dataset; stats from match reports; Result pending state; Data status page | Tero + next opponent match thaileague.co.th exactly |
-| 2 Polish | 28 Oct–7 Nov | TH/EN switch, opponent key players, one squad table for all clubs, real positions in Tactics, tablet/phone | WingZab runs the 7-scene script without a stumble |
-| 3 Rehearse | 8–14 Nov | Corner Report 3D teaser (one real corner), 90-day plan page, final data refresh, 2-min clip | ready to visit |
-
-## Decisions (14 Oct)
-
-- Demo runs locally on WingZab's laptop; no login in demo mode; no public deploy.
-- Demo data is a **published dataset produced by the pipeline** (files in the repo), so the demo works offline and
-  needs no database login. Supabase sync of the same dataset is optional and only via `update-data.bat`.
-- Owner running `update-data.bat` = approval to write to the **validation** Supabase project only.
-- Data scope: T2 2026/27 first; code is competition/season-agnostic for T1/T3/FA Cup/League Cup later.
-
-## Official source (verified 14 Oct from the browser)
-
-Base `https://competition.tl.prod.c0d1um.io/thaileague/api/` (public JSON, used by thaileague.co.th):
-
-| Endpoint | Gives |
-|---|---|
-| `tournament-public/?latest_activated_season=True&show_in_public_website=True` | competitions + ids (T2 2026/27 = 226) |
-| `match-day-match-public/?tournament=<id>&only_valid_match=true&page=<n>` (+`match_status=results`) | fixtures/results, scores, venue, matchday, `is_ca_approve` |
-| `stage-standing-public/dashboard/?tournament=<id>` | standings + last results |
-| `player-public/top_scorers/?tournament=<id>` | official goals per person (TH + EN names, `person_id`) |
-| `exports-competition-match/?match_id=<id>&type=start_list_public\|match_summary_public&is_thai_language=<bool>&tournament=<id>` | `{pdf_url}` for starting list / match report PDF |
-| `tournament-team-dropdown-public/?tournament=<id>` | teams (ids, TH/EN names, logos) |
-| `player-public/all_players_search/?tournament=<id>&tournament_team=<team>` | squad + official season stats per player (apps, starts, minutes, goals, assists, cards); past seasons list only players still at the club |
-| `tournament-public/?show_in_public_website=True` (all pages) | every season's competitions (2025/26: 207, 208, 209, 213, 214) |
-
-The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine.
-
-## Known pre-existing test failures (baseline 14 Oct, 1134 tests)
-
-- 20 historical 2025/26 pipeline tests: `REVIEWED_INPUT_BYTES_DRIFT` — input JSON was hashed with Windows CRLF bytes;
-  Git normalised to LF on commit. Not a product bug.
-- `CLI migration and rollback working files are LF-stable` — same line-ending cause.
-- `server fixture contracts remain loaded…` (eng008) — stale regex vs current `project-gm-client.tsx`.
+- Log entries of 14 Oct – 22 Nov 2026, the plan for the November demo and the notes on the official Thai League API:
+  [the archived log](archive/2026-12-23/DEMO_PLAN_2026-10-14_TO_2026-11-22.md). Search both files for how something was done.
+- Tests that already fail: `tests/known-failures.json`.
+- When this file grows past about 150 KB, move entries older than a month to a new dated folder in `docs/archive/`.
 
 ## Status log
 
-- 23 Dec (owner: "คุณทำเว็บให้พรา้อมก่อนเดี่ยวผมไปหาทุนมาทำโฆษนาครับ") — **More visitors on the free plans before ads. On dev.**
+- 23 Dec (owner: "จัดการเคลียล์ของที่ไม่จำเป็นออกครับ แต่อย่าให้งานลดประสิทธิภาพนะครับ") — **Documents tidied; no site code, data or tests touched. LIVE 23 Dec** (PR 1; owner chose "เข้า dev และขึ้น live" on the decision card).
+  README, docs/README and STACK_HANDOFF now name this file as the one current plan (they still pointed to PROJECT_PM_ROADMAP); AGENTS.md
+  describes the players network; log entries before 23 Nov and 72 old ENG/PIPE/UX notes moved to `docs/archive/2026-12-23/` with their links
+  rewritten. Eight ENG/PIPE notes that code, scripts or data files name stayed in place, as did the UX picture folders. Nothing was deleted.
+  Checks: scripts/check-docs.mjs (4 errors before, 2 after: UX_RECON was never committed), tests/check-docs.test.mjs, every old line found again
+  after the move, and a rehearsal of the highlight job's merge from live into dev.
+- 23 Dec (owner: "คุณทำเว็บให้พรา้อมก่อนเดี่ยวผมไปหาทุนมาทำโฆษนาครับ") — **More visitors on the free plans before ads. LIVE 23 Dec ~06:08** (merge 9ff26da, he chose "ขึ้น live" on the decision card; the email alerts went up with it, off until RESEND_API_KEY is set).
   Measured on a local copy (300 profiles, 60 teams, a stand-in store that counts commands; five network pages on a phone):
   a guest used 113 store commands, 1 MB from the store and 77 requests; now 5 commands (26 for the first visitor of a new
   server copy), about 0 MB and 31 requests. Signed in, seven pages: 180 commands and 104 requests, now 31 and 50.
@@ -92,7 +66,6 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   Found besides: years were a mix of พ.ศ. and ค.ศ., now พ.ศ. on every network page (stored as ค.ศ., forms take either, `thai-year.ts`); a team's phone and LINE
   are buttons (`contact-links.ts`; LINE official accounts "@…" got a wrong address before); "ส่งเข้ากลุ่ม LINE" on listings and team pages; search knows
   โคราช, กทม., โกล, ปีก, and offers the same words among the teams; "Semi-pro" → "กึ่งอาชีพ", "เครือข่าย" → "คนที่ติดตาม". Privacy policy names the province.
-
 - 22 Dec (owner: "หน้า admin ไม่มีข้อมูลเว็บหาทีมเลยหรอครับ … ต้องมีอะไรบ้างให้เว็บเราพร้อมใช้งาน") — **Back office made ready for the players network. On dev, not live.**
   The live back office worked but looked empty: nobody has signed up yet, and /admin was nearly all Thai league data. Now /admin is the players network:
   what waits (reports, blue ticks, held listings, feedback), sign-ups today/7 days/all, who came and how far they got, what is new, and whether the host is
@@ -101,7 +74,6 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   Usage has names for the network's pages (day summaries v 3; the last 30 days are made again by themselves), the morning summary has a network line,
   Members shows each member's profile and team pages, and every network page has "แจ้งปัญหา / เสนอแนะ" at the bottom.
   Checked on a local run with made-up members and a stand-in push service. Known before this: youth-league "a U-21 club page reads its two official records" fails on the data.
-
 - 22 Dec (owner: "อะเคครับผม QC ครั้งใหญ่ทีครับ") — **Full QC of the players network before promotion; 13 bugs fixed. LIVE 22 Dec** (merge aa5f6a5, with the account menu and the back office below; owner chose "ขึ้น live ทั้งหมด").
   Fixed: a level a player only *wants* was shown as the level they play at (a 12-year-old read "ไทยลีก 3"; now "อยากเล่น ไทยลีก 3");
   /find-team had a React hydration error for everyone; posts, comments and team player lists kept hidden or banned players (links to a 404);
@@ -131,6 +103,211 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   `me-editor`, /feed /people /teams /o /jobs pages. Checks: tsc, next build, network and seeking tests, screens at 390 and 1366 px.
 - 21 Dec (owner: "จัดไปครับผม ฝากด้วยครับ คุณ dev ให้พร้อมใช้งานได้เลยครับ", on items 1, 2, 3 and 5 of the review before promotion; dev only) — **Ready for links shared in football groups.** (1) **Sign-in from Facebook's / LINE's own browser:** Google refuses it there, so `/api/member/google` sends those visitors to the new `/open-browser` (a button that opens Chrome or Safari, the steps in words, copy link; the page they wanted is kept). (2) **Link previews:** a shared player, team or listing shows its own card (`/p|o|jobs/…/og`; name, position, age, photo when uploaded), the front page and the network's lists show the network's card (`/feed/og`) instead of the Thai League picture; the address changes when the card changes; kept an hour at most. resvg now starts in one place (`application/picture-render.server.ts`), shared with the dream team. (3) **Phone:** "สร้างหน้าทีม" on the feed, หาคน, หางาน and ทีม, where the side columns are hidden. (4) **Report button on /p/<handle>**, same route and back office list as before. Files: `application/in-app-browser.ts`, `application/players-network-picture*.ts`, `app/open-browser/`, `app/copy-link.tsx`, `app/network-report.tsx`, the pages and their CSS, `next.config.mjs`. Checks: tsc, vinext and next builds; local run at 375 and 1280 with Facebook/LINE user agents, a test profile and a real report; `tests/players-network-promo.test.mjs`; no new test failures from this change. Not tried: the real Facebook and LINE apps on a phone.
 - 21 Dec (19:40–, scheduled job, data only) — **Highlights of 14–20 Dec read** (T1 19–20 Dec, T2 19–20 Dec): 13 matches with goals, 43 goals — T1 6 / 18, T2 7 / 25, T3 0 (none waiting in the official data); plus four 0-0 matches for their line-up graphic (T1 Sisaket United–Sukhothai 19 Dec; T2 Police Tero–Chiang Mai United 14 Dec, Mahasarakham–Pattaya United 19 Dec, PT Satun–Chainat Hornbill 20 Dec). Assists known 18, no assist 20 (7 penalties, 2 own goals, 5 after a save or block, 2 solo, 2 off an opponent, 2 flicked on), passer left open 5 (Rayong 45+4′, Buriram 89′, Chonburi–Ayutthaya 72′, Muangthong 15′, Chanthaburi 62′). Videos: 16 on Thai League Official; Chanthaburi–Korat (5-1) is not on the league channel, so the AIS PLAY upload was used (`publisher` AIS PLAY); highlight lists and the 0-0 list updated. Read from the commentary only (Thai auto-captions); frames checked only for the formation graphics. Police Tero: 2-2 v Phrae (20 Dec; own goal by #3 Jeferson 15′, then Valdo 45+2′ and #31 51′, Phrae level at 87′) and 0-0 v Chiang Mai United (14 Dec; 4-2-3-1 v 4-4-2). Formation graphics: all 8 sides match the official XI; Mahasarakham drawn as labelled 2-4-4. Tests: 2,026 tests, 24 failures — the 20 known plus 4 that fail on live before this run's data too (`tests/migration-discovery.test.mjs` LF check, `tests/rendered-html.test.mjs`, `tests/ui-components.test.mjs`, and `tests/usage-scale.test.mjs` back-office members check — checked on a clean copy of live); typecheck clean.
+- 21 Dec 2026 (dev check for real, owner: "งาน dev พร้อมแล้วจริงๆหรอครับผม" / "คุณลองให้ทีครับผม"). On the deployed dev site, in
+  the owner's Chrome: made a test profile, uploaded a photo (stored in Blob, shown on /me, /p and หาคน), opened the
+  contact in place, searched it, posted to the feed, made a บอลเดินสาย team and a หาผู้เล่นเสริม listing (own-team
+  "สนใจ" correctly blocked); then deleted all of it. Fixes from it: deleting a profile now deletes the posts written as
+  that profile (the test post stayed in the feed linking to a 404); the team-type radios on /o/new no longer make the
+  phone page 44 px too wide; the photo card's success note is green; the feed's left card says "ดูและแก้โปรไฟล์ของฉัน"
+  once you have one. Checks: tsc, next build, players-network + seeking tests (23), phone 390 px overflow check of 9 pages.
+- 21 Dec 2026: owner "คุณทำให้ไม่ได้หรอครับบบ" → Claude created the Vercel Blob store **gm-photos** (Public, iad1, with a
+  read-write token env var) in project-gm through the owner's Chrome; Vercel connected it to Production and Preview.
+  This deploy picks up BLOB_STORE_ID / BLOB_READ_WRITE_TOKEN so photo upload on /me works on dev.
+- 21 Dec 2026 LIVE: owner "ขึ้น live" → contact in place, ภาค filter, real data only on live (merge 765a8310).
+  Then on dev, owner "เปิดข้อ 2 ให้ผมได้เลยครับ" = real profile photos. /me gets a photo card (app/me-photo.tsx): the
+  browser centre-crops to a 480 px JPEG (~50 KB, strips location data), POST /api/network/photo stores it in Vercel Blob
+  (public store; @vercel/blob; application/players-network-photo.server.ts) and its address in gm:net:<space>:photos.
+  Checks the real file type from its bytes, 1.5 MB cap, 20 changes an hour, own profile only; DELETE removes it; deleting
+  the profile deletes the file. Photos show on the profile, หาคน, เครือข่าย and the feed. Needs a Blob store connected to the project (BLOB_STORE_ID with Vercel OIDC, the dashboard default, or BLOB_READ_WRITE_TOKEN):
+  until the owner connects a Blob store in Vercel the card says "ใส่รูปโปรไฟล์ได้เร็วๆ นี้" and the API answers "storage".
+  Checks: tsc, next build, local run (profile GET → photoReady false, POST → storage 503).
+- 21 Dec 2026 (live shows real people only; samples stay on dev). Owner: "ดีขึ้นครับผม ที่ prd ทำว่างๆไว้นะครับ ยึดตามจริง".
+  The old sample profiles, posts and listings (players-network-demo.ts, DEMO_LISTINGS) now show only where simEnabled()
+  (dev deploy / NETWORK_SIM=1), like the 1,000-user crowd. On live an empty feed, หาคน and หางาน say so and invite the
+  first post, profile or team listing; /p/demo-* and /p/sim-* are 404 there. Checks: tsc, next build, players-network +
+  seeking tests (23), a local run without the dev switch (no "ตัวอย่าง" anywhere on /feed, /people, /jobs).
+- 21 Dec 2026 (dev only: a made-up crowd of 1,000 users so the site feels lived in). Owner: "ผมดูแล้วก็ยังงงๆครับ
+  คุณทำให้สมจริงทีครับ เจนภาพมาใส่เลยครับผม ให้ผมรู้สึกเหมือนใช้งานจริงและเว็บมีผู้ใช้ 1000 คนครับ"; asked where, he
+  chose "มีแค่บน dev พอ". application/players-network-sim.ts makes, from a fixed seed, 1,000 player profiles (kids with
+  parents, students, uni, เดินสาย, semi-pro, T1-3, a few foreigners and women; province + ภาค), 70 teams of all 7 kinds,
+  ~120 open listings dated from today, and a 160-post feed. Pictures are AI-generated on CPU (SD-Turbo, scripts/sim-images/;
+  122 portraits, 48 scenes; plain shirts, no real people or logos) in public/network/sim/ (4 MB). It shows only where
+  simEnabled(): Vercel branch "dev", or a local run with NETWORK_SIM=1; never on live (test). A yellow bar on every
+  network page says it is a sample and has a switch (/api/network/sim?on=0|1, cookie gm_sim). Sample people, teams and
+  listings open (/p/sim-NNNN, /o/t-simNNNN, /jobs/j-simNNNNN) but can't be followed, contacted or "สนใจ". Also: หาคน pages
+  40 at a time, searches province, avatars show photos when there are, initials skip a Thai leading vowel. Checks: tsc,
+  next build, players-network tests (15), screenshots on phone and desktop.
+- 21 Dec 2026 (sample posts get pictures and a clear "ตัวอย่าง" label). Owner: "พวกโพสตัวอย่างอ่ะครับ หารูปมาใส่ครับ
+  และเขียนไว้หน่อยครับ ว่าเป็นตัวอย่างครับผม". On dev: the four sample feed posts each carry a drawn picture
+  (public/network/samples/*.svg, our own drawings: no real people, club logos or broadcast frames, each stamped
+  "ภาพตัวอย่าง"), a yellow "ตัวอย่าง" badge in the post header, and "โพสต์ตัวอย่าง ·" at the start of the text.
+  FeedPost gained an optional image. Checks: tsc, next build, players-network tests (13), browser check on phone and desktop.
+- **21 Dec 2026 — Live: players network rounds 1–5 + privacy/terms** (owner: "ขึ้น live ครับผม"; merge 26d6bec).
+  Then, from walking the owner's two stories end to end (a parent lists a ม.3 child in Lopburi and a school coach finds
+  and contacts; a 22-year-old T3 player found and contacted by a บอลเดินสาย owner), on dev: contact opens in place on
+  the profile (app/network-contact.tsx; same /api/seeking/contact rules) instead of a detour through the old หาทีม page;
+  หาคน gets a ภาค filter and searches the player's own "about" text, so "ลพบุรี" finds a profile that says so (there is
+  no province field yet). Checks: tsc, next build, players-network tests (13), browser run of both stories.
+- **21 Dec 2026 — Privacy policy and terms cover the players network (dev only).** Before going live (owner asked
+  whether he can post the site in groups for profiles). /privacy: player profiles are public (search engines may show
+  them) with what they hold, who-viewed, posts/comments/likes/follows, team pages and listings (admins' names public,
+  team contact after sign-in, "สนใจ" shows name, age and profile link to the team), under-18 profiles need a parent's
+  consent and are public like adults' (owner 20 Dec: "โชว์หมดครับ"), the parent's contact is shown, deletion and
+  retention for profiles and team pages. /terms: new 5.1 (true content, no impersonation, parent consent for under-18,
+  no deceptive fees or harassment, what the blue tick means, Project GM is not a party to deals, removal). Dates 21 Dec
+  2026 (LEGAL_UPDATED; tests/contact-channels updated). Checks: tsc, next build, legal tests (same known failure).
+- **20 Dec 2026 — Under-18 limits off (dev only).** Owner: "ไม่ต้องสนใจข้อมูลเด็กอายุต่ำกว่า 18 แล้วครับ เสรีครับ" and
+  "โชว์หมดครับ" (the coordinator raised the stranger-contact and PDPA risk first; he kept his choice). One switch,
+  `MINOR_PRIVACY = false` in application/seeking.ts, turns off every extra limit: a child's full name shows (profile,
+  feed, search, หาทีม list), expected pay, clips unlocked, personal links, comments on a child's posts, contact
+  details after sign-in without the parent's approval step, children on team pages, listings for under-18s no longer
+  held for unverified teams, guest-player listings open to any age. What stays: a child's profile still needs the
+  parent's (or for a teen alone, a parent's or club's) contact and the consent box, and that adult is the contact.
+  Thai League teams' listings are still held until verified. Setting the switch to true brings every limit back.
+  Files: application/seeking.ts, players-network.ts, -seek.ts, -extras.ts, -store.server.ts, -teams.ts, -search.ts,
+  app/players-network-view.tsx, me-editor.tsx, network-teams.tsx, seeking-page.tsx, o/[handle], jobs/[id],
+  api/seeking/contact, api/network/social, api/network/team, i18n-th.ts; tests updated to the new rule. Checks: tsc,
+  next build, npm run build, players-network + seeking + welcome + navigation tests (36 pass), browser: a scout sees a
+  13-year-old's full name and the parent's contact, no lock note, search finds the child by surname.
+- **20 Dec 2026 — Players network sprint 5 (dev only): team pages for every kind of team, team listings with
+  "สนใจ", parents approve each contact with a child, back office › Players network.** Owner: "หน้าโปรไฟล์ทีมมียังครับ",
+  "ถ้าเป็นทีมโรงเรียน หรือ บอลเดินสายอะครับ", then "ได้ครับ คุณต้องคิด flow ทุกระดับนะครับเผื่อทุกอย่างอ่ะครับ".
+  Team pages /o/<t-id> (LinkedIn's company page) for 7 kinds: สโมสรไทยลีก, อะคาเดมี, ทีมโรงเรียน, ทีมมหาวิทยาลัย,
+  ทีมสมัครเล่น, ทีมบอลเดินสาย, ฟุตซอล. Anyone signed in makes one at /o/new (at most 3; same-name warning with links);
+  up to 5 admins join by an invite link (/o/<id>?join=<code>, the code can be changed); the last admin cannot leave.
+  Every team starts unverified (yellow warning); the back office gives the blue tick (a team asks with proof on the
+  page). A Thai League team's listings, and any listing for under-18s, stay off /jobs until the team is verified.
+  Players 18+ press "ฉันเล่นให้ทีมนี้" and an admin approves; no player under 18 is ever on a team page (school pages
+  included). Results the team types are labelled "แจ้งเอง"; Thai League teams point to the official data part.
+  Team contact shows only to signed-in members (60 a day). Listings (LinkedIn's job post, /jobs/<j-id>): คัดตัว,
+  รับเข้าทีม, หาผู้เล่นเสริม (บอลเดินสาย: date, field, positions, pay per match, 18+ only); a cost to the player above 0
+  shows an amber warning; at most 5 open per team; they close after their last day. "สนใจ" needs a player profile,
+  checks the age, notifies the team's admins; admins see who pressed it with profile links (a child: "ขอติดต่อ
+  ผู้ปกครอง"). /jobs now shows real listings with tabs (ทั้งหมด/คัดตัว/รับเข้าทีม/หาผู้เล่นเสริม/ที่ฉันกดสนใจ), the
+  samples only while none are up; /teams lists teams (verified first). Children: /api/seeking/contact now refuses a
+  child's contact details until the parent approved that member's request (/api/network/ask: the asker writes who
+  they are, optionally for a team they run; the parent approves or declines on /me "คำขอติดต่อลูกของคุณ"; declined
+  can ask again after 30 days); notifications for every step. /me also has "ทีมที่ฉันดูแล". Deleting an account takes
+  the person off their teams (a team left with no admin is hidden) and deletes a child's requests with the profile.
+  Back office › Players network (/admin/network): teams with tick requests first (verify, remove tick, refuse, hide,
+  show, delete) and every report (posts, comments, teams, listings) with delete/keep. Store keys gm:net:<space>:teams,
+  teamsof, listings, joblist (LIST ≤500), interest (≤300 each), myinterest, asks — application/players-network-teams.ts
+  (rules), players-network-teams.server.ts (store), players-network-jobs.server.ts (public pages),
+  players-network-admin.server.ts; routes /api/network/team, /listing, /ask, /api/admin/network; UI app/network-teams.tsx,
+  app/network-ask.tsx, app/admin-network.tsx, app/o/*, app/jobs/[id], app/teams. Checks: tsc, next build, npm run
+  build, run-tests, players-network tests (13), browser run with 5 accounts (2 coaches, adult player on a phone,
+  parent, school teacher): make a street team by the form, same-name warning, guest listing by the form, kids' listing
+  held, second admin joins by link on a phone (a wrong code refused), /jobs, "สนใจ" + team notification, a child
+  refused on a guest listing and on a roster, roster approve, result, applicants list, guest sees no admin panel or
+  invite code, teacher asks a parent → contact refused → parent approves on /me → contact shown to that teacher only.
+- **20 Dec 2026 — Players network sprint 4: a working feed (dev).** Owner: "พัฒนาต่อไปครับผม". Signed-in people with a
+  profile write posts (600 characters + one YouTube/TikTok/Facebook clip link) from the composer; everyone signed in can
+  like (👍), comment (300 characters), share (phone share sheet or copy link), report a post or comment, delete their own
+  post, and take a comment off their own post. A child's post (written by the parent's account or the automatic
+  "เปิดหาทีม" one) shows "ปิดคอมเมนต์" and the server refuses comments on it; a child's clip stays locked.
+  Notifications (/notifications, bell with a red count): someone followed me, liked or commented on my post (one per
+  person per day); opening the page marks them read. "ใครดูโปรไฟล์ของฉัน" on /me: signed-in visitors of the profile in
+  the last 30 days (one per visitor per day; guests are not counted; a parent sees who opened the child's profile).
+  Store: application/players-network-social.server.ts (gm:net:<space>:posts, feedlist LIST ≤500, likes, comments ≤50 per
+  post, notes ≤50, views ≤100, reports LIST ≤1,000), who-is-acting in players-network-actor.server.ts, one route
+  /api/network/social. Deleting an account also deletes the person's posts and notifications. Rate limits: 40 actions
+  a minute, 10 posts an hour. Not yet: a back-office page for the reports (they are kept). Checks: tsc, next build,
+  npm run build, run-tests (same 3 known failures), players-network tests (10), browser run with two people on a laptop
+  server: post with clip, parent post, like + comment, comments refused on the child's post, badge 2 → 0 after
+  opening notifications, the parent sees the adult in "who viewed", report, delete, a guest sees the posts.
+- **20 Dec 2026 — Players network sprint 3: follow, เครือข่ายของฉัน, feed "ที่ติดตาม" (dev).** Owner on หาคน/หางาน:
+  "ดีขึ้นครับผม พัฒนาต่อไปครับผม". "ติดตาม" button (app/network-follow.tsx, one list per tab) on a profile (with
+  "ผู้ติดตาม N คน"), on each หาคน row and on feed posts; a guest is sent to sign in. /api/network/follow keeps
+  gm:net:<space>:following (member → handles, max 1,000) and gm:net:<space>:followers (handle → count; moves only on a
+  real change); deleting an account drops its following list. /network (LinkedIn's My Network): whom I follow, and
+  "คนที่คุณอาจรู้จัก" (application/players-network-search.ts suggestPeople: a team in common, same region, a nearby
+  position, open to a team; never me or someone I follow). Feed tabs ทั้งหมด / ที่ติดตาม (?f=following, read with the
+  session cookie on the server). หาคน has a "เครือข่ายของฉัน" pill (phones have no left column). Checks: tsc, next
+  build, npm run build, tests (players-network 9, seeking, navigation, welcome, membership: the same known failure),
+  browser run on a laptop server: follow from หาคน, count 1 on the profile, the card on /network, unfollow from the
+  profile back to 0 after reload, guest sees the sign-in card on the following tab.
+- **20 Dec 2026 — หาคน and หางาน, LinkedIn's two sides (dev).** Owner, with a screenshot of the old "นักเตะหาทีม" list:
+  "ออกแบบใหม่ครับ ให้อิงตาม LinkedIn ครับ จะมีหางานกับหาคนเนอะ". New nav: หน้าแรก · หาคน · หางาน · แจ้งเตือน (soon) ·
+  โปรไฟล์ฉัน · ข้อมูลไทยลีก (phone bottom bar: the first four + ไทยลีก; "ฉัน" is the round button top right).
+  /people (หาคน, LinkedIn people search): search box + filter pills (เปิดหาทีม, ตำแหน่ง, อายุ, ระดับ) read from the address,
+  result rows with a green "หาทีม" ring like #OpenToWork, headline, region, team, skills; every profile that is up
+  (หาทีม active or found) with its own parts; a minor is found by the public short name only; samples (marked) only
+  when nothing matches. /jobs (หางาน, LinkedIn Jobs): my หาทีม settings, trial / team listings (4 samples, marked;
+  teams post their own in sprint 5), scam warning. The top search box searches /people. /players-seeking without ?p
+  now goes to /people?open=1; one profile with ?p= (the contact flow) stays. Files: application/players-network-search.ts,
+  app/players-network-lists.tsx, app/people, app/jobs, listNetworkProfiles in the store; region now comes from หาทีม.
+  Checks: tsc, next build, npm run build, players-network tests (+2), seeking/navigation/welcome tests, the sprint 2
+  browser run again, screenshots at 1366 and iPhone 13.
+- **20 Dec 2026 — Players network sprint 2: "โปรไฟล์ฉัน", edit the profile card by card (dev).** Owner approved sprint 1
+  ("ผ่านครับผมชอบเลยครับ"); sprint 2 of the roadmap = create and edit a full profile. /me (app/me-editor.tsx, nav item
+  "โปรไฟล์ฉัน" replaces "สร้างโปรไฟล์"): sign in, then either "เริ่มสร้างโปรไฟล์" (the หาทีม form stays the core: name,
+  birth date, contact, parent mode) or the profile with LinkedIn-style cards, each with a pencil: nickname + up to 3
+  exact positions, skills (16 ideas + own), team history, awards/education, up to 8 clips with titles (YouTube, TikTok,
+  Facebook only), the player's own pages (adults only), "แสดงในฟีด" switch, หาทีม status (open 60 days / found a team /
+  close), and a profile-strength meter (7 items). Saved through /api/network/profile into gm:net:<space>:extras
+  (application/players-network-extras.ts: cleaned on save, counts capped, links only to the named sites, a minor keeps
+  no personal links). Every existing หาทีม profile is already editable: nothing to move. Profile pages now stay up after
+  the 60 หาทีม days (status active or found); the contact button shows only while "เปิดหาทีม". The owner sees
+  "แก้โปรไฟล์" on their own profile (app/network-owner-bar.tsx). Deleting a หาทีม profile deletes its parts too. The
+  laptop store stand-in learned HMGET and ZREVRANGE. Checks: tsc, npm run build, next build, run-tests (same 3 known
+  failures as before), players-network tests (+2), Playwright run on a laptop server: adult on 1366 px and a parent on
+  iPhone 13 signed in, made a profile, filled every card, a non-allowed clip and link were dropped, the child's full
+  name and links never shown, feed switch off/on works.
+- **20 Dec 2026 — หาทีม pages move into the players network chrome (dev).** Owner, with a screenshot of /players-seeking
+  in the old red Project GM bar: "อันนี้เว็บเดิมเอาออกได้เลยครับ" (the old chrome, not the profiles). /players-seeking and
+  /find-team now render in app/network-frame.tsx (with the season data loaded, footballData) inside a
+  `.gm-product-shell .gm-content` wrapper so seeking.css still applies. Owner approved sprint 1 ("ผ่านครับผมชอบเลยครับ").
+  Checks: tsc, next build, seeking + presentation-navigation tests, screenshots at 1366 and iPhone 13.
+- **20 Dec 2026 — Players network sprint 1: LinkedIn-style chrome, the bare address opens the feed (dev).** Owner:
+  "วางแผนการ dev ทีครับ ต้นแบบคือ LinkedIn ทั้งคอมและมือถือ" and, on the homepage card, "ฟีดนักเตะเลย". Roadmap (8
+  sprints): https://claude.ai/artifact/T6D2SXEfsvzbTJjGc8vWvg. /feed and /p/<handle> now have their own chrome
+  (app/network-frame.tsx, no club picker): computer = white top bar with search and icon nav (หน้าแรก, นักเตะหาทีม,
+  สร้างโปรไฟล์, แจ้งเตือน soon, account, ข้อมูลไทยลีก → /home); phone = slim top bar and a 5-button bottom bar. Feed
+  is 3 columns on a computer (intro card, feed, newest players looking for a team), profile 2 columns. The bare
+  address `/` (no #view, no mainClub) goes to /feed for everyone (app/layout.tsx welcome script,
+  project-gm-client.tsx, public-football-context.tsx); the first-visit welcome stays on /home; `/#…` data links are
+  unchanged. The Thai league pages get a "ฟีดนักเตะ" button in the club bar and first in the phone tab bar (6 columns).
+  Tests: welcome-flow updated for the new bare-address rule. Checks: tsc, npm run build, next build, tests
+  (players-network, seeking, presentation-navigation, welcome-flow pass; asia, migration-discovery, usage-scale fail
+  the same before and after this change).
+- 20 Dec 2026, players network (ระบบฝากโปรไฟล์นักเตะ, "LinkedIn for football", owner's new flagship; plan and
+  mockups in the project files, design-directions/player-profiles/): first slice on dev with sample data. /p/<handle>
+  is a player profile (clips first, body facts, positions on a pitch, about, official season figures, career with
+  "official"/"self-reported" tags, awards, what they look for, endorsements); /feed is the feed (sport chips ready for
+  other sports, composer, official-goal card, trial post, seeking post). Minors (owner 20 Dec): no face, first name +
+  surname initial, no school, clips locked until sign-in, a team's contact request waits for the parent. One person,
+  one profile per sport (application/players-network.ts SPORTS). Owner chose no new service: data goes in the same
+  Upstash under gm:net:<space>:* (application/players-network-store.server.ts); supabase/players/ holds a Postgres
+  layout for later, not in use. Sample profiles demo-thanaphon, demo-phum and sample posts stand in, marked
+  "ตัวอย่าง", until real ones exist. Not yet: forms, follow, likes, notifications, English. Test: players-network.
+  Same day (owner: the network is to be the main product, Project GM the second): every live "หาทีม" profile is now
+  also a network profile at /p/<profile id> (application/players-network-seek.ts, from the public view only: a
+  minor's short name, no birth date, contact or fee) and a "เปิดหาทีม" post in /feed (no clip of a minor); samples
+  fill the feed while it has fewer than 5 real posts. /find-team stays the "create my profile" form for now; the
+  profile's contact button opens the existing contact flow, share buttons go to LINE and Facebook. The หาทีม profile
+  page links to the full profile.
+- 16 Dec 2026, "หาทีม / นักเตะหาทีม" (player profiles for clubs, owner idea from Facebook "player recruitment"
+  posts): a signed-in player presses หาทีม (/find-team), finds himself among official Thai League 1–3 players (birth
+  date must match) or makes his own profile, and fills position, body, contract, leagues, regions, clips and many
+  contact channels (each with a show switch). Everyone goes live at once, no approval; profiles last 60 days and can be
+  renewed, hidden, marked found or deleted. /players-seeking lists them for everyone with filters; contact details only
+  after Google sign-in (40 looks a day, each look logged). Under 18: guardian contact with consent only, no own phone,
+  social, photo or fee. Scam warning + report button on every profile; back office /admin/seeking flags reported,
+  duplicate, birth-date mismatch, minor and expired profiles and can hide, delete or ban. Deleting an account deletes
+  the profile. Privacy policy updated (LEGAL_UPDATED 2026-12-16). Store keys gm:seek:<space>:*. Tests: seeking,
+  presentation-navigation. Spec: claude/player-profiles-spec-2026-12-16.md in the project.
+  UX pass the same evening (tried as a player and as a club on a phone): birth date is day / month / year pickers
+  (Thai shows the Buddhist year), the name typed in the search carries into "create my own profile", pressing publish
+  lists everything still missing at once and marks those fields red (scrolls to the first), the phone filter panel
+  ends with a sticky "show N players" button, empty facts are hidden on a profile, and the hero says "contract until
+  <date>" instead of "until… · free now".
+  Second pass (owner: "ลุงอายุ 50 ทำได้ไหม" and "ผู้ปกครองฝากให้ลูก"): step 1 asks who fills it in, the player or a
+  parent for their child (filledBy). Ages 6–70. A parent gives their own name and phone and one consent box; the
+  profile shows "listed by a parent". Under 18 the public list shows the first name and the surname's first letter
+  (shortName); the full name comes with the contact details after sign-in. Short form: name, birth date, position,
+  phone or LINE, consent; the rest folds under "add more so teams notice". Name not found → one button "make a profile
+  for <name>". Levels gained youth/academy and veterans 35+; age filter bands u15, 15–19, 20–25, 26–34, 35+. Bigger
+  helper text. Privacy policy wording updated. tests/asia.test.mjs fails on the live Asia data of 16 Dec, not on this.
 - 14 Dec (21:45–22:15, scheduled job, data only) — **Highlights of 12–13 Dec read** (T1 matchday 12, T2 matchday 15): 15 matches with goals, 41 goals — T1 8 / 21 (12 Dec: 4 / 13; 13 Dec: 4 / 8), T2 7 / 20 (12 Dec: 3 / 8; 13 Dec: 4 / 12), T3 0 (no T3 result after 29 Nov in the official data yet); plus the T2 0-0 Phrae–PT Satun (12 Dec) for its line-up graphic. Assists known 16, no assist 12 (incl. 2 own goals), passer left open 13. Videos: all 16 on Thai League Official, none missing, no AIS PLAY needed; highlight lists and the 0-0 list updated. Read from the commentary only (Thai auto-captions from the player's caption request); frames checked only for the formation graphic. Not read: the passer where the commentary names nobody or is unclear (e.g. Chonburi 17′ — Yotsakon or Saharat —, Buriram 67′, BG 9′, Pattaya 8′ and 76′, Nongbua 34′); situation left empty where the commentary does not say (Sukhothai 72′, Muangthong 90+3′, Pattaya 8′). Notes: Prachuap 90′ (#17 Mendez) came from his own saved penalty — the official report lists an ordinary goal, so it is kept as a goal (rebound, situation empty, said in the description); Pattaya 8′ is Taned's in the official report though the commentary wonders whether it went in off Luan Santos; two own goals (Lamphun #23 Clough 47′, Muangthong #28 Kim Dongsu 47′). Formation graphic: Phrae–PT Satun both 4-2-4, every side matches the official XI; the other T1/T2 graphics of these dates not read in this run. No Police Tero match in this batch. Tests: 1,991 tests, 23 failures — the 20 known plus 3 that fail on live before this run's data too (`tests/migration-discovery.test.mjs` LF check, `tests/rendered-html.test.mjs` and `tests/ui-components.test.mjs`, squad page; app code, not touched here); 15 new goal-video checks pass; typecheck clean.
 - 13 Dec (QC of dev; dev only) — **Dream team: a face that fails to load shows the shirt / number instead of a broken picture.** Photos are hot-linked from the official Thai League site (checked 21 sample photos load in a normal browser, 2025 and 2026 uploads); if the host is down or blocked (some in-app browsers) the pitch shows the shirt mark and the list the shirt number. File: `app/dream-team-page.tsx`. Checks: tsc clean.
 - 13 Dec (owner: "ธีมผมขอแบบเดิมดีกว่าครับ"; dev only) — **Original theme back; the clean look (A5) is reverted.** Commits 7207978 (A5) and 81b12af (preview switcher) reverted: `app/a5-clean.css` gone, the page stylesheets' colours back to the earlier reds and navies, `app/site.css` and `app/layout.tsx` as before. Kept as they are: the depth chart (`app/position-depth.css`, already in its own colours) and the dream team work, and the QC thread's depth-chart width. Checks: tsc, build, tests/thailand-page.
@@ -163,836 +340,122 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 - 1 Dec (13:55, owner 13:46: "ขึ้น live") — **dev f1b7fa2 merged into live** (release aa5d765): Facebook links (?fbclid=…) open Home or the welcome; phone bar text keeps beside the crest; the launch pictures in /brand/launch ride along. Typecheck and build clean; tests unchanged from live.
 - 29 Nov (17:05, owner 16:40: "ลองจำลองตัวเองเป็นคนกดลิงค์ไปใช้งานหน่อยครับ ว่าเรียบร้อยดีป่าวทั้งคอมและมือถือ") — **Launch walk-through on live** (desktop 1440 and phone 375/390, as a first-time visitor from the Facebook post and as a returning one): welcome, club pick, Home, goal clips (Thai League Official and AIS PLAY both play in the site), tables, match report, Asia, Thailand, champ7, transfers, coaches, player search, dream team (random XI and the share picture), tactics board and the sign-in page all load without errors or sideways scroll. Two faults, fixed on dev: (1) Facebook adds ?fbclid=… to the link, and the bare-address check treated any query as a real one, so a visitor from the post opened the squad page (and a first visit skipped the welcome) — click-tracking parameters (fbclid, gclid, igshid, mibextid, utm_* …: application/tracking-params.ts) are now taken off first, in the first-visit script (app/layout.tsx) and in the bare-address check (project-gm-client.tsx); (2) on phones the bar's club name / league / "not an official site" lines were wider than their space, slid under the crest and the top line was cut — they now keep to their space and end in …, and the bar's third line reads "ไม่ใช่เว็บไซต์ทางการ" (the full "โดย WingZab · …" is the tooltip, and stays on the page and footer). Tests: tracking-params (new), welcome-flow (+4 cases).
 - 29 Nov (16:05, owner 15:23: "เริ่มเลยครับผม คนที่มาเปิดดูวันนี้จะได้มีไฮไลท์ล่าสุดดูครับผม"; same steps as the scheduled job, data only) — **Highlights of 24–28 Nov read**: 33 matches, 106 goals — T1 4 / 19 (27 Nov: 1 / 4; 28 Nov: 3 / 15), T2 12 / 33 (24 Nov: 2 / 3; 25 Nov: 4 / 14; 26 Nov: 2 / 5; 28 Nov: 4 / 11, incl. Police Tero 0-3 Nakhon Pathom), T3 17 / 54 (25 Nov: 4 / 12; 28 Nov: 13 / 42). Assists known 55, no assist 29, passer not seen 22. Videos: 28 Thai League Official, 5 AIS PLAY (the three 28 Nov T1 matches Pattani–Chiangrai, Rasisalai–Buriram, Lamphun–Chonburi, and Air Force–Futera, Bangkok FC–Samut Sakhon of 25 Nov, not on the league channel); none missing; highlight lists updated. Same method as earlier runs (Thai track from the player's caption request). Not read: the passer of 22 goals where the commentary names nobody, uses a nickname that matches no one in the line-up (Pattani–Chiangrai 6′), is itself unsure (Lopburi–Bangkapi 56′), or the ball came off a flick, deflection or long throw; where the commentary names another scorer than the official report (Khon Kaen–Kasetsart 30′ own goal by #22, Chiangmai Utd–Mahasarakham 11′ #9 credited though deflected), the official scorer is kept and the commentary is quoted in the description. Formation graphics of these dates not read in this run (time). Tests: same 20 known failures before and after (1,930 tests, 33 new goal-video checks pass); typecheck clean.
+- 28 Nov 2026 night, safety against floods and pranks (owner: "ถ้ามีคนอยากแกล้งเรา … ลุยเลย"): Vercel Firewall rule
+  "Limit API and share pictures" (the free plan's one rate-limit rule): paths matching ^/(api/|dream-team/og), 120
+  requests per 60 s per IP + JA4, then 429 — checked on the live site (the 121st request of a minute got 429). Code:
+  feedback is also limited per connection (20 an hour, a hash of the address, never the address), the visit counter
+  drops more than 30 batches a minute from one connection before the store (application/request-limit.server.ts),
+  and every page sends X-Frame-Options SAMEORIGIN (not the goal-replay detector, which YouTube frames), nosniff and a
+  referrer policy (next.config.mjs). Incident steps: claude/security-runbook-2026-11-28.md in the project.
+- 28 Nov 2026 evening, transfers (owner: "ตลาดนักเตะเราข้อมูลแปลกๆ ไม่ตรงกับ Transfermarkt"): the official list
+  records few departures (Thai League 2: 27 for 18 clubs; Police Tero 2). scripts/tl-sync/transfers.mjs now adds,
+  marked as ours, every player of a club's league squad last season who is now at another Thai League 1–3 club
+  (`arrival` when that club's official arrival names the source club, `inferred` otherwise, shown with *) or not
+  registered in Thai League 1–3 this season (`left`). Clubs match across seasons by the official club id (renamed
+  Mahasarakham SBT → CC). A player with two clubs last season is taken from the one he played for last (line-ups).
+  `node scripts/tl-sync/transfers.mjs --rederive` rebuilds these parts from the published file without the network.
+  Thai League 2 departures 27 → 372; Police Tero 2 → 21. Test: transfers-departures.
+- 28 Nov 2026 evening (owner moved the launch to Sun 29 Nov): final QC on a local build of live — every page from the
+  home menu plus deep pages (41 pages and 10 workspace sections × 1440/1180/390 Thai, 8 pages on an English phone): no
+  errors, no sideways overflow, no broken local images; tests 1,874 pass with the same 20 old failures; typecheck clean.
+  Live projectgmdata.com: pages, data files, sitemap and the dream-team share picture answer 200. One change on dev:
+  the site-wide share picture (public/og-project-gm.jpg) and description now match the new Facebook cover and name
+  ทีมชาติไทย and ทีมไทยในเอเชีย. Brand files for the Facebook page are under public/brand/ (dev only).
+- 28 Nov 2026 (later) — same data, same look (owner: "รายชื่อผมอยากให้เป็นตารางเหมือนหน้าผู้เล่น ใช้รูปแบบเดียวกันทั้งเว็บ …
+  หน้าแมตแข่งขันก็ให้มันเหมือนกัน", then "ช่วยลองดูหน้าอื่นด้วยนะครับ ให้ uxui ไปทิศทางเดียวกัน"). /thailand rebuilt from the
+  site's own pieces: League & Stats header, chips, navy numbers and group tables; Match results list by competition with
+  the match panel (events, Thailand's line-up; phones stacked as md-compact); the Squad table (sortable, last-five
+  squares from FIFA line-ups, player panel, phones slide sideways); the abroad profile as the player profile (hero,
+  match log). A 3–0 without published scorers says so instead of "no goals". /asia rebuilt the same way (Thai clubs as
+  a League & Stats table, matches by day with the match panel, groups as League & Stats tables). Coaches: league choice
+  as competition chips, views as section tabs. บอล 7 สี: section tabs and score boxes as elsewhere. Flags for every team
+  Thailand plays (scripts/flags-vendor.mjs now also reads application/thailand.ts). Dream team Thailand mode: a squad
+  of 23 (eleven + twelve substitutes, b= in the link; quick fill keeps the latest squad's mix of positions; the bench
+  is drawn on the post and story pictures). Tests: thailand-page, dream-team, dream-team-picture.
+- 28 Nov 2026 — ทีมชาติไทย (owner: "ขอหน้าทีมชาติไทยทีครับ … ตารางแข่ง ผลการแข่งขันล่าสุด อันดับต่างๆถ้าแข่งอยู่ … รายชื่อชุดทีมชาติ
+  ล่าสุด ลิงค์ไปโปรไฟล์ได้ … ถ้าเป็นเล่นต่างชาติก็ออกแบบมา", and "จัดทีมชาติไทย" in the dream team; U23 as far as the data goes;
+  before the 1 Dec launch). New page /thailand, a menu button after Asia (menu text only up to 1679 px so fifteen
+  items fit). Data: scripts/thailand-sync (GitHub Actions every 6 hours) from FIFA's calendar, match centre and ranking
+  (current table = last official ranking + points after each team's latest window match, as FIFA's page shows it:
+  90th, 1,257.91) and the AFC's Asian Cup 2027 (postponed by the AFC on 3 Nov 2026, shown without dates) and U23 Asian
+  Cup 2026 feeds; line-ups only when the whole XI is listed, scorers only when they add up to the score, shoot-out
+  kicks left out. Squad: data/thailand/squads.json, the King's Cup 2026 squad the FA announced on 3 Nov 2026 (as PPTV and
+  Siamsport reported it); Thai League players link to their profile, the four abroad get a profile on the page.
+  Dream team: Thailand mode (m=th): Thai players of T1–T3 and the players abroad in the latest squad, the squad first,
+  Thailand blue, its own picture words. Tests: thailand-sync, thailand-page, dream-team.
+- 28 Nov 2026 — contact = LINE and email (owner: "ไลน์ กับเมล"). The privacy policy (section 1, and section 7 for
+  requests), the terms (section 8) and About now give LINE ID poohmeee and projectgm834@gmail.com, in Thai and English;
+  About has an email row with a mail link and a copy button, the address shown whole (it may break after the @).
+  Policy dates read 28 Nov 2026. Test: tests/contact-channels.test.mjs.
+- 28 Nov ~00:35 (owner at 00:27 "ให้เจอได้เลยครับผม"): **search engines may list the live site.** `SITE_INDEXING=on` set for
+  Production in Vercel (the decision planned for 1 Dec, taken early). Live robots.txt lets search engines in except the
+  back office, the APIs and private links, and points to /sitemap.xml; pages say "index, follow, noarchive, noai,
+  noimageai"; AI crawlers stay blocked. The dev link never opens (`indexingOn` is false on a preview). Crawlers are
+  never sent to the welcome (the redirect skips bot user agents).
+- 28 Nov ~00:30 (owner at 00:15 "ขึ้นได้เลยครับผม"): **Google sign-in is on for the live site.** `MEMBERSHIP=free` added
+  for Production in Vercel; release b39a775 rebuilt production. Checked on projectgmdata.com: the site answers free mode
+  with sign-in ready; a first visit opens on "ยินดีต้อนรับสู่ Project GM" with the Google button on (no dev note);
+  the Google button reaches Google's account chooser "ไปยัง projectgmdata.com" (live redirect URI accepted).
+- 27 Nov 23:45 (owner: "login ได้แล้วครับผม"): **Google sign-in works on the dev link** — the owner signed in with
+  Google; the dev site answers signed in (free mode, name shown on the account page), so the client id, the secret the
+  owner pasted and the dev redirect URI are right. Checked on a laptop that a club picked on the welcome right after
+  signing in is kept on the account at any speed. Live still has no `MEMBERSHIP`; it waits for the owner.
+- 27 Nov (owner at 17:58 "จัดได้ครับผม", Google sign-in setup): **Google Cloud set up for sign-in**, in the brand account
+  projectgm834@gmail.com (the owner's own account is blocked by Google Cloud's 2-step rule, and users should see the brand
+  email, not a real name). The owner accepted the Google Cloud terms and the Google API Services User Data Policy himself.
+  Project "Project GM" (`project-gm-516011`); Google Auth Platform: app name Project GM, support and developer contact
+  projectgm834@gmail.com, home `https://projectgmdata.com`, privacy `/privacy`, terms `/terms`, authorized domain
+  projectgmdata.com, no logo (a logo needs brand verification); audience External, **In production** (only
+  openid/email/profile, no verification needed). Web client "Project GM website", redirect URIs
+  `https://projectgmdata.com/api/member/google/callback` and
+  `https://project-gm-git-dev-songmorelove.vercel.app/api/member/google/callback`. Vercel: `GOOGLE_CLIENT_ID` (config)
+  and `GOOGLE_CLIENT_SECRET` (secret, pasted by the owner) on Production and Preview; `MEMBERSHIP=free` on **Preview
+  only**, so the dev link shows sign-in first and the live site waits for the owner. No `MEMBER_SECRET`: sessions are
+  signed with a key made from the Google secret.
+- 27 Nov ~18:00 (owner at 17:51 "ขึ้นได้เลยครับ"): **welcome is live** (release 8b0490b). Checked on projectgmdata.com:
+  `/welcome` goes straight to "เชียร์ทีมไหนอยู่?" (Google sign-in not on yet, membership off), 16 Thai League 1 clubs,
+  BETA mark; `/home` carries the first-visit redirect; the account page has no sign-in list; Home, account, dream
+  team, Asia, บอล 7 สี, about, privacy, the crest file and the season file answer 200. This production build also
+  picked up the new domain: share previews now point at `https://projectgmdata.com/og-project-gm.jpg`.
+- 27 Nov (owner at 14:41 "อยากได้ flow …", at 15:03 "ตัดหน้าแนะนำออกทั้งหมด … เปิดมาเจอหน้า login เลย … ความแตกต่างขอไม่มีเลย … beta
+  กันก่อน", at 15:10 "เอาออกครับผม และขึ้น dev และ qc ได้เลย"): **welcome for first-time visitors (dev).** A browser that
+  has never been here and opens `/` or `/home` goes to `/welcome` before anything is drawn (`app/layout.tsx`): sign in
+  with Google or carry on without (same buttons, nothing compared, BETA mark) → pick a club (search, Thai League 1/2/3,
+  T3 by region) → Home on that club. Any trace of an earlier visit (`gm-onboarded`, a club picked or remembered, the
+  visitor id, `gm-no-track`) goes straight in; shared links, a club in the address and crawlers never meet it. While
+  Google sign-in is not on for the host the first step is left out; a signed-in visitor whose account already has a
+  club skips the club. The first-visit box on Home ("เชียร์ทีมไหนอยู่?", 18 Nov) is gone; the account page no longer
+  lists what signing in adds. A first draft opened on an introduction to the site; the owner had it taken out.
+  QC on the dev link found the sign-in step waiting forever where membership is off (no status is ever read there):
+  fixed — it moves on to the club at once; the dev link keeps the step (Google button off, a note) to try the design.
+  Tests: `tests/welcome-flow.test.mjs` (the redirect run in a sandbox, the flow, Thai text).
+- 27 Nov (owner at 13:01 "ผมพร้อมจ่ายค่าโดเมน", at 13:06 "เรียบร้อยครับผม ลุยต่อได้ครับ"): **own domain.** The owner
+  bought `projectgmdata.com` through Vercel himself (first year $6.99, then $12.03 a year). Connected in Vercel › project-gm ›
+  Domains: `projectgmdata.com` = Production (primary), `www.projectgmdata.com` → 308 → `projectgmdata.com`,
+  `project-gm-eight.vercel.app` → 308 → `projectgmdata.com`; SSL valid on all three. Share-preview links, the site origin
+  and feedback push links follow `VERCEL_PROJECT_PRODUCTION_URL`, which changes at the next production build (a manual
+  redeploy asks for an email code from the owner, so the next automatic data sync does it; until then the old host in
+  those links redirects). No code change: the code already reads the host from that variable. The back-office cookie belongs to the old host, so sign in again on
+  the new one. Next: Google sign-in is registered for this domain.
 - 23 Nov (23:50, scheduled job, data only) — **Highlights of 20, 21 and 22 Nov read** (T1 round 9, T2 round 11 incl. Police Tero 1-0 Chanthaburi, T3 rounds 9 and 10): 47 matches, 149 goals — T1 6 / 19 (21 Nov: 3 / 10; 22 Nov: 3 / 9), T2 8 / 27 (20 Nov: 1 / 1; 21 Nov: 4 / 17; 22 Nov: 3 / 9), T3 33 / 103 (21 Nov: 16 / 59; 22 Nov: 17 / 44). Assists known 74, no assist 40, passer not seen 35. Videos: 40 Thai League Official, 7 AIS PLAY (the three 21 Nov T1 matches and the four 21 Nov T2 matches Pattaya–Kasetsart, Chainat–Muangthong, Chiangmai Utd–Nakhon Pathom, Mahasarakham–Satun, not on the league channel); none missing; highlight lists updated (and the 0-0 list: Korat Mazda–Khon Kaen Utd, Yala City–Nara). Same method as 3, 9, 12, 17 and 20 Nov (Thai track from the player's caption request; frames only for the formation graphics). Not read: the passer of 35 goals where the commentary names nobody, the name heard matches no one in the line-up (e.g. Futera–Chamchuri 45′ "ธนดล", Muang Trang–Yala 86′, PSU 55′ "เบรนโด") or the ball came off a flick/deflection; situation left empty where the set piece was not clear (e.g. Chonburi 45+3′, Pattaya 40′, Angthong 76′ set piece of unknown type); PSU–Samui 3′ (Osvaldo) is only seen as a header off the post given as a goal. Formation graphics: all 9 T2 matches read (incl. the 0-0 Korat Mazda–Khon Kaen Utd), every side matches the official XI; T1 graphics (animated card by card) and T3 graphics of these dates not read in this run (time). Tests: same 22 known failures before and after (1,874 tests, 47 new goal-video checks pass); typecheck clean.
-- 20 Nov (01:40, scheduled job, data only) — **Highlights of 17, 18 and 19 Nov read** (T3, the postponed matchday 2): 16 matches, 63 goals — T1 0, T2 0, T3 16 / 63 (17 Nov: 5 / 17; 18 Nov: 8 / 40; 19 Nov: 3 / 6). Assists known 24, no assist 22, passer not seen 17. Videos: 11 Thai League Official, 5 AIS PLAY (all five 17 Nov matches, not on the league channel); none missing; highlight list updated. Same method as 3, 9, 12 and 17 Nov (Thai track from the player's caption request; frames were too small to name a passer, so unnamed passers stay empty). Not read: the passer of 17 goals (e.g. Marines–BFB 48′, Customs 14′, Angthong 31′ set-piece taker, Futera 77′ and Ayutthaya 51′ where the name heard matches no one in the line-up, Rajpracha 45′, Thonburi 59′ deflected cross); situation left empty where set piece or open play was not clear (e.g. Futera 21′, Singburi–Air Force 74′, 85′, 90′). Formation graphics: 15 matches read, every side matches the official XI; not read: Lopburi Poma–Angthong (no graphic in the highlight); Thonburi United's graphic shows #14 twice and leaves out #33 (two slots empty, public note added). No Police Tero match in this batch. Tests: same 24 known failures before and after (1,783 tests, 16 new goal-video checks pass); typecheck clean.
-- 20 Nov 16:56 — owner: the "ลิขสิทธิ์และการใช้งาน" box on the About page taken off (dev). The rights stay in the terms of
-  use, the footer's © line, robots.txt and /llms.txt.
-- 20 Nov (afternoon, launch plan) — **บอล 7 สี alumni in the Thai League (dev).** New tab "ศิษย์เก่าในไทยลีก" on the
-  บอล 7 สี page: past best players and top scorers from the roll of honour found in this season's Thai League
-  registrations — exact Thai first name + surname (spaces ignored) and school age in the award year; adults only
-  (18+ today), this year's competition never included. 16 of the 41 people in the roll (same as the 17 Nov
-  analysis), each linking to the Thai League profile, with a note that it is a name match, not a confirmation.
-  Matched players' profiles get a badge, e.g. "บอล 7 สี · ดาวซัลโว 2019 · สุรศักดิ์มนตรี". Updates itself as both
-  data files sync. The บอล 7 สี file loader is shared (app/champ7-data.ts).
-- 20 Nov 00:30 — บอล 7 สี "still in", second case: the round of 32 had finished (16 winners) but the source had drawn
-  only four round-of-16 ties, so both the live page and the 19 Nov fix said 8. Still in now counts every unbeaten
-  school from the round with the latest result on (today: 16). On dev, waiting for the owner. U-21 data timing again
-  (official source): BG Pathum United 0–0 Rayong FC on 19 Nov has no shoot-out yet, and Chainat Hornbill's table counts
-  a match whose score is not in the results yet; the youth-league tests flag both until the next syncs.
-- 19 Nov 02:24 — owner: "ขึ้น live". dev (with the night's data syncs merged in) went live as 7cf6b78; checked on the
-  live site: new robots.txt, launch wording, footer links, one main landmark, knockout tab. Found there: บอล 7 สี
-  said "now: round of 16 · 8 schools still in" because the source had already published four round-of-16 ties
-  from the first day's winners while eight round-of-32 ties were still to play. Fixed on dev: "now" is the first
-  round from the latest result that still has a tie without a winner; still in = every unbeaten school from that
-  round on (today: round of 32, 24 schools). Waiting for the owner before live. Also seen: the U-21 table already
-  counts Suphanburi's 18 Nov cross-group match whose score is not in the official results yet (data timing; the
-  youth-league test flags it until the next sync fills it).
-- 18 Nov (late night, launch plan "code for the new domain") — **Ready for projectgmdata.com (dev).** Share images and
-  links already follow the live domain (Vercel's production-URL setting), so nothing is hard-coded. New: one switch,
-  SITE_INDEXING=on in Vercel, lets search engines list the live site (never the dev link) — robots.txt opens to them
-  except the back office and APIs and names /sitemap.xml, pages drop noindex but keep noarchive / noai; off (now) =
-  exactly as before. robots.txt now always lets link-preview bots in (Facebook/Messenger/LINE, X, Telegram, WhatsApp,
-  Discord, Slack, LinkedIn): Meta's docs say its preview bot follows robots.txt, and the old "everyone: Disallow /"
-  could leave shared links bare. AI crawlers stay blocked. /llms.txt and /ai.txt no longer call the site a private
-  password-protected demo.
-- 18 Nov (night, owner 22:54: "QC ชุดใหญ่ก่อน") — **Big QC before launch (dev).** Local production build, free mode:
-  crawl of 88 pages + in-page tabs in Thai and English on a computer (1440) and an iPhone 13 (no sideways scroll, no
-  "undefined/NaN", no unlabelled buttons or images without alt); 42 visitor journeys on phone and computer all pass
-  (first-visit club prompt, language switch, search, table, dream-team link, knockout tab, member page, footer
-  links, 404, feedback form, Tactical Board draw + move, match report, coaches, transfers); every current league
-  table matches its own results; 50 simultaneous visitors per page: no errors, p95 under 0.7 s on one local
-  process; no memory growth clicking through the menu. Fixed: one main landmark on every page (most had none); the
-  privacy, terms and match-day tabs had the wrong title; match-day mode had no page heading; the daily-summary
-  link turns strangers away once a CRON_SECRET setting exists in Vercel. Left as known: romanised names where the
-  official data has no Thai name, local-only 404s for the บอล 7 สี files, player photos the test machine can't
-  reach, first visit downloads about 2 MB compressed (the whole season's data).
-- 18 Nov (afternoon, owner: "ผมชอบอันนี้อ่ะครับ ออกแบบของเราให้ทีครับผม", a screenshot of a light coach's tactics board) —
-  **Tactical Board v7 (dev).** Same board, new look in that style, Project GM colours and data (no other site's name or
-  logo): one toolbar across the top (move, straight line, run, pass, curve, dribble, circle, box, zone, area, text,
-  ball, cone, eraser · undo/redo/delete · 5 colours · weight · opacity · line style · full screen); our club on the
-  left (crest, "{n} on the pitch", Load current XI, search, the whole squad with + / –, drag in still works, custom
-  player, clear); the light pitch in the middle; the opponent on the right (crest, team picker, Load opponent XI,
-  their whole squad from the official player list with + / – and an XI tag on last match's starters); a bar
-  underneath for full/half pitch, Names and Shirt numbers on/off and the moves. Saved boards keep working (old white
-  lines draw as ink); new shapes and styles save as optional fields (`line`, `curve`, `circle`, `rect`, `ellipse`,
-  `w`, `o`, `dash`). Still no picture/video export on the practice board (owner, 27 Oct). Phones: toolbar slides
-  sideways, pitch, moves, then the two teams; upright tablets: pitch across the top, teams side by side.
-  Fixes found on the way: a colour picked for the next line no longer recolours the line just drawn; hidden labels
-  no longer widen the phone page.
-  Same evening (owner on the phone shot: "แปลกๆป่าวครับ"): on phones every tool is now in sight (two rows of tools,
-  then undo and colours, then the line settings; no full-screen button, which iPhones can't do for part of a page),
-  players, numbers and names are drawn 1.4× larger when the pitch is small on screen, a loaded opponent XI steps
-  goal-side of our players instead of landing on top of them, and hover highlights no longer stick after a tap.
-  Later (owner 19:28, desktop shot: "ยังทับกันเลยครับผม" — circles were apart but names still ran into the next
-  player): the clash check now counts each player's circle and the name under it, for the wide pitch and for the
-  upright phone pitch (pieces 1.4×, name pointing toward our goal), Thai marks taking no width. Loading the
-  opponent XI puts each of their players on the nearest spot that touches nobody (goal-side first); + does the same
-  from the formation spots. Checked on screen at 1440, 1280 and iPhone 13: no circle or name touches another.
-  22:36 (owner: "อีกทีมเป็น full สนาม แต่อีกทีมเป็น half"): our XI used to spread over the whole pitch (keeper
-  x 100 → striker x 830) while the opponent stood in their half (930 → 560), so our forwards landed among their
-  defenders. Load current XI now puts ours in our own half, the mirror of theirs (keeper 70 → striker about 440),
-  on the practice board and the saved-boards page alike; boards already saved keep their positions.
-- 18 Nov (11:00, owner 10:17: "ลุยได้เลยครับผม ทั้ง ข้อ 1-5") — **Public-launch wording and first visit (dev).** "Demo" wording gone from the site name line, the Home owner line, the phone header, Matchday, the one-page brief footer, the page description and the share picture (public/og-project-gm.jpg redrawn: "ใช้ได้ฟรี · โดย WingZab · ไม่ใช่เว็บไซต์ทางการ"). About rewritten for fans and analysts (no "demo for Police Tero"; บอล 7 สี and ทีมในฝัน listed; phone number removed, LINE and the feedback button stay; link to the privacy policy). First visit: Home asks "เชียร์ทีมไหนอยู่?" once (app/welcome-club.tsx) — only with no club in the address, none remembered and not skipped; picking opens that club and is remembered, "ไว้ทีหลัง" keeps Police Tero. บอล 7 สี knockout on phones: one "อีก n คู่รอประกาศ" line per round instead of empty cards. Privacy policy checked line by line against the code (sign-in cookie 30 days, visits 180 days, problem reports latest 2,000, YouTube no-cookie embeds and Thai League photo host named, ntfy carries no contact). Still to do by the owner: MEMBERSHIP=free for the dev preview (approved; the owner's computer was offline for the Vercel step).
-- 18 Nov (03:30, owner 17 Nov 21:40–18 Nov 00:37: "เปิดให้ใช้ฟรีเลย … login google อย่างเดียว", "ไม่ login ก็สามารถใช้งานได้", "D-day 1/12/2026", domain projectgmdata.com bought at the end of the month) — **Free mode for the launch (dev, needs MEMBERSHIP=free on the host).** `MEMBERSHIP=free`: every page open, no trial, lock or payment; Google sign-in optional and only keeps a person's things (application/member-data.ts): up to 20 dream teams (save from ทีมในฝัน, list/open/delete on /member), a favourite club (the site opens on it; gm-fav-club in the browser), followed บอล 7 สี schools (star on a school, "โรงเรียนที่ติดตาม" first on the schools tab). /member is the account page (sign in, kept things, sign out, delete account at once). New pages /privacy and /terms (draft for the owner; PDPA wording matches what the code keeps) and a footer on every page. Public traffic: visit pushes only for named visitors or the first 20 new visits of a day; a morning summary push and the 24-month clean-up of unused accounts via a daily Vercel cron (/api/cron/daily-summary, once per Bangkok day whoever calls it); usage sent in larger batches and the new-visit check only at a visit's start. MEMBERSHIP=on (the paid plan) unchanged. Tests: tests/member-data.test.mjs, membership and visit-alert additions.
-- 17 Nov (22:30, owner 21:41: "2. 3.ลุยครับผม") — **บอล 7 สี: "เส้นทางสู่นัดชิง" tab (dev).** One column per round from the last 32 to the final (and third place): the published matches by สาย, then "รอประกาศคู่" places for the matches not yet drawn. How many matches a round has comes from its own name (รอบ 16 ทีม → 8; semi-finals 2; final and third place 2); no pairing is guessed, because the site has not said which สาย meet after the last 16. Five columns fit from 1280 wide; narrower screens scroll the columns, phones stack them. Tests: `expectedMatches`, `knockoutRounds` in tests/champ7.test.mjs. Analysis of บอล 7 สี ↔ Thai League names in docs only (see the project doc of 17 Nov); minors are not named anywhere public.
-- 17 Nov (01:50, scheduled job, data only) — **Highlights of 12, 14 and 15 Nov read** (T3 matchday 9): 24 matches, 88 goals — T1 0, T2 0, T3 24 / 88 (12 Nov: 3 / 7; 14 Nov: 12 / 41; 15 Nov: 9 / 40). Assists known 44, no assist 22, passer not seen 22. Videos: 18 Thai League Official, 6 AIS PLAY (the three 12 Nov North-East matches and Phitsanulok–Chiangrai TSC, Chiangmai–Kamphaengphet, Chamchuri–Bangkapi of 15 Nov, not on the league channel); none missing; highlight lists updated. Same method as 3, 9 and 12 Nov (Thai track from the player's caption request, frames only where the commentary left the side or the set piece open). Not read: the passer of 22 goals (commentary does not name him or the ball came off a flick/deflection — e.g. Fleet's 5′ corner flick-on, Padriew's 43′ header, Bangkok FC's 62′ corner taker, Rajpracha's 29′); situation left empty for Padriew 43′, TNSU Lampang–Khelang 22′ and Rajpracha 29′ (set piece or open play not clear). Formation graphics: 30 matches read — the 24 above plus six 0-0 matches now listed (Singburi–Kasembundit and North Bangkok–Futera, 15 Nov; Chiangmai–Maejo, Chamchuri–North Bangkok, Assumption–Thapluang, 31 Oct; PT Satun–Nakhonpathom (T2), 1 Nov); every side matches the official XI. Not read: Chachoengsao Hi-Tek's side (15 Nov, no graphic in the highlight); Samutsongkhram's graphic is labelled 4-2-3-1 but drawn 4-1-3-2 (kept as LAYOUT). No Police Tero match in this batch. Tests: same 22 known failures before and after (1,750 tests, 24 new goal-video checks pass); typecheck clean.
-- 16 Nov (17:45, owner 17:35: "ขึ้น live ได้ครับ") — **Released to live as d94582d** (dev e661738: ทีมในฝัน with 18 formations and dragging, thirteen-item menu spacing, fan-page club bar, บอล 7 สี schedule written out hour by hour). The merge met the data bot's newer บอล 7 สี sync on live (17:11): the live branch's data was kept as it is (manifest hashes checked) and runs.jsonl keeps both branches' run lines. Checked on the live site: ทีมในฝัน opens with 18 formations and the drag tip, the menu ends บอล 7 สี · ทีมในฝัน, pages open without the demo password, `/admin` still locked, บอล 7 สี data from 17:11 (702 of 718 matches played). The scheduled บอล 7 สี job did run on its own this afternoon (17:11 sync).
-- 16 Nov (15:20, owner 13:30: "QC ชุดใหญ่ทั้งเว็บครับ") — **Full QC of the dev tree: passed.** Whole-site crawl on a local build of dev (83 pages each, about 1,000 links, tab buttons one level, the new pages บอล 7 สี and ทีมในฝัน included) in Thai at 1440, 1280 (the owner's screen), 1180, 390 and English at 1280, 390: no page errors, no crashes, no sideways scroll, no raw keys, nothing new against the earlier baseline except official player photos the container can't reach (they load in a real browser: checked on the dev link) and บอล 7 สี's static data copy that only Vercel makes. Main menu: all thirteen items in view from 1100 to 1440 px, Thai and English. English mode: no Thai left in the new pages' interface (school and player names stay as published). Flows: ทีมในฝัน build, 18 formations, mouse/touch/keyboard dragging, drop-to-swap, tap after drag, shared link with positions, picture; บอล 7 สี every tab, school search and page; feedback form opens on laptop and phone. Full test suite: 1,726 tests, only the listed known failures. Small fix found: ทีมในฝัน named "this season" even when an earlier season is chosen on the site; it now names the season.
-- 16 Nov (14:30, owner 13:30: "เพิ่มแผนให้มากกว่านี้แล้วก็ลากตำแหน่งได้ด้วยครับผม") — **ทีมในฝัน: 18 formations and dragging (dev).** Formations in a list grouped by the back line: back four 4-3-3, 4-4-2, 4-2-3-1, 4-1-4-1, 4-4-1-1, 4-5-1, 4-1-2-1-2, 4-3-1-2, 4-2-2-2, 4-3-2-1, 4-2-4; back three 3-5-2, 3-4-3, 3-4-1-2, 3-4-2-1, 3-1-4-2; back five 5-3-2, 5-4-1. Press and move a player to put him anywhere on the pitch (mouse or finger; the page does not scroll while dragging); drop him on another player and the two swap; a tap still opens the player list; arrow keys move the focused player (Shift: further); "กลับตำแหน่งตามแผน" puts everyone back. Dragged positions travel in the link (`xy=`) and in the saved picture; a new formation resets them. Tests: tests/dream-team.test.mjs (formations, link with positions, moving, swapping, drop target). Checked on a local build: mouse drag, drop-to-swap, tap after a drag, keyboard, touch drag on a phone, a shared link opened elsewhere keeps the positions, picture saved.
-- 16 Nov (13:30, owner 12:45: "dev ปุ่มเพิ่มทีครับเป็นกดไปและเป็นสร้างทีมในฝันครับผม อันนี้คอนเทนต์เสิร์ฟแฟนบอล") — **สร้างทีมในฝัน (dev).** New page `/dream-team`, last item of the main menu ("ทีมในฝัน", star icon; "Dream XI" in English), also in the side menu and the phone grid; the club bar names the page ("ทีมในฝัน · นักเตะไทยลีก 1–3 · สำหรับแฟนบอล") instead of the club picker. Pick one of six formations (4-3-3, 4-4-2, 4-2-3-1, 3-5-2, 3-4-3, 5-3-2), tap a place on the pitch and choose from this season's Thai League 1–3 squads (official data; search by player or club, T1 first with T2/T3 a tap away, the place's position or any position, club filter, most league minutes first, goals and minutes shown); a player already in the team moves (places swap). Name the team; the team's numbers are plain sums (players, average age, Thai / foreign, clubs, league goals this season, which leagues). Share: the link carries the whole team (`?f=&p=&n=`); "บันทึกรูป" / "แชร์รูป" (phones with share) make a 1080×1350 picture drawn on the page from names, shirt numbers and clubs only — no official photos or crests in it. The team is also kept in this browser. Main-menu padding per width retuned for thirteen items: nothing cut off from 1100 to 1440 px in Thai and English (the owner's screen is 1280). application/dream-team.ts with tests/dream-team.test.mjs; navigation test updated. Checked on a local build at 1440, 1366, 1280, 1180 and on a phone (390): a full team built, a shared link opened in a new browser, a picture saved, no page errors, no sideways scroll.
-- 16 Nov (12:40, owner 12:36: "ยืนยัน ขึ้น live และเอารหัสออกจาก live") — **Released to live as 10c2e99:** no demo password on the live site (the back office keeps its password), the plain บอล 7 สี icon, the one-line visit notice. Checked on the live site: pages open without the password, `/admin` still sends to its sign-in, noindex headers present. The บอล 7 สี scheduled job had not started by noon; a manual run was started on the live branch.
-- 16 Nov (11:55, owner 11:41 "เอาออกครับ" on the About page's visit-records notice; offered a shorter notice or no notice with no recording, he chose 1: one line) — **The visit-records notice is one quiet line** ("เว็บนี้บันทึกการเข้าชม เพื่อใช้ปรับปรุงเดโมเท่านั้น · อ่านเพิ่ม") that opens on tap to the same two paragraphs as before (what is kept, personal-link names, the phone notification, 180 days, not sold or shared). Visits are still recorded, so the notice stays reachable.
-- 16 Nov (11:50, owner 11:42: "และก็โลโก้ 7 สีออกครับ") — **The seven-colour mark is gone (dev).** บอล 7 สี's menu icon is a plain school icon like the other items; the club-bar mark on its page is a white circle with that icon; the coloured dot before the page's kicker is removed.
-- 16 Nov (11:40, owner 11:30: "จำรหัสไม่ได้อีกแล้วครับ ลบรหัสออกให้หมดเลยครับที่ต้องมีใส่", then "ยกเว้นหน้า admin ครับ") — **No demo password on any host; the back office keeps its password.** `proxy.ts` asks for the demo password only when `DEMO_GATE=on` is set on the host (`demoGateOn`, application/demo-gate.ts); by default every page opens, `/demo-access` sends the visitor on, personal links still name the visitor in Usage, and every response keeps noindex / reserved headers. `/admin` and `/api/admin/*` still need `ADMIN_PASSWORD` (none on previews, so locked there). Personal-links back office text no longer says the link replaces the password. AGENTS rule 2 updated. Released to live in the same go (the owner asked for it everywhere). Note for later: official data, crests and photos are still not cleared for public redistribution — anyone with the link can now see them (not in search).
-- 16 Nov (05:20, owner 04:47: "qc dev ครับผ่านขึ้น prd ได้ครับผม") — **QC passed; released to live as 42bee84** (dev 6f8feb1: บอล 7 สี in the main menu, แจ้งปัญหา / เสนอแนะ, the dev link without the password, and "ตก{round}" wording on a school's status). QC on a local build of the dev tree: the whole-site crawl (79 pages, about 990 links each, tab buttons one level) in Thai at 1440, 1180, 390 and English at 1280, 390 — no page errors, no sideways scroll, no raw keys; against the 14 Nov baseline nothing new outside บอล 7 สี except one official player photo the container can't reach; on บอล 7 สี only the static data copy, which a local build doesn't make (on Vercel `/data/champ7-*.json` answer 200). On the deployed dev link: every tab, school search and a school page, the menu item, the phone layout (375) with the "More" sheet and the feedback form (not sent — the store answers). Vercel and Verify passed; the live tree is identical to dev; the live site still asks for the demo password (the open dev link does not carry over). `update-champ7.yml` is now on the live branch: a manual run reached the competition site and committed the data (a365660); from here it runs every two hours 09:50–21:50 Bangkok.
-- 16 Nov (05:10, owner 04:32: "เอามาอยู่ bar เหมือนอันอื่นครับผม และก็แจ้งปัญหาหรือปรับปรุงข้อมีข้อความด้วย และเอาไป link กับหน้า admin แล้วใช่ป่าว") — **บอล 7 สี in the main menu; feedback always with its words; dev messages readable in the live back office (dev).** บอล 7 สี is now the last item of the main menu (seven-colour dot as its icon; "School 7s" in English), so also in the side menu and the phone's "More" grid; the white chip in the club bar is gone. Menu padding on wide screens trimmed so all twelve items fit (checked 1180–1440, Thai and English: nothing cut off). "แจ้งปัญหา / เสนอแนะ" keeps its words at every width (it was an icon only below 1320 px) and is a full-width row on top of the phone's "More" sheet. Back office › แจ้งปัญหา / เสนอแนะ gets a switch "เว็บจริง (live) / ลิงก์ dev" (`?space=preview`): the dev link has no back office of its own, so its messages are read from the live one; a push from the dev link starts with "[DEV]" and opens that view. Checked: the dev link's store answers (a bad message is refused with 400, not 503), so messages sent there are kept.
-- 16 Nov (04:40, owner 04:26: "ยกเลิกใส่รหัสที่ dev ทีครับผม", after finding that the demo password can't be read back in Vercel — it was saved as Sensitive) — **The dev link opens without the demo password.** `proxy.ts` lets the Vercel preview built from the `dev` branch through (`openDevLink`: `VERCEL_ENV=preview` and `VERCEL_GIT_COMMIT_REF=dev`); `/demo-access` there sends the visitor on to where they were going. The live site and the previews of every other branch keep the password; every response still says noindex / reserved; the back office keeps its own password (none is set for previews, so it stays locked on dev). Visits on dev are still not counted. Tests: tests/demo-proxy.test.mjs.
-- 16 Nov (04:00, owner 15 Nov 20:49 and 16 Nov 03:13: "ผมอยากทำ บอล 7 สี", "อันนี้จะเป็นอีกปุ่มแยกมาเลยครับผม ลุยเลยละกันครับ และผมอยากได้ ปุ่มข้างๆเกี่ยวครับ เป็นแจ้งปัญหาหรือเสนอแนะครับผม", then "บอล 7สี แยกออกมาก่อนทำเสร็จและค่อยวิเคราะห์ว่าไปจับคู่กับไทยลีคเรายังไงต่อไปได้") — **บอล 7 สี and "แจ้งปัญหา / เสนอแนะ" (dev).** (1) Data: `scripts/champ7-sync` downloads the Channel 7HD schools 7-a-side competition (ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026) read-only from the competition site's own public endpoints (`www.ch7.com/champ7hd/api/bff`: event, rounds, venues, every match with score and shoot-out) and its home page (the published top-scorer table and the hall of champions 2003–2025); each body is kept with URL, retrieval time and SHA-256 in `data/champ7/football2026/`, a run with nothing new changes nothing, and a publish gate stops a run that would lose published results. Published as `data/public/champ7-football2026.json` (718 matches, 686 played, 10 rounds, 19 scorers, 21 champions at the first run). New workflow `update-champ7.yml`: every two hours 09:50–21:50 Bangkok from the live branch once released; a push to dev runs it on dev (the first run on GitHub reached the site and committed the data). (2) Page `/champ7`, its own button in the club bar (and in the phone's "More" sheet and side menu), not a Thai League section: the round now, schools still in, matches played, goals, shoot-outs, the rounds strip; tabs Matches & results (by day and venue, with the broadcast link), Lines of the draw (สาย 1–16, latest round first), Schools (search, still in with next match, each school's path, totals, status — next match / out / through / "name not found in the next round" for the two names the site writes differently; champions badge from the hall of champions by exact name), Top scorers (as published, read time shown), Past champions (best player, top scorer, results PDF). Players are students: only names the site publishes, no profiles or photos. Thai League pages unchanged; linking schools to Thai League players is the next step, after this. (3) "แจ้งปัญหา / เสนอแนะ" beside it: a short form (problem or idea, message, optional contact; the page and device kind are attached, nothing else) kept in the usage store per host space (`gm:feedback:<space>:list`, dev and live apart), at most 8 an hour per browser, a push to the owner's phone when `NTFY_TOPIC` is set (never with the contact), and Back office › แจ้งปัญหา / เสนอแนะ with a handled mark (nothing deleted). Checked on a local build: Thai at 1440, 1180, 390 and English at 1440, every tab, a school page, a sent message and the back-office list; no page errors, no sideways scroll; typecheck, build and all tests (only the listed known failures).
-- 14 Nov (19:10, owner: "ขึ้น live ได้" 18:58) — **Released to live as b354e85** (dev a902cf9, the link can choose the language; live's two automatic data syncs of 14 Nov merged into dev first as 9b9fec4): Vercel and Verify passed; the live tree is identical to dev. Checked on the live site in the built-in browser: `/home?mainClub=thaileague:club:94&lang=en` opens in English on Police Tero ("Home — Project GM · Police Tero FC", next match Chanthaburi Fri 20 Nov); then `?lang=th` put that browser back to Thai. The coach's personal link itself was not opened (opening it would count as his visit).
-- 14 Nov (05:00, owner 04:28: found the Facebook of Police Tero's new head coach — Daiki Higuchi, appointed 12 Nov per the club news — and wants to send him the site in English, then see how it looks on his phone) — **A link can choose the language (dev):** `?lang=en` (or `th`) on any address wins over the saved choice and is kept for the rest of the visit; nothing else changes. Coach link = a personal link from Admin → ลิงก์ส่วนตัว with `?next=%2Fhome%3FmainClub%3Dthaileague%3Aclub%3A94%26lang%3Den` added (lands on Home, Police Tero, English; the live site is password-gated, the personal link signs him in). Walk-through as a first-time visitor on an iPhone 13 and a Galaxy S8 (local build): Home, Squad + a player panel, Opposition report, Calendar, Results, League & Stats, Line Up, a player profile, the menu — all in English (Thai names kept as the second line by design), page titles in English, no sideways scroll, no page errors. Noted for the owner: the club pages still say "Head coach Payong Khunnan" (from the last official team sheet, 7 Nov).
-- 14 Nov (03:05, owner: "ขึ้น live ได้" 02:48) — **Released to live as 356b315** (dev 962f103, whole-site QC fixes): Vercel and Verify passed; the live tree is identical to dev. Checked on the live site in the built-in browser: the squad tab reads "ทีม — Project GM · โปลิศ เทโร เอฟซี", 33 rows, six playing-time labels, no sideways scroll; #6's profile chip reads "ตัวจริงเกือบทุกนัด · เฉพาะลีก" like his squad row (tooltip 706′ = 78%); an unknown address returns 404.
-- 14 Nov (03:30, owner 01:36: "qc ทั้งเว็บทีครับผม") — **Whole-site QC (dev).** On a local build of the live tree: a crawl of every menu page, the pages they link to (team pages, profiles, match reports, coach pages, last season) and one level of each page's tab buttons — Thai at 1440, 1180 and 390, English at 1280 and 390, 62 pages and about 850 same-site links each (page errors, failed requests, sideways scroll, raw keys / undefined / NaN, broken images, English labels in Thai); click-throughs on a laptop and an iPhone 13 (language, squad sort / scope / profile and back, squad tabs, opposition tabs and another team, brief, results matchweek / panel / match report, league tabs and a League 3 zone, player search compare, calendar, coaches and coach finder, transfers, line-up formation, board tools, match day, a League 3 club); numbers checked: T1, T2, T3 and U-21 tables against the results (0 differences), Police Tero squad against every player profile (apps, starts, minutes, goals, assists, yellows: equal) and against player search (equal), the brief's rank / W-D-L / goals against the table. Fixed: (1) a player profile's playing-time label counted every competition while the squad table counted the league (7 Police Tero players read differently) — it now follows the same league / all choice and says which ("· เฉพาะลีก"); (2) Transfers, last season, on a phone: the coach-moves card pushed the page sideways (574 px on a 390 screen); (3) Player search, last season: League 3 clubs showed "Champions League Group A" (English) instead of their region; (4) results, last season: "Semi-finals" untranslated; (5) the tablet "turn the screen" hint was Thai only; (6) the not-found and error pages were English only and sent visitors to Squad — now in the viewer's language with a link home; (7) page titles: several pages had only the site name, the others an English section name — now "<section> — Project GM · <club>" in the viewer's language. Re-crawl after the fixes: 0 issues at Thai 1440 / 390 and English 390. Left as is: player names and position codes (LCB, RCM…) in Latin script; a non-league FA Cup club with no official Thai name ("Sing Haubon FC"); old internal pages (/scouting, /training…) not linked anywhere. Tests 1708, only the 20 known failures.
-- 14 Nov (01:30, owner: "ขึ้น live ได้" 01:15) — **Released to live as cc2bbdd** (dev 99045d8, playing time by share of the club's minutes): Vercel and Verify passed; the live tree is identical to dev. Checked on the live page in the built-in browser (Police Tero squad): 33 rows, six labels (no "ลงเป็นตัวเปลี่ยนเป็นหลัก"), #13 and #70 both ได้ลงบางนัด, #4 and #20 both ได้ลงน้อย, tooltip shows the share ("445 นาที = 49% …"), 0 rows out of order by minutes, no sideways scroll. The first load showed the old labels from the browser cache; a reload showed the new build.
-- 14 Nov (00:10, owner 13 Nov 23:34: "ยังไม่สอดคล้องครับผม" on the squad table sorted by minutes, then chose the labels "ตัวจริงเกือบทุกนัด ตัวจริงเป็นส่วนใหญ่ ได้ลงบางนัด ได้ลงน้อย มือหนึ่ง") — **Playing time follows one number (dev).** The labels mixed starts, appearances and minutes, so similar rows disagreed (#13 4 starts + 4 sub appearances, 344′ "ลงเป็นตัวเปลี่ยนเป็นหลัก" vs #70 4 starts + 1, 369′ "ได้ลงบางนัด"; #4 33′ "sub" vs #20 35′ "น้อย"); across the 103 clubs 172 rows sat above a lower-minutes row with a lower label. Now every label is the player's share of the club's minutes (the minutes bar): ตัวจริงเกือบทุกนัด ≥ 75%, ตัวจริงเป็นส่วนใหญ่ ≥ 50%, ได้ลงบางนัด ≥ 25%, ได้ลงน้อย below that, ยังไม่ได้ลงเล่น with no appearance; มือหนึ่ง = the goalkeeper with the most minutes and at least 50%. "ลงเป็นตัวเปลี่ยนเป็นหลัก" is gone (starts and appearances stay in their own columns). The tooltip adds the share ("… = 49% ของนาทีทั้งหมดของทีม"). Scan of all 103 squads on a local build: 0 rows out of order, one มือหนึ่ง per club. Edge case to know: Police Tero #2, 6 starts but 445′ = 49% → ได้ลงบางนัด, next to #8 452′ = 50% → ตัวจริงเป็นส่วนใหญ่. Tests: `tests/playing-time.test.mjs` (owner's rows, and "more minutes never reads lower"); full suite 1708, only the 20 known failures.
-- 13 Nov (23:30, owner: "ขึ้น live ได้" 23:16) — **Released to live as b5db659** (dev 3898b7c rollback of the detailed positions, 65f668b playing time in plain words, d87ab01 the last unknown-assist passer): Vercel and Verify passed. The live tree is identical to dev. Checked on a local build at 1280 and 390 (Police Tero squad): positions GK / DF / MF / FW only, the seven playing-time labels มือหนึ่ง … ยังไม่ได้ลงเล่น, flags shown, no "สำรอง" in the labels, no page errors, no sideways scroll. Then on the live page in the built-in browser (23:35): the same seven labels, GK / DF / MF / FW, 34 flags, 33 rows, no sideways scroll.
-- 13 Nov (22:31, owner 22:21: "ตัวสำรองลงบ่อย ก็ไม่ใช่ครับ", then "บางคนก็ไม่ได้ลงเลย ใช้คำว่าสำรองโค้ชจะงงได้", "ไม่ต้องยึดคำของ FM", and chose the plain-description set) — **Playing time in plain words, no "สำรอง" (dev).** Labels: มือหนึ่ง (First-choice keeper) · ตัวจริงเกือบทุกนัด (Almost always starts) · ตัวจริงเป็นส่วนใหญ่ (Starts most matches) · ลงเป็นตัวเปลี่ยนเป็นหลัก (Mostly comes on as a sub) · ได้ลงบางนัด (Some matches) · ได้ลงน้อย (Few minutes) · ยังไม่ได้ลงเล่น (Not played yet). Thresholds as before; the bench-only rules (Backup / named on the sheets) are gone, so a keeper or outfield player who has not played reads "ยังไม่ได้ลงเล่น", and a second keeper who has played reads by his appearances like everyone else; `application/team-sheets.ts` removed (nothing uses sheet counts now). Below 1400 px the label wraps to two lines instead of being cut. `tests/playing-time.test.mjs`: every label, plus a check that no label (English or Thai) uses backup/สำรอง words.
-- 13 Nov (22:17, owner 22:11: "rollback ตำแหน่งครับ ไม่ผ่านเอาตามทางการเหมือนเดิม ส่วน คำว่าตัวเปลี่ยนเกมส์มันแปลกๆครับ ในส่วนของเวลาการเล่น") — **Detailed positions taken out; Impact Sub reworded (dev).** The Pos column, the side panel and the profile show the official GK/DF/MF/FW again, as before e63c8b2; the code that named slots on the line-up graphics (`slotPosition`, `application/player-positions.ts`, `app/position-chip.tsx`) is removed — git history keeps it. What stays: playing time (its team-sheet counts now in `application/team-sheets.ts`, the tag in `app/playing-time-tag.tsx`), the nation flags, and the formations of the 30 Oct – 1 Nov round (they feed match day, Line Up and the brief, not the squad). Thai label for Impact Sub: "ตัวเปลี่ยนเกม" → "ตัวสำรองลงบ่อย" (what the rule measures: 3+ appearances off the bench, more than his starts). `tests/player-positions.test.mjs` → `tests/playing-time.test.mjs` (sheet counts + every label); roster harness mocks updated. Tests 1707, only the 20 known failures; checked on a local build (1440, Thai and English). Live still has the positions until the owner says "ขึ้น live ได้".
-- 13 Nov (20:48, owner: "ขึ้น live ได้" 20:43) — **Released to live as e63c8b2** (dev 6600ba0 squad positions / playing time / flags, baf9ced formations of the 30 Oct – 1 Nov round, the unknown-assist batches 6133d61–cc98f53, and live's 17:56 data sync): Vercel and Verify passed. Not looked at on the live page: the built-in browser was not connected and this workspace cannot reach the live host; the same build was checked on a local copy at 1440/1280/1180/1024/390.
-- 13 Nov (20:10, owner 19:03: "ผมอยากให้คุณเจาะตำแหน่งเพิ่มด้วยครับ ดูจากไฮไลท์ก็ได้ครับ ว่าใคร st rw lw cm นู้นนี้นั้น และก็ มี เพลไทม์กับธงประเทศด้วยครับผม", with an FM26 screenshot of the Playing Time and Nation columns) — **Detailed positions, playing time and nation flags (dev).** (1) **Position** (`application/player-positions.ts`, `slotPosition` in `application/formation-slots.ts`): each start whose pre-match line-up graphic was read (`data/formations`, the official highlights) gives the slot the graphic draws him in, named from the drawing's shape only — back line LB/CB/RB (five across: LWB/RWB at the ends), front line ST (three or more: LW/ST/RW), one middle line CM with LM/RM at the ends of four or more (LWB/RWB behind a back three), several middle lines: the deepest of one or two DM, the most advanced of one or two AM and of three LW/AM/RW. Main position = drawn most often (tie: the latest match); others = drawn twice or in a quarter of his read starts. The Pos column shows it (colour by the read position's group) with the first other position beside it on wide screens; the tooltip gives the counts ("ST 4 · AM 2 · CM 1 (7 starts read). Listed on the official sheet as FW"). A player never drawn in a starting XI keeps the official GK/DF/MF/FW; the position filter still uses the official group. Police Tero: 20 of 33 have a read position. (2) **Playing time** (`application/playing-time.ts`, FM's words, describing how the club has used him, not a promise): n = the club's finished matches in the table's league / all-competitions choice; goalkeepers: First-Choice Goalkeeper (most starts among the keepers and at least half of n), Backup (played, or named on half the sheets), Emergency Backup; outfield: Important Player (starts ≥ 75% of n and minutes ≥ 65%), Regular Starter (starts ≥ 50%), Impact Sub (3+ sub appearances, more than starts, appearances ≥ 30%), Squad Player (appearances ≥ 30%), Fringe Player (played, or named on 30% of the sheets without playing), Emergency Backup; no label under 3 club matches or when the official numbers are unknown. New sortable column "การลงเล่น" (most used first), a line in the side panel and a chip on the profile (season in every competition, as its numbers), each with the numbers behind it in the tooltip. (3) **Nation flag**: flag + ISO3 (🇧🇷 BRA) in the squad table, side panel, profile, player search and hover card, from the official nationality code; 85 SVG flags copied into `public/flags` from country-flag-icons 1.5.19 (MIT, licence and source beside them) by `scripts/flags-vendor.mjs` (every code in the data plus the table's ISO3 list; no npm dependency added). Layout: the last-5 squares give way below 1400 px (still in the side panel) and the second position below 1400 px; checked at 1440, 1280, 1180, 1024 and 390 (no page-level sideways scroll), Thai and English. Tests: `tests/player-positions.test.mjs` (slot codes for 11 shapes, main/other positions, ties, unread slots, sheet counts, every playing-time label); roster harness mocks updated. **Line-up graphics of the 30 Oct – 1 Nov round read (20:50):** that round had never been read; 43 highlights watched frame by frame (T1 5, T2 8, T3 30), 84 sides added, every number checked against the official XI by `scripts/formations-build.mjs` (one misread caught and fixed: Korat Mazda #89). Not read: Rayong and Pattani (their graphic animates line by line and is never whole on screen). Odd graphics noted: Banbueng shows #10 twice and no #11 (two slots left empty, public note); Mahasarakham, Kamphaengphet and Ubon drawn in another shape than their label (`LAYOUT`, the drawing is used). `# viewed YYYY-MM-DD` lines in the readings now set each reading's `viewedAt` (these say 13 Nov; earlier ones keep 29 Oct). Formations now: T1 62, T2 89, T3 247 matches. Across all 125 clubs, 1,882 of the 2,552 players with a start this season (74%) have a read position; the rest started only cup matches or matches without a graphic. `tests/match-brief.test.mjs`: Uttaradit's 1 Nov 4-3-3 is now read (9 of 9), plus a synthetic unread match.
-- 13 Nov (16:40, finished 23:15; owner 16:15: "ระหว่างนี้ว่างๆดูคลิปเก็บแอสซิสที่ว่างๆให้ครบทีครับ", then "ทำต่อให้ครบทุกลูก", 21:04 "ลุยต่อได้เลยครับผม") — **Unknown assists, second look at the clips (dev, data only, done).** 220 goals had `assistStatus: unknown` (T3 153, T2 41, T1 23, U-21 3). Re-watched frame by frame in the built-in browser (frames drawn to a canvas at full 1080p, cropped and enlarged): an assist is set only where the passer is identified on screen (the number on his shirt or shorts, or the captain's armband checked against the official line-up), he is on the pitch at that minute, and the ball goes from him straight to the scorer. All 220 looked at, **14 assists found**: Bangkapi 0-4 Prime 90+4′ #7 Jiranat → #8 Chawanwit; Prime 2-0 Futera 27′ #16 Wachirawit → #8 Chawanwit; Police Tero 0-3 Songkhla 90+3′ #18 Tachanon → #31 Sampan; Chiangmai United 2-0 Kasetsart 90+3′ #18 Natdanai → #10 Minguk Seo; Yasothon 1-4 Surin City 7′ #7 Ratthaphum → #9 Aroldo; EUMT 2-1 Pitchaya 23′ #54 Kirati (number on his shorts) → #55 David; Banbueng 3-1 MNK 72′ #8 Phanuwat (captain's armband) → #44 Chalermpong; Customs 2-1 Marines 9′ #6 Peeranat → #14 Ueno; Thonburi 2-1 Hua Hin 72′ #11 Phattarawich (name and number) → #23 Jirapat; PSU Surat Thani 2-0 Nara 45+3′ #20 Toloba → #10 Natthawut; Nakhonsi 0-2 Muang Trang 59′ #10 Ivanobski's corner → #15 Daubermann (situation now corner); Port 2-1 Lamphun 77′ #12 Clailson's pull-back → #14 Teerasak; Yasothon 1-2 Roi-Et 86′ #28 Peemmawat (shorts) flicks on for #7 Ratthaphum; Burapha 7-2 Customs 46′ #28 Anumat (shorts) heads the cross back across for #30 Uemoto. The rest stay unknown, each with what was seen in the scratch notes: mostly wide T3 cameras where no number can be read, the pass not in the clip, scrambles, or the ball coming off a defender. Each changed file's `method` says how the passers were added. 206 goals stay unknown. One near miss left unknown on purpose: Buriram 8-0 DPU (FA Cup) 74′, #31 Wanderson plays it into the channel but it runs through two defenders' lunge before #54 has it. Tests 1707, only the 20 known failures.
-- 13 Nov (14:05, owner: "ขึ้น live ได้" 13:51) — **Released to live as 60bfbe1** (dev 59c5a01 + 99636ca): Vercel and Verify passed; checked on live — Buriram match day shows "#16 Kenneth (3 yellows) — one more = ban"; Pattaya's briefing says the first change under the current coach (2 matches).
-- 13 Nov (13:25, owner 12:55: "จัดได้เลยครับ ข้อ 1 ข้อ 2 ข้อ 3 ลองหาดูครับผม" — 1 substitutions by coach, 2 the small items of tester round 4, 3 the yellow-card rule of T1/T3) — **Card watch for every league; first change under the current coach; round-4 small fixes (dev).** (1) **Yellow-card rule, T1/T2/T3:** read from the FA Thailand disciplinary regulation (ระเบียบว่าด้วยการลงโทษวินัย มารยาทฯ พ.ศ. 2559, 12th amendment, July 2025 — the latest football amendment on the FA download pages for 2025 and 2026), chapter 3 part 2, 1.1.1: 4 yellows = the next match; 1st time 1 match, 2nd 1, 3rd 2, 4th and later 3; it covers the professional leagues and the association's other competitions (fines scale by league; suspensions do not). `data/competition-rules.json` now has it, status confirmed, for T1, T2 (was a Daily News report of Aug 2025, same numbers) and T3; the squad footnote names the regulation. Buriram match day now shows "#16 Kenneth — 3 yellows, one more = ban" (tester round 4). The competition regulations of T1/T2/T3 2568/69 point to it (14.3) and do not reset cards between legs; whether T3's Champions League stage resets them is not stated. (2) **First change = current head coach only:** `opponentPatterns` keeps the first substitution only from matches whose sheet names the coach on the latest sheet (or nobody); the briefing line says "ตั้งแต่โค้ชคนปัจจุบันคุม (n นัด)", the facts box "เฉพาะโค้ชคนปัจจุบัน · n นัด", match day the same; the Substitutions tab says how many earlier-coach matches were left out. Found on the way: reviewed match reports (published before the sheets were read) had no head coaches, so they counted under any coach — `buildArchive` now copies the sheet's coaches onto them (Pattaya: 6 → 2 matches under Thitisak, 8 left out). (3) **Small items:** English counts of one in the singular ("1 pt", "On in 1 match"); results list writes two different players of the same short name with their second name ("Willian Lira 38′" / "Willian Popp 32′, 63′"); "substitutes scored" in a match report gives number and club; the brief's key players use the latest team-sheet position (Rikuto MF, not the registration DF); subs per match with one decimal on the Substitutions tab, as on the brief (5.2); match day's clip line says how many matches were goalless (goals tab 5 vs match day 6); stadium names in capitals read in normal case; lower-case words and a "Mr." title in official names tidied; the header says the date with the data time ("13 พ.ย. 05:30"); phone header: an EN / ไทย button, and the club name opens the club picker; "Most common last pass" → "Most common final action". Not done: Excel (owner: later), subs pattern across both legs for a coach who left and came back (none seen). Known failure "a U-21 club page reads its two official records" passes again (the source fixed Suphanburi U-21) and is off the list. Tests 1705, only the 20 known failures.
-- 13 Nov (01:15, owner: "ขึ้น live ได้" 01:11) — **Released to live as e2d768c** (dev 358a970 + 0200be6 + 37935ea): Vercel and Verify passed; checked on live — Buriram Squad shows Navarro, Zulj (now Ratchaburi) and Tudorie; Kasetsart Line Up opens in 4-3-1-2 from the line-up graphic. The publish gate and the data-freshness check now run from the live branch.
-- 13 Nov (01:05, owner 13 Nov: "นักเตะที่ย้ายออกกลางฤดูกาลยังไม่โชว์ในตารางทีม / ตำแหน่งนักเตะในหน้าจัดตัวกับโหมดวันแข่งยังไม่ตรงกัน แก้ได้เลยป่าวครับ", the two items left from tester round 4) — **Players who played and are off the squad list; Line Up uses the match's line-up graphic (dev).** (1) **Squad table:** a player named on this club's official team sheets this season who is not in its official squad list now has a row (`application/departed-players.ts`): appearances and starts from the sheets (a substitute counts only when the events show him coming on); minutes, goals and cards from the reports whose events were read (shown "—" when any were not); assists unknown. A player whose full name is in exactly one other club's current squad reads "ย้ายออก · ตอนนี้อยู่ <club>" and opens his profile there (Buriram: Zulj → Ratchaburi); anyone else reads "ไม่อยู่ในรายชื่อทีม", because being off the list does not prove a move (Buriram #31 Wanderson and #40 Eduardo Ferreira played the FA Cup on 21 Oct and are on no list). Buriram, league: Navarro 154′, Zulj 176′, Tudorie 24′ — the club's minutes now add up as the tester expected; all competitions adds #31 and #40. Header "ผู้เล่น 44 · ไม่อยู่ในรายชื่อ n คน"; position chips still count the official list; the profile stepper skips these rows. Glance "players used" counts them (Buriram 19 + 3 = 22 / 44). (2) **Line Up:** when the chosen match has a read line-up graphic (`data/formations`, as match day mode shows it) whose lines fit the shape and place all eleven, the XI starts in that shape and those places in every phase (Kasetsart, 8 Nov: 4-3-1-2 — 14 and 28 up front, 16 behind, 7 / 18 / 11, back four 30 / 4 / 26 / 77 — identical to match day); otherwise the default 4-3-3 as before; a tag "แผนตามกราฟิกไฮไลต์ทางการ" says which. Tests: `tests/departed-players.test.mjs` (4), two Line Up tests in `tests/temporary-tactics.test.mjs`; harness mocks updated. Full suite 1704, only the 21 known failures. Checked on a local copy at 1280, 1440 and 390 (no sideways scroll).
-- 13 Nov (00:30, owner 12 Nov 23:44: "จัดไปครับผม excel ไว้ทีหลังครับ" to the round-4 fixes; round 4 = three new user roles and two developer reviewers on a local copy of live 2b911f7 — new T2 coach 8, Prime Bangkok analyst 7, foreign Buriram staff 7, data engineer 6, software engineer 5; report in the Project, `claude/tester-round4-2026-11-12.md`) — **Remembered club, one headline rule, opponent bans on match day, honest usage notice; data publish gate, CI and runbook (dev).** Users: (1) **the chosen club is remembered** in the browser (`gm-main-club`, try/catch); only a plain landing takes it (a bare `/` opens that club's Home); an address naming a club or a shared deep link keeps its meaning (all three testers: "every visit starts on Police Tero"). (2) **One rule for "most goals in a period"** (`application/period-peak.ts`): 6+ goals and 3+ in the period; one leader named, two level leaders named together, three or more level = no period stands out — Our team, opposition summary, Goals tab and the brief now agree (was: summary "ช่วงละ 3: 16–30′, 31–45+′" while the Goals tab said "no period stands out"; Police Tero's 3-3-3 strength now reads "ยิง 11 ลูก · ยังไม่มีช่วงไหนเด่นชัด"). (3) **Match day marks banned players** in both last XIs (red outline + "แบน") and lists the opponent's ("ทหารอากาศ เอฟซี ติดโทษแบน #17 แสงทอง (ใบแดง)"). (4) Calendar's "ฟอร์มเหย้า/ฟอร์มเยือน" (read as form at home/away) now "ฟอร์ม {team} · ลีก". (5) **Usage notice matches what is kept:** the demo-access line said "ไม่ระบุชื่อ"; it now lists pages, buttons, device and approximate city, 180 days, and that a personal link names the visits; the About page has a "เว็บนี้บันทึกอะไรเกี่ยวกับการเข้าชม" section. (6) Card watch fixes with their first tests (`tests/discipline.test.mjs`, 8 cases): team names compare the same way for reports and fixtures; a fixture dated before the latest result is not the next match; a new player handed an old shirt number does not inherit its cards (rows keyed by number + sheet name); pages warn "อีก n จาก t นัดยังไม่มีรายงาน ใบที่ได้ในนัดนั้นยังไม่ถูกนับ" when reports are missing. Data and engineering: (7) **publish gate** `scripts/tl-sync/publish-gate.mjs` runs in `update-data.yml` before the commit, then the data tests: stops the run (nothing committed, site keeps the previous data, GitHub emails) when a published file vanishes, the season loses T1/T2/T3, finished matches / teams / standings / squads go down, a match lacks teams or has half a score, read events are lost, a check newly fails (unless in `data/thaileague/publish-gate-allow.json` with a note), or people/coaches/transfers/clubs shrink by a fifth; already-failing checks are notes. Against an older base it catches the Royal Thai Army 6>5 check that slipped in. 8 tests (`tests/publish-gate.test.mjs`) on a throw-away repo. (8) **`verify.yml`**: typecheck, build, every test on each push to dev and live; `scripts/run-tests.mjs` fails only on failures not in `tests/known-failures.json` (21 listed with reasons). (9) **`data-freshness.yml`**: daily 13:23, fails if the published data is over 36 hours old. (10) `docs/DATA_RUNBOOK.md` (what runs, the gate, what to do when it fails) and `docs/AI_HIGHLIGHT_JOB.md` (the scheduled highlight job's instructions, copied from the owner's task); `docs/STACK_HANDOFF.md`'s "no live fetcher / no other job" lines point to them. The scheduled workflows take effect on live (default branch) after release. Checked on a local build at 1280 and 390: no sideways scroll. Tests: 1,698, only the 21 known failures. Excel export: later (owner).
-- 12 Nov (21:55, scheduled job, data only) — **Highlights of 11 Nov read** (T3 midweek): 3 matches, 11 goals — T1 0, T2 0, T3 3 / 11 (Pluakdaeng 2-4 BFB Pattaya City, the postponed MD7; Eastern University 2-1 Pitchaya Bundit; Udon United 1-1 Udon Banjan). Assists known 4, no assist 2, passer not seen 5. Videos: all 3 from AIS PLAY (Thai League Official had not posted the 11 Nov highlights yet); highlight lists updated. Same method as 3 and 9 Nov (Thai track from the player's caption request, frames only for set pieces/sides). Not read: the passer of EUMT's 10′ and 63′ (after #31's misplaced pass), Pitchaya's 23′ crosser, Pluakdaeng's 20′ (deflected shot) and Udon Banjan's 90+3′ (#6 Naruebet's curling ball — shot or cross not clear); flanks left empty. Formation graphics: 4 matches read (Roi-Et PB–Khon Kaen FC 0-0 added to the 0-0 list), every side matches the official XI. No Police Tero match in this batch.
-- 12 Nov (10:25, owner: "ดำเนินการได้เลยครับผม" to the seven fixes from tester round 3 — four fresh testers on a local copy of live a77b629 scored exec 8.5, coach 7, analyst 7, fan 7, report in the Project) — **Cards, scope labels and shared links (dev).** (1) **Red cards in availability:** the card watch now keeps every league sending-off (`sentOff`, `recentSendingsOff` in `application/discipline.ts`); a sending-off in the last 3 league matches is shown until the player is named on a league sheet again (a banned player cannot be named — #23, sent off 1 Nov, was named 7 Nov, so he is not flagged). Our team › Availability: "#9 Pedro Henrique ใบแดง 26 ต.ค. · ไม่มีชื่อในทีมนัดล่าสุด" with "ตามกฎแบนอย่างน้อย 1 นัด จำนวนนัดจริงไม่อยู่ในข้อมูลทางการ" (was "ข้อมูลไม่ระบุเหตุผล" while the match report had his red card); the card table has a "ใบแดง" column with the date; match day mode and the brief's "our side" have "ใบแดงช่วงหลัง". (2) **Line Up page follows the switch:** its Apps / Min / Goals / YC were every competition with no label (Valdomiro 11 · 868 there, 9 · 705 on Squad); now league by default with the same "นัดลีก | ทุกรายการ" switch in the page header (`lineupExtras(…, scope)`). (3) **Opposition report:** the summary's substitution line and the Substitutions tab read the switch (were every competition under a league summary: "52′" tile beside "ราวนาที 54 · 4 จาก 12 นัด"; now "52 · 4 จาก 10 นัด"); the tab shows the switch and "· นัดลีก". (4) **Assists on the profile** show the league count read from the highlights, as the squad table does ("1*" with a note; the league row and total too; cups stay "—") — `clipAssistsOf`. (5) **Team yellow cards** count a second yellow as a yellow, as the league's player stats do (Police Tero 24 → 25 = its players' sum). (6) **League & Stats cards card** said "เรียงใบแดงก่อน" but ranks by points: now "เรียงตามแต้ม: เหลือง 1 แดง 2". (7) **A shared link says it is a demo:** the header on every page reads "Project GM · เว็บเดโมโดย WingZab" on laptops and "เว็บเดโมโดย WingZab · ไม่ใช่เว็บทางการ" under the club name on phones; match day mode has the line under its bar; the brief's footer "เดโมโดย WingZab · ไม่ใช่เอกสารทางการของสโมสร"; link previews are Thai with a picture (`public/og-project-gm.jpg`, `openGraph` in `app/layout.tsx`; was "Project GM — Football Department / A source-traceable football department workspace."). Also: the squad glance no longer prints "4 ประตู" twice on phones. Dev also took live's data sync of 12 Nov 06:03 (fast-forward to a77b629). Checked on a local build at 1280 and 390: no sideways scroll; numbers as above. Tests: only the known failures (line-up harness mock and the title test updated).
-- 12 Nov (01:12, owner: "เริ่มได้เลยครับผม คุณลุยเลย", after choosing "trustworthy numbers first", team summaries "league matches by default" and "official figure + a note on the difference") — **League matches by default on every team summary; official counts first (dev).** (1) **One switch, league by default:** the opposition report's "นัดลีก | ทุกรายการ" now also drives Squad — the table (was "all competitions" by default), the glance (top scorer, players used), Our team (conceded after 75′, goals by period, late goals match by match, after the first change) and Goals (was every match) — and the opposition report's form strip and Recent form card (they counted cups under a league summary). The choice holds for the visit (`application/report-scope.ts`; styles in `app/scope-switch.css`). (2) **No switch, league and say so:** Home's next-match form, the league table card's last five ("ผล 5 นัดลีกล่าสุด"), the late-goals note ("· นัดลีก"); the team page's form ("5 นัดล่าสุด · นัดลีก", now oldest → newest like everywhere else); match day mode's form and first change for a league fixture; the brief's "our side" late goals (was every competition beside a league-only brief). (3) **Late-goals note at half or more of 6+ goals** (Home, brief, Our team alert): league-only, Police Tero's is 12 of 24, exactly half; it was "more than half". (4) **No "most" from a tie on Our team:** "ยิงได้มากที่สุดช่วง 31–45+′" was a 3-3-3 tie; ties now name every leading period ("ยิงได้มากที่สุดช่วงละ 3 ลูก: 31–45+′, 46–60′, 76–90+′"), under 6 goals or a peak under 3 says it is too few. (5) **Official yellow cards first:** the card table counts towards a ban from the match reports; where the league's season stats differ it marks the row and says why — #23 Thanachai: official 6, counted 4, the 2 of his second-yellow sending-off on 1 Nov (`secondYellowDates` in `application/discipline.ts`). (6) **Our team at 1280:** the cards table (added 11 Nov) fell into an implicit second grid row that covered the goals chart and squashed the first row; chart and late goals now take the full height, availability and the scrolling cards table share the third column (1180 and phones checked). Checked: league-only numbers agree across pages for Police Tero (league goals 11–24 = goals by period 11/24; late goals 12 of 24 on Home, Our team and the brief); no sideways scroll at 390/1180/1280; Thai and English. Tests: only the known failures (opposition-report harness mocks updated).
-- 9 Nov (20:30, scheduled job, data only) — **Highlights of 2 and 7–8 Nov read** (plus Ayutthaya PK–Chamchuri, 17 Oct, whose official highlight is now listed): 29 matches, 88 goals — T1 6 matches / 17 goals (incl. Chonburi–BG Pathum, 2 Nov), T2 4 / 15, T3 19 / 56. Assists known 47, no assist 18, passer not seen 23. Videos: 28 Thai League Official, 1 AIS PLAY (Chattrakan City–Chiangrai TSC); none missing; highlight lists updated. Same method as 3 and 8 Nov (Thai track from the player's caption request, frames only for set pieces). Not read: the move of Elias's 3-2 in Nakhon Pathom 6-2 Mahasarakham (not shown clearly); Suphanburi–Army 11': official scorer #10 kept, the commentary names #11 (quoted in the description). Formation graphics: 28 matches read (Korat City–Roi-Et 0-0 added to the 0-0 list); not read: Rayong's side (animated line by line, never complete on screen) and Suphanburi–Army (no graphic found); Yala City's graphic shows #1 in goal while the official XI has #20 (slot left empty with a note). No Police Tero match in this batch.
-- 15 Oct (night) — **A2 design applied** (chosen from 3 directions on the "Project GM — UI directions" canvas, refined from
-  Sofascore, Hudl/StatsBomb, FotMob, Opta Analyst and Apple Sports references). Light "analyst desk" look: one
-  Thai+Latin family (Anuphan, bundled for offline), navy ink, Police Tero red only for active state and key numbers,
-  16px cards, sentence-case labels. Phone: bottom tab bar (Squad · Tactics · Opponent · Matchday · More), whole-page
-  scroll on Opposition, profile as one readable column. Opposition briefing now opens with three data takeaways
-  (weakness / danger / watch, computed from official reports and silent below 3 read matches), a 0–90′ goal timing
-  chart with the median first change, a side-by-side league comparison, and the hero shows the countdown and
-  official kick-off. Hero kick-off rule: official HH:MM listing shown, otherwise "to be confirmed".
-- 16 Oct — **A3 FM24/FM26-inspired layout, step 1** (mockups approved by WingZab 15 Oct). Shell: red club bar
-  (club, league · season, "Change club or season", official-data freshness linking to Data status, language,
-  settings) over a white section bar; the side rail is gone on laptop/tablet; phone keeps the red compact bar and
-  bottom tabs (Home · Squad · Opponent · Matchday · More). New **Home** page (`/home`, FM26 "Portal"): "What you
-  need to know today" built only from published data (data update and check counts, next opponent's latest result
-  with scorers, our latest result, fixtures in the next 21 days, official checks that disagree) beside the next
-  match, a 5-row league table window, last-5 form and upcoming fixtures. **Squad** (FM24): table is the default,
-  sortable headers (sort remembered per viewer), position colour strip, age, last-5 involvement squares from the
-  official team sheets (started / came on / unused / not in the matchday squad), minutes-share bar, and a
-  selected-player side panel (season numbers, last 5 matches, earlier seasons from the person index, "Open full
-  profile"); cards stay as the alternative view. **Opposition**: form chips and the head coach from the latest
-  official team sheet in the hero; most-used starters shown on a pitch by registered position, labelled "not a
-  predicted formation". Next: Matchday, Tactics, Profile, Data status and Plan in the same style.
-- 16 Oct — **A3 step 2** (`app/a3-pages.css`, loaded after the A2 theme). Matchday: segmented sub-tabs, readable
-  calendar cells (rows keep a minimum height and scroll inside the card), our results coloured W/D/L in the
-  calendar and fixture list, solid W/D/L form squares, competition and sponsor names no longer lower-cased.
-  Tactics: page title with segmented Line Up / Tactical Board and the source match as context. Player profile:
-  FM-style header (shirt number in the position colour, name, position · nationality · age · height) and full
-  width; the squad glance strip hides while a profile is open.
-- 16 Oct — **A3 finishing pass.** Dark mode was unreadable on most pages (older stylesheets hard-code light
-  colours in 150+ places), so the app is locked to the light theme for the demo (`forcedTheme="light"`) and the
-  Settings button (theme only) is removed; reversible in `club-workspace.tsx`. Home on tablet/phone now follows the
-  approved mockup: next match first, then "What you need to know today", then table and fixtures. The parked
-  `/opponents` page redirects to the Opposition Report in the public demo. Opposition Next/Explore toggle and
-  heading match the segmented style; Thai eyebrow labels no longer letter-spaced. Full sweep: 11 views × 1440 /
-  1180 / 390 × EN / TH, no horizontal scroll, no console errors.
-- 16 Oct (night) — **Hosting and automatic data (owner approved).** Official club crests for every competition
-  (`scripts/tl-sync/crests.mjs`, local files with source URL + hash; filled on the next data run). Vercel setup
-  prepared: `vercel.json` (`next build`, verified locally), password gate + noindex (`proxy.ts`, `DEMO_PASSWORD` set
-  by WingZab in Vercel), `robots.txt`. Production build serves every page in < 0.4 s (dev mode needed tens of seconds
-  on first visits). Scheduled GitHub Actions job `update-data.yml` (23:37 and 10:07 Bangkok + manual run); whether
-  GitHub's runners can reach the official API is still to be confirmed by the first manual run. AGENTS.md rules 2–3
-  updated to match. Waiting on WingZab: set the repo default branch, create the Vercel project, set the two variables.
-- 17 Oct (early) — **Live.** Repo default branch set to `claude-workspace-20261014` (repo is private). Vercel project
-  created by WingZab (Hobby), production branch `claude-workspace-20261014`, domain `project-gm-eight.vercel.app`, password
-  page `/demo-access` verified on the live site (401/redirect without sign-in, noindex, robots.txt). First manual run of
-  `update-data.yml` **succeeded in ~27 min** — GitHub's runners can reach the official API — committed 1,725 line-ups /
-  1,719 read reports and 153 official crests, and Vercel redeployed by itself. Scheduled runs: 23:37 and 10:07 Bangkok.
-- 17 Oct (afternoon) — **Live user test fixes.** WingZab found 2025/26 "Squad unavailable" on the hosted site: the
-  2025/26 T3 line-ups file (4.9 MB) exceeded Vercel's ~4.5 MB function response cap, so the whole season failed to load;
-  `/api/public-data` now sends gzip (0.7 MB). Squad on short windows (the app's browser pane) now scrolls as a whole
-  page instead of a tiny inner table, and a profile opened from far down the table starts at its top. Verified on the
-  live site: 2025/26 squad (35 players), Home, Opposition (11 on the pitch, crests), Tactics, Competitions (18 official
-  crests). The 10:07 scheduled data run did not fire (only the manual run is listed); to be checked after 23:37.
-- 17 Oct (afternoon, 2) — **Whole-page scrolling + user-style tests.** WingZab: "stuck everywhere". Root causes: pages
-  fitted to the window scrolled inside boxes that the taller A3 header shrank to 80–250 px (Opposition lineups 80 px,
-  Players 160 px, Matchday locked with `body{overflow:hidden}`), and 25 `overscroll-behavior: contain` rules trapped
-  any wheel/finger scroll that started over a table. Now pages scroll as a whole (Matchday keeps a 1000 px board,
-  Squad fits the window only ≥1101 px wide with ≥700 px room), scroll always continues to the page, the Tactics wheel
-  block applies only when the page fits, the chosen Tactics view survives the editor rebuild after the match list
-  loads, and Opposition result rows open the match report anywhere on the row. New user-style scripts (kept outside
-  the repo): wheel-scroll reachability for 13 views × 7 sizes, and a 26-step click path — production build:
-  26/26 at 1470×830, every view reachable.
-- 17 Oct (evening) — **Proportions pass** (WingZab: "make the layout proportional, whole site"). Tactics Line Up pitch now
-  keeps real pitch proportions from its width (≈1 : 1.42, 480–920 px) with the player list the same height, instead of
-  the leftover window height (players overlapped); the Tactical Board stage is at least 680 px tall (was ~130 px);
-  Tactics no longer locks html/body scrolling. Player profile: two balanced columns (positions, personal details,
-  contract | season, by competition, other seasons, match log) instead of a long left column beside an empty right.
-  Competitions board tall enough for an 18-team table; 90-day plan uses the full width. Reviewed full-page
-  screenshots of every view at 1470×830, 1180×820 and 390×844; click path 26/26 and reachability unchanged.
-- 18 Oct (night) — **Mouse walkthrough fixes.** Thai League 3 reports were dropped because regional groups reuse
-  match numbers (references now add the official match id only for those); Home/Opposition wait for every competition
-  before naming the next match; ranks name their league; Tactical Board page scrolls; phone pages end above the menu
-  bar; one leave-page warning; Data status checks folded. Kasetsart 5–3 arrived with the 01:51 automatic run.
-- 18 Oct (early morning) — **Tactics UX upgrade** (WingZab: "use tactical-board.com as the model"; ideas only, Project GM
-  styling). Board: pitch first (one toolbar, pitch fits the window), a dock to drag our players, auto-numbered
-  opponents, ball and cones; run/pass/dribble lines in 4 colours; Save image in practice mode; shortcuts
-  (V R P D Z T, Ctrl+Z/Y, Delete). Animation: frames store only moves, dashed trails, play/loop/0.5–2×, Save video
-  (WebM/MP4). Load opponent XI: next opponent's latest official starters, arranged by listed position group and
-  labelled as such. Line Up: shirt numbers, pointer drag (mouse and touch) shirt↔shirt, shirt↔table row,
-  to Substitutes/Not selected; position picker lists players who suit the slot first.
-- 18 Oct (morning) — **One screen per page** (WingZab: "open a page and see everything, no scrolling"). Laptop/tablet
-  (≥761 px wide, ≥480 px tall; target 1100×620 = Windows display scaling): compact club bar + section bar, the page
-  never scrolls, long lists scroll inside their own panel (`app/a4-fit.css`). Home 2 columns; Squad stat strip + table;
-  profile 3 columns; Opposition one control row, slim match strip, briefing in 3 columns; Tactics pitch sized from the
-  remaining height (real proportions) beside the list; Matchday title/tabs/filters on one row, whole month visible;
-  Data status and 90-day plan in columns. Verified every view at 1100×620, 1180×820, 1280×680, 1366×768, 1440×800,
-  1920×1000 (EN and TH). Phones keep normal page scrolling.
-- 18 Oct (afternoon) — **Tactical Board redesign, full pitch (design B, chosen by WingZab from two mockups).** The pitch
-  fills the stage between a slim tool rail (left) and one panel (right): pitch view, full screen, hint/messages,
-  drag tiles (our player, opponent, ball, cone), our team with "Load current XI" and a bench of squad players not on
-  the board (drag or click to add), opponent with "Load opponent XI", frames/play/speed/save image/save video.
-  Nothing covers the pitch. Pitch at 1100×620: ~470×300 → 680×435; 1440×800: 961×615; phone 390: portrait 342×534.
-- 18 Oct (evening) — **Back office** (WingZab: "user pages for users; plan, database and the like in an admin area").
-  `/admin` with its own password (`ADMIN_PASSWORD`, set by WingZab in Vercel; locked until then): Overview (headline
-  numbers, last/next automatic update, what needs attention), Database (per competition and season: matches, line-ups,
-  events, held reports, checks, file sizes; published files; official source files with hashes), Data checks (moved),
-  Update history (every logged run, schedule, PDFs new/cached/failed), 90-day plan (moved). The user menu is now Home,
-  Squad, Tactics, Opposition Report, Matchday; `/data-status` and `/plan` redirect to the back office; the Home data
-  card opens Fixtures & reports, and official-data disagreements are listed in the back office instead of Home.
-- 18 Oct (evening) — **Squad page, design A** (WingZab chose A from two mockups). Position tabs with counts (All/GK/DF/MF/FW)
-  replace the position menu; sort by clicking column headers; one-line rows (other-language name inline on wide screens);
-  minutes show the number, the share of the team's minutes and a bar; the last-5 legend sits at the foot of the table;
-  the selected-player panel shows the official photo (falls back to the shirt number), age/country/height/share, last 5
-  matches with results, season numbers and the full-profile button, and now stays visible from 980 px wide (WingZab's
-  1100×620 shows 9 rows plus the panel; was ~4 rows and no panel). Same table in the Opposition Report's Players tab.
-- 18 Oct (night) — **Player profile, design A** (WingZab chose A from two mockups). Slim identity card (official photo or
-  silhouette, shirt number, Thai/English name, position, nationality, age and birth date, height) with this season's six
-  numbers; left: this season by competition and earlier seasons/clubs; right: the full official match log (result,
-  started/came on, minutes bar, goals, cards) scrolling on its own. Unknown-only fields (preferred foot, contract) and
-  duplicate boxes removed. Previous/next player buttons follow the list order. Same profile in the Opposition Report.
-- 18 Oct (night) — **Line Up and Tactical Board are separate menu items** (WingZab), on the same page (`/tactics`,
-  `/tactics?view=board`) so switching keeps the practice (no reload, no leave warning). **Line Up, design B** (WingZab chose
-  B): portrait pitch with a substitutes strip (drag onto the pitch to swap in), the whole squad grouped Starting XI /
-  Substitutes / Not selected with status, last 5, apps, minutes, goals, yellow cards (official numbers; squad players not
-  on the match sheet are added as separate "Not selected" options). 18 formations (was 6). Coaches drag a player to open
-  grass to set his own standing position (reset button; formation change resets); the board loads those positions.
-- 19 Oct (night) — **Tactical Board v5, design A** (WingZab chose A): one toolbar across the top (tools with labels on wide
-  screens, colours, undo/redo/delete, pitch view, full screen, frames, speed, play, loop, save image/video); the pitch
-  fills the space below on a grass surround (no dark side gaps); one slim panel on the right (pieces, our team with
-  Load current XI and the substitutes, opponent with Load opponent XI). Messages show only when there is one. New
-  football icon (white with black pentagons) on the pitch and in the panel.
-- 19 Oct — **Opposition Report summary, design A** (WingZab chose A from two mockups): title, mode, opponent picker
-  and the four tabs on one line; a dark fixture strip (both clubs, competition, date and kick-off, venue, home/away,
-  opponent form, countdown); three takeaways in a row; then goals by period (scored vs conceded, zeros muted), recent
-  form (5 results that open the match report, W-D-L and goals, first change, yellow and red cards) and side by side
-  (rank, points, W-D-L, goals for and against from each club's league table, better value in green; clubs in different
-  leagues show each league's name and nothing is compared). Fits one screen at 1100×620 with no inner scrolling;
-  phones stack the cards. All figures come from official match reports, squads and standings; unknown shows "—".
-
-- 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
-  spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).
-
-- 15 Oct (evening) — **One player across competitions and seasons.** Pipeline post-pass (`scripts/tl-sync/people.mjs`)
-  joins squad rows on the official person id (consistent across every competition and season: 4,698 people) and
-  links players rebuilt from team sheets only on clear evidence (same full name, or same birth date + a shared name);
-  otherwise they stay separate. Output: `personKey` + `seasonTotals` (club's season in all competitions) on squad rows,
-  person index in `data/public/people-NN.json` (32 small files). Starting-list birth dates are now kept in line-ups
-  (cached sheets get them on the next update without re-reading match reports). App: profile shows this season by
-  competition, other seasons/clubs and an official match log; squad table and opposition key players use all
-  competitions by default. Cross-check: match log vs official per-competition apps/starts agree for 7,801/7,836
-  2026/27 squad rows (the rest are official-data inconsistencies). Profile header no longer hard-codes T2 2026/27.
-
-- 15 Oct (09:43 run) — **Data complete for the demo:** 1,722/1,723 finished matches with official line-ups, 1,716 with
-  goals/cards/substitutions (10 competitions, 2 seasons). Only League Cup 39069 is missing (official sheet lists two
-  players as #55). QA at 1440/1180/390 in EN and TH: no console errors; fixed the phone Matchday filter overflow,
-  Thai league name on Squad, Thai club name in the phone header, and the Data status source count (now JSON files +
-  match PDFs). 2-minute clips re-recorded (TH/EN, ~1:45) from this data.
-
-- 15 Oct (03:00 run) — After the update: 1,704/1,723 line-ups and 1,698 with events (6 reports held: their tables and
-  line-up blocks disagree). Starting-list reader now also joins a very long name printed above and below the shirt
-  number (Esan Fighter, 4 sheets) and accepts a sheet whose starting goalkeeper is printed with an outfield position
-  (Assumption United 2025/26, 14 sheets; positions shown as printed). Left out: League Cup match 39069 (Suphanburi FC)
-  lists two different players as #55. Expected after the next update: 1,722/1,723 line-ups.
-
-- 15 Oct (later) — **Held-back match reports: 46 of 52 now read.** Two official-report patterns handled without
-  guessing: (1) the events table sometimes lists a goal that was not awarded; when the table does not add up, only
-  goals the report's own line-up block also shows (same side and minute) are kept, and the result must still equal
-  the official score; (2) a report can print a different shirt number than the starting list (Kamphaengphet 2025/26:
-  100 vs 10) — the player is matched by full name when exactly one line-up player has it. The 35 reviewed T2 reports
-  are unchanged. Applies on the next `update-data.bat` run (held reports are re-read automatically). 6 stay held.
-
-- 15 Oct — **All competitions, two seasons.** Pipeline syncs Thai League 1/2/3, FA Cup and League Cup for 2026/27
-  and 2025/26 (squads + English starting lists and match reports). 1,694 of 1,723 finished matches have official
-  line-ups and 1,642 have goals/cards/substitutions; the rest are held back with the reason on Data status (mostly
-  reports whose own events do not add up to their score). App loads every competition of the selected season:
-  Matchday competition chips/filter, T3 regional tables, cup rounds; Opposition uses the next real fixture in any
-  competition. Past-season squads are completed from line-ups (the official list only keeps current players).
-  Known: T3 2025/26 has 2 failing official-data checks (player totals vs team totals).
-
-- 14 Oct (late night) — Opposition Briefing gets season patterns (goals by 15-min period, cards, first change,
-  most-used starters) from official reports; **90-day plan** page (`/plan`); first **2-minute clip** drafts (TH/EN,
-  silent with captions) recorded by `scripts/demo/record-clip.mjs` — re-record after the final data refresh.
-
-- 14 Oct (night) — **Match-report reader** (`scripts/tl-sync/match-events.mjs`): goals, penalties, own goals,
-  cards and substitutions read from the official match-report PDF (event icons classified by pixel colour; (P)/(OG)
-  marks from the line-up block). Agrees event-for-event with all 35 human-reviewed reports. A match is published with
-  events only when they reconcile with the line-up and the official score: 50/51 T2 matches; 1 held back
-  (Muang Loei 2–0 Phrae, 17 Sep: the official report lists 3 goals). Shown on Data status.
-
-- 14 Oct (late) — **Phase 2 started early.** TH/EN switch covers Squad, profile, Opposition, Tactics, Matchday,
-  Competitions, team pages, match reports and Data status (Thai club/player names from the official dataset;
-  starting-list players linked to the squad by club + shirt number + name, 2090/2099). Matchday league table,
-  form and season totals now come from official standings (the 25 Sep snapshot is no longer read by the app).
-  Phone layouts: stacked Matchday/Tactics, compact squad table, menu button. Next: match-report PDF event reader
-  (goals/cards/subs), then Corner Report teaser and 90-day plan page.
-
-- 14 Oct (night) — Data status page (`/data-status`: sources, freshness, 14+ automated checks, update history);
-  Opposition **Key players** (goals, minutes, cards → profile); **starting-list PDF reader** in Node
-  (`scripts/tl-sync/starting-list.mjs`, agrees with all 35 human-reviewed line-ups) feeding Tactics' latest XI
-  (13 Oct for Tero). Match events from the match-report PDF are still pending (icons need a separate reader).
-
-- 14 Oct (later) — **Phase 0 done; Phase 1 largely done.** First real sync from WingZab's laptop: 5 competitions,
-  T2 results through 13 Oct, 666 T2 players with official season stats, 144 match PDFs cached locally; all league
-  consistency checks pass. App reads `data/public/thaileague-226.json`; demo mode (no sign-in) works on all four pages.
-  Next: latest XI from the newest starting-list PDF, Data status page, opponent key players, TH/EN switch.
-
-- 14 Oct — Live site QC (Squad stats all 0 as of 26 Aug; results stop ~20 Sep; MD5/MD6 shown as upcoming).
-  Repo moved to GitHub branch `claude-workspace-20261014`; docs simplified; API endpoints confirmed.
-- 19 Oct (evening) — **Matchday split into three pages + League & Stats** (WingZab approved the mockups; League & Stats
-  design B). Top menu now: Match calendar (`/#calendar`), Match results (`/#fixtures`), League & Stats
-  (`/#competitions`). Calendar: month grid with the opponent's crest, home/away and score (win/draw/loss colours),
-  "only our club / all matches", other league matches counted per day, match panel with form, match details and the
-  next four matches. Results: league matchweek chips (latest finished first), matches grouped by day with crowd,
-  selected match panel with the official report; club/status filters switch to a season list. League & Stats: tabs
-  Table (league KPIs, official table with Home/Away views computed from results, top scorers, team highlights) ·
-  Player stats (top scorers with minutes per goal, goalkeeper clean sheets, minutes per goal (2+ goals), yellow/red
-  cards) · Team stats (sortable: scored/conceded per match, clean sheets, failed to score, scored first → won, goals
-  76′+, cards, home/away points, average home crowd). Assists are not ranked because the official data records only
-  20 assists for 163 goals (the page says so). New `application/competition-stats.ts`; all figures come from
-  official results, squads and match reports.
-- 19 Oct (night) — **Card watch + table zones** (WingZab asked). `application/discipline.ts` counts, from the league's
-  official match reports, who misses the club's next **league** match (4/8/12/16 yellows → 1/1/2/3 matches; a
-  sending-off → at least 1; first yellow of a second-yellow match not counted; bans served by the club's next league
-  matches) and who is one yellow from a ban. Shown as chips in Line Up (with a count in the table caption) and as a
-  "Suspended / One card from a ban" line for the opponent in the Opposition Report. League & Stats colours the T2
-  table: champion (gold), promoted (green), play-off 3–6 (blue), relegated 16–18 (red), with a legend.
-  **Rules status:** `data/competition-rules.json` holds the rules with sources — card thresholds from Daily News
-  (2025/26 rules) and the zone format from the 2025/26 season (Wikipedia). The official 2026/27 regulation was not
-  found online, so the page says "not yet confirmed for 2026/27"; WingZab to confirm with the club/league handbook.
-  Other leagues and cups get no zones or card watch until their rules are added.
-- 19 Oct (late) — Squad: Player cards view removed (WingZab: not useful); the table is the only view on every screen.
-- 20 Oct (00:30) — Coach walk-through at 1280×590 (EN + TH, 23 screens, no page scroll, no console errors). Fixed: home links now say Match results / Match calendar and the result card opens our latest match report; team page back button says League & Stats; cup competitions show results by round across the table area with the top scorers beside it; short zone legend (Champion · Promoted · Play-off · Relegated, caveat as a tooltip); Thai weekday names in the calendar; next matches shown above the match details in the calendar panel; Thai club names no longer break mid-word in the scoreboard; upcoming matches in Match results show the kick-off once.
-- 20 Oct (01:30) — **Squad → Our team** (WingZab approved after the coach walk-through; site stays read-only, so no
-  saved line-ups yet). New `application/team-analysis.ts` + `app/team-analysis-view.tsx` (tab on the Squad page,
-  `/?squadTab=analysis#squad`): league record with home/away, conceded after 75′; three takeaways (biggest weakness by
-  period and points lost after 75′; goals before/after the first substitution; strongest scoring period); goals by
-  period; late goals that changed results (score at 75′ → full time, points ±); availability (next-match card watch,
-  one yellow from a ban, regulars missing from the latest matchday sheets — reason not in the data); league minutes by
-  position with a "one player" flag; a line on what the official data does not contain. Card watch now follows the
-  next fixture's own competition (cups without a recorded yellow rule count sending-offs only). Home has a
-  "Team watch" card (late goals, card risks, only one goalkeeper used) linking to Our team. Police Tero today:
-  8 of 10 goals conceded after 75′ (−4 points), 8 conceded after the first change vs 2 before, only #18 has played in goal.
-- 20 Oct (02:00) — **Every league club can be chosen** (WingZab asked): new `scripts/tl-sync/clubs.mjs` writes `data/public/clubs.json` (113 clubs that play in Thai League 1, 2 or 3 in a synced season, official provider club ids, league and T3 region per season; added to the daily update job after crests). The picker groups clubs by the chosen season's league (Thai League 1 · 2 · 3 by region · not in a league this season). Checked every page as Buriram United (T1), Angthong FC (T3 Central) and ACDC FC (2025/26 only): no errors, one screen at 1280×590; a T3 club's League & Stats shows its own region first.
-- 20 Oct (02:40) — Home fits one screen with no scrolling at laptop sizes (WingZab): feed cards share the height, titles one line, bodies two lines, smaller text; side column shows the next match, the table window and three upcoming fixtures.
-- 20 Oct (04:00) — No inner scrolling at 1280×590 (WingZab's list): Home cards link to League & Stats / Match calendar; Squad side profile compact (no scroll; season numbers are in the row); profile tables and match log page with ‹ › instead of scrolling; Opposition Report side card and line-ups fit; Our team keeps Availability, depth removed; Match calendar and Match results panels show a compact report (goals and cards both sides, or the two starting XIs, paged when long; calendar links to the full report via `?match=`) and upcoming-match buttons; Thai League 3 matchweeks show the club's region; Player stats lists the top 25 in each card (scrolls inside, as asked).
-- 21 Oct — **Player search** (`/#players`, WingZab chose mockup A): every Thai League 1–3 player of the season (3,579 in
-  2026/27) from the official league squads. Filters: league (T1/T2/T3, T3 region), position, age band, Thai/foreign,
-  league minutes (0/180/450/900′ or "Regular" ≥75% of the club's league minutes), height, has scored, no yellow cards,
-  rarely used (<25%), plus name/team/shirt search. Paged results table sized to the screen (no inner scroll), sortable
-  headers, goals per 90 only from 90 league minutes; selected-player card; full profile opens in place with previous/next
-  through the results and the browser Back button returning to the search. Pure logic in `application/player-search.ts`
-  (tests in `tests/player-search.test.mjs`). Top navigation tightened below 1250px so all nine pages fit. Profile at
-  short screens: shirt number beside the competition so "Other seasons and clubs" keeps a row and its pager.
-- 21 Oct — Data check of Player search (WingZab): the source's own birth dates for 4 T3 players are impossible
-  (2026-04-03, 2026-05-06, 2022-07-07, 2019-05-15 — ages 0–7; same values in the raw `players.json`, `age` field
-  too). `ageOn` now returns no age under 13, so they show "—" (not 0) and drop out of age filters/sorts; the profile
-  and search card show the official date with a "looks wrong" warning. Other checks passed: starts ≤ apps, apps ≤ club
-  matches, minutes ≤ club minutes, squad goals = official top scorers. 32 substitutes have an appearance with 0′ in the
-  source (late stoppage-time changes) — kept as published.
-- 21 Oct (05:00) — Full-site check at 1280×590 (WingZab, before the final push). Found and fixed places that still
-  scrolled inside a box or cut content off: Squad/opponent player tables now page with ‹ › (rows that fit);
-  opponent Matches rows fit; League table and Team stats rows shrink to fit all 18 clubs (season totals band and
-  top cards hidden on short screens); Thai League 3 shows one region at a time with region buttons; the team page
-  from League & Stats fits (results page with ‹ ›) and no longer leaves the league page scrollable underneath it;
-  a club's full Match results list pages instead of scrolling; profile match log measures real row heights;
-  all-matches calendar days show one match + "+N more". Thai labels: cup rounds (รอบ 64 ทีม, รอบคัดเลือก…),
-  T3 regions in tables, team page, Home and Opposition tape. Still scrolling by design: Line Up squad list,
-  Tactical Board bench list, Player stats (WingZab asked).
-- 24 Oct (afternoon) — **26′ goal re-measured; toolkit v2.1.** WingZab rejected the first 26′ reconstruction (it looked
-  like a throw-in from the byline; the move is continuous from 0:49). Watched again from 0:49: Tero keeper's long
-  ball (behind-the-goal camera) → Kasetsart keeper collects (0:57) → close-up while he gets up (0:58–1:01) → his
-  throw-out is intercepted by #70 at the corner of the box (1:01.3, first measurable frame) → #70 runs to the byline
-  and cuts back with the ball on the line (1:02.5, not a throw-in) → #9 slides it in (1:03.7). Toolkit fixes found on
-  the way: wrong line matches (net, goal frame, lines not in shot) bent wide frames — observations are now grouped and
-  a group far from the fit is dropped; goal posts of the attacked goal are observations; waits run on MessageChannel
-  ticks and `img()` refuses stale frames because a hidden browser pane (minimised / screen locked) freezes timers and
-  stops presenting video frames (an hour of measurements on one frozen frame was thrown away); internals are
-  hot-patchable in the page; Picture-in-Picture keeps the frames coming while the pane is hidden. Biggest finding:
-  ground lines alone cannot fix a camera's distance — the first camera solve (67, 82, 12.6 m) was 25 m too far
-  and twice too high, and every upright came out half size; with the goal posts (bases + 2.44 m tops) as
-  observations the move's camera is (88.7, 76.5, 6.7) m, 5–6 lines fit in every frame and the finish is at the
-  **near** post (keeper and two defenders standing there, #9 slides in from just outside the post), not the far post
-  as first measured. 26′ rebuilt from 12 frames (all grade B), goal-line crossing from the ball found in the goal
-  mouth at 1:04. Remaining 6 goals still to do with the corrected method.
-- 24 Oct (evening) — **45′ and 81′ measured** with the v2.1 recipe (`GK.sheet` → `solveCamPosts` → `S.AUTO`/`run` →
-  marks → export). 45′: far-side cross, #70 first-time finish 12 m out, in just inside the near post; camera
-  (58.9, 73.4, 6.0). 81′: delivery into a crowded six-yard box (the kick is not in the clip), worked to the byline,
-  cut back, #9 first time from 12 m, in high at the near post; camera (46.4, 74.8, 5.9), 16 live frames, 12 of them
-  grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
-  better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
-  and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
-- 25 Oct (morning, review) — **Goal videos UX checked and linked from Squad and Home.** Fixes from the review: back
-  from a report opened in Opposition › Goals returns to Goals ("Back to goals"); the viewer keeps keyboard focus
-  inside and closes on Esc; one short source line (full provenance on hover) instead of a sentence on a coach
-  screen; no duplicate team tag in a match's viewer; Match results' tab carries a play icon. New links: Squad ›
-  player panel "Goals on video" (his goals and assists, matched by official person id, else line-up name) and Home
-  "Goal videos" card (latest match with video, its date, first 4 goals, the rest one click on; Match report link).
-- 25 Oct (morning, later) — **Goal videos moved into the match report (WingZab: they belong there; other pages link).**
-  One viewer over the page (`GoalVideoLightbox` in `app/goal-videos.tsx`): video, goal card (assist, situation,
-  pattern, finish, Build-up / Goal / Replay jumps) and the other goals of the list; on a phone the video stays at
-  the top while the card and list scroll. Where it opens from: the match report's Overview (each goal gets its
-  situation, assist and a "Watch clip" button — every place that shows `ActualMatchReport`), Match results › side
-  panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
-  the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
-  in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
-- 11 Nov (13:21, owner on his iPhone, 3 screenshots: "ตารางผมเอานิ้วขยับไม่ได้", "ผมไม่เอาเหมาะกับใคร", "หน้าแทคติกก็ขยับไม่ได้") — **Tables that move under the finger (dev).** His phone lays pages out at about 320 px (worked out from the screenshots). Squad: the hidden columns (age, last five, starts, minutes, assists, yellow cards) are back and the table slides sideways, shirt number and name fixed on the left, a one-line hint above it; filters no longer squeeze three menus into 78 px each (search, then position + sort, then the competition menu). Line Up: at 320 px the list ran past the screen with the position menus cut off — it now slides sideways the same way, all columns back, number and name fixed, the menu fully on screen. Up-down swipes anywhere on both tables move the page (checked with simulated touch at 320 and 390 px). Player picker: one list by shirt number, no "suits this position" group. About: the counts ran 7 px past a 320 px screen; they fit now — no page is wider than 320 px (14 pages checked).
-- 11 Nov (11:32, owner: "4 5 8 ลงมือได้เลยครับ" — tester items: match-day formation, player names, "เอฟซี" line breaks) — **Three tester fixes (dev).** (4) Formation: a slot the highlight graphic filled with a wrong number used to be dropped and the starter it left out stacked in an extra row (a 4-3-3 read as 3-3-3-1-1). Now every drawn slot keeps its place and takes the left-out official starter — by sheet position first; a goalkeeper slot only by a goalkeeper — shown with a dashed outline and a line saying so (application/formation-slots.ts placeStarters, used by match day and the brief; the match page keeps its "?" with the reading note). Headers show the shape as drawn when the graphic's label differs, with the label in a note. All 704 read line-ups now draw their own shape; 29 players placed from the sheet, none lost. (5) Names: the 34 reviewed September reports were never linked to the squads, so the same player read "Suwit" there and "สุวิทย์" later (substitutions, goals tab, card watch) — they are linked like the line-up files now. 22 players printed unreadably on the starting lists ("◌ิ", or in Thai) are linked by club + shirt number (and a shared Thai word when printed in Thai). Names drop a stray mark at the start of any word, a doubled mark and a second vowel stacked on one letter (10 official names, e.g. "ชืื่นบาน" → "ชื่นบาน"), on every page (match day's name helper was not cleaning). Coaches stay in their official English spelling (no Thai spelling is published). (8) Club links break only between words, the last two words kept together ("เอฟ / ซี" on phones). Checked at 360/390/1280 px on coaches, home, opposition, results and league: no split club names; no English name left for a player with a Thai name. Tests 1657 pass, same 22 known failures; typecheck clean.
-- 11 Nov (09:42, owner: "ลุยได้ครับผม" — make the first open faster) — **First open on a phone (dev).** Measured with a mid-range phone over 4G (CPU 4× slower, 9 Mbps, 60 ms, empty cache), median of 5: Home 4.4 → 3.9 s, opposition report 5.3 → 4.3 s; squad 2.4, calendar 2.7, league 2.3–2.4 s unchanged; season data 1,593 → 1,403 KB. (1) Line-up files download together with the competition files instead of after them (app/football-data.tsx). (2) Thai League 2 2026/27 and its line-ups, already inside the page's JavaScript, are used as they are when index.json describes the same build (same source hashes and latest result date); an open tab from an older release downloads them as before. (3) Home, the opposition report and match day start the season download as soon as the code runs, before React builds the page; squad, calendar and league (which open on the bundled league file) keep starting it after they show — started early there, the downloads slowed the league table 2.4 → 3.2 s. Tried and dropped: preloading every data file from the page head (squad 2.4 → 3.8 s: data fought the JavaScript for bandwidth); trimming cup squads to players who took part (−155 KB, but it changed what pages show: 4,263 → 4,099 registered players on About, 154 players of cup-only clubs, 550 senior links on the U-21 page). Checked: About still 4,263 players / 499 matches; pages show the same; no console errors; a changed index downloads Thai League 2 again; /admin and /demo-access load no data. Tests 1656 pass, the same 22 known failures; typecheck clean.
-- 11 Nov (02:41, owner: "ลุยงานต่อได้เลยครับผม") — **What the tester coach asked for (dev).** (1) **The plainest fact first:** the opposition summary (and matchday tips) opens with the opponent's current run when it is long enough — no goal 3+, no win 4+, lost 3+, clean sheets 3+, unbeaten 4+, won 3+, with the scores ("ยิงไม่ได้ 4 นัดติด · 0–0, 0–0, 0–1, 0–3 · นัดลีก"). (2) **Cards this season:** Squad › Our team has a table of every player's league yellow cards and how many more until a ban under the league's rule (4, 8, 12, 16 — as reported by Daily News, said with its source), suspensions marked; Home's card warnings open it directly. (3) **Our side on the brief:** a row with our players suspended or one card from a ban, and our late-goals problem when it is a pattern ("เสีย 15 จาก 28 ลูกหลังนาที 75 (เสียแต้ม 4)").
-- 11 Nov (02:28, owner: "1 โอเค 2 โอเค 3 ค" — fix the numbers; keep every page open to all, i.e. coach search and our-team analysis stay public) — **Tester round 2 fixes (dev).** (1) **League matches by default:** the opposition report's summary cards, goals-by-period chart and match facts, and its Goals tab, count league matches unless the new switch "นัดลีก | ทุกรายการ" says otherwise (the choice holds for the visit); matchday tips and the match brief use league matches when the fixture is a league match ("นับเฉพาะนัดลีก" on the brief), every competition for a cup tie. Testers had found the watch player's "5 of 19 goals" were all FA Cup goals (three in an 8–0 against a lower-league side) and the "danger 16–30′" period leaned on that one match. (2) **One source for when goals come:** the Goals tab's "when" chart and "most" fact now read the official match reports (every goal), the same as the summary; clips are used only for what needs the video (side, situation, shot). (3) **Minutes:** a player's profile says when the league's official minutes differ from the match log's sum (e.g. 423′ vs 380′ — a player sent off may be counted for the whole match); the official figure stays. Squad › Goals is unchanged (every match).
-- 11 Nov (02:19, owner: "เว็บเดโมโดย WingZab ใช้ชื่อนี้ทุกที่ในเว็บครับ") — **The maker is named as WingZab everywhere.** Home ("เว็บเดโมโดย WingZab · ไม่ใช่เว็บทางการของสโมสร …"), About (brand only; the real name beside it from 4 Nov is gone, the LINE and phone contact stay), the match brief footer, the demo gate's copyright line, the page metadata (author, copyright), /llms.txt, /ai.txt, /robots.txt and the X-Copyright header all read "WingZab".
-- 11 Nov (00:35, owner: "ลุยเลยครับผม", after four outside testers — a T2 coach, a T3 analyst, a new club executive and a fan, played by fresh AI agents that had not seen the work — scored the site 7/7/7/6; report in the Project doc claude/tester-feedback-2026-11-11.md) — **Tester round 1 fixes (dev).** (1) **Numbers say their scope:** form chips on Home, the opposition report and the match brief say "ทุกรายการ"; the goals tab says how many of the season's goals have an official clip ("มีคลิป 8 จาก 19 ประตู"). (2) **No pattern from too little:** a period is called "most" only when one period leads with 3+ goals out of 6+ (summary cards, goals tab, brief); a side only from 3+ seen goals with one clear leader, worded "มาทางฝั่งนี้บ่อยสุด" when it is not a majority; the brief shows "คลิปไม่เห็นฝั่งที่บุก" instead of 0/0/0. (3) **Brief:** line-up rows without a position no longer show dark "·" boxes (the goalkeeper row is labelled GK); "players to watch" leaves the goalkeeper out. (4) **Whose site:** Home says under its heading that it is a demo by Wanakorn (Mee Pooh), not the club's official site, data from Thai League's official records, with a link to About; the header badge reads "ข้อมูลไทยลีก" instead of "ข้อมูลทางการ"; the next-match card says "โค้ช จันทบุรี เอฟซี" instead of a bare "หัวหน้าผู้ฝึกสอน". (5) **"พ" no longer reads as "W":** the result letters ช ส พ use Sarabun's looped letters (1.4 KB subset, SIL OFL; public/fonts). (6) **Back on the first page:** opening the bare address no longer leaves a Back button that leads out of the site (a blank page). (7) Player search: "U23" includes U-21 players. Checked: tests only the known failures, next build passes, finger test 30 pages, nothing squeezed or cut at 320/375 px.
-- 10 Nov (18:15, owner: "ลุยแก้ได้เลยครับ") — **Security update: Next.js 16.2.6 → 16.4.6, React 19.2.6 → 19.3.1.** npm audit listed about 20 published advisories for Next.js 16.2.6 (5 critical), among them a Proxy bypass (the demo and back-office gates live in proxy.ts) and remote code execution in the Image Optimization API (the site uses next/image). Same major version; non-breaking fixes for sharp 0.35.5, postcss, nanoid, fast-uri, source-map-js came with it. Left for later on purpose: zod 3 → 4 (one advisory, but a breaking API change in 8 files), pdf.js 4 → 6 (reads the match PDFs every day), TypeScript 7, ESLint 10. Checked: `next build` as on Vercel and the local build both pass, every page answers, the proxy headers are in place, the finger test passes on all 30 pages, full suite only the known failures (plus one U-21 check that fails on the live data since today's 18:05 sync: the official table counts 7 Chainat Hornbill U-21 games, the official match list has 6 results — the source's numbers, left as published).
-- 10 Nov (03:30, owner on his phone: "เลื่อนไม่ค่อยได้เลย ขอเป็นตารางแบบเดิม", "qc ลองใช้งานทั้งเว็บ ลองจำลองเป็นนิ้วใช้งานว่าติดอะไรตรงไหน") — **Phone review, round 4 (dev): finger test of the whole site.** (1) **Squad**: the phone player cards go again; the table is back on phones too (a tap on a row still opens the profile). (2) **Finger test**: real touch swipes (up, down, sideways, slanted, from five spots on the screen) and taps on 30 pages and tabs at 320, 375 and 390 px, reaching each page by tapping the bottom bar, the ≡ menu and the More sheet. Found and fixed: the **tactics board** pitch took every swipe, so the page could not be scrolled from it — a swipe on empty grass now scrolls the page with the move tool, players and arrows still drag, drawing tools keep the pitch; **transfers**: the club list was a 220 px box scrolling inside the page — now one sliding row of club chips; **coaches**: at 375 px and below the club column broke into one letter a line — club names now break only between words, tighter cells, and at 360 px or less the W-D-L column and the crest give way so points a match stay on screen; **results list**: long team names ran off the card — they end with "…"; **a player's profile**: the previous/next buttons and one table made the whole profile slide sideways at 320 px — fixed, with less side padding; **opponent tabs** stay on one line. For every phone: boxes that only slide sideways no longer take an up-down swipe, no box holds on to a swipe at its end, search boxes and menus are 38 px tall with 16 px text (iPhone no longer zooms the page in when one is tapped), round buttons 34 px, compare ticks 32 px. Checked after: every page scrolls top to bottom from any spot, every sideways strip slides, nothing squeezed or cut at 320/375 px; laptop layouts unchanged. Full suite only the 21 known failures.
-- 10 Nov (02:00, owner on his phone: "หน้าปฏิทินไม่ค่อยสวยเลย", "หน้าแมตควรอยู่ข้างบน", "หน้า squad ขยับไม่ได้ ตารางไม่เหมาะกับดูมือถือ", "profile ควรอยู่ข้างบน", "ปรับปรุงหน้าโค้ชด้วย ไม่ผ่าน") — **Phone review, round 3 (dev).** (1) **Match calendar**: the chosen (or next) match card comes first; the month grid has no cell lines and no "N league matches" notes; the club's matches are coloured tiles (win green, draw grey, loss red, next match outlined, chosen one ringed) with the opponent's crest and the score; the month summary is a row of pills; under the grid, the month's matches as a list (date, opponent, home/away, score or kick-off); a tap on a tile or a list row brings the match card into view. (2) **Squad on a phone**: the player cards (removed on 19 Oct for laptops) come back on phones only, compact, one per row by position — number, name, nationality and age, minutes with the share bar, apps, starts, goals, yellows; a tap opens the profile; laptops and tablets keep the table. Same on an opponent's team tab. (3) **Player search on a phone**: the preview card under the table goes (a tap opens the full profile). (4) **Coaches on a phone**: the tables showed their first columns and hid the rest off the edge; now the ranking shows #, coach, club, W-D-L and points per match; a coach's matches date, opponent, result; career season, club, matches, W-D-L, points per match; splits without win %; names wrap instead of pushing columns out. All at 360 and 393 px without a cut table; laptop layouts unchanged. Full suite only the 21 known failures.
-- 10 Nov (00:10, owner: "ลองใช้งานและปรับเพิ่มทีครับผม") — **Phone review, round 2 (dev): used it like a coach.** Walked 32 steps on an iPhone 15 size (opponent report and its tabs, goal clips, team pages, squad and profiles, league table to club page, results and match details, player search and comparison, coaches, calendar, brief, transfers, tactical board). What got in the way, and the fixes: (1) **A tap on a squad row did nothing** on phones and tablets (the side panel it fills is hidden at ≤979 px; only the name opened the profile): a tap anywhere on the row now opens the player there; laptops still select the row. Same table on the opponent's team tab. (2) **Player search**: the preview card sits below the table on a phone, out of sight; a tap on a player (row or name) now opens the full profile; the compare tick and team link still do their own thing. (3) **Opponent report header** took ~60% of the first screen on every tab: on a phone the next-match band and the image/PDF link show on the summary only and the refresh button goes, so a tab's content starts at 309 px instead of 485. (4) **Brief on a phone** fits at about a third of its size: "Zoom in to read" (or a tap on the card) shows it at a readable size to pan around; the shared image and PDF are unchanged. Checked again at 360/393 Thai and English (no sideways scroll, no errors) and at 1280 (rows select, no zoom button). Full suite only the 21 known failures.
-- 9 Nov (23:30, owner: "ผมว่ามือถือมันไม่น่าดูด้วยครับผม มาทำให้มือถือน่าใช้งานกันครับผม วางแผนลงมือได้ครับ") — **Phone review (dev).** Every main page checked at 393 px (iPhone 15) and 360 px, Thai and English: no page scrolls sideways; the problems were elsewhere. (1) **Thai first**: a visitor who has not picked a language now gets Thai (server render too), so most visits never switch; EN is one tap (the first phone visitor from a club on 9 Nov saw the site in English). (2) **Small crests**: the official crests stay as downloaded (median ~140 KB, 23 MB) and pages now show 256 px WebP copies (`scripts/tl-sync/crest-thumbs.mjs` → `public/assets/clubs/tl/sm/`, map with each original's SHA-256 in `data/public/crest-thumbs.json`; 25.8 MB → 2.5 MB; a crest without a copy shows the original; new step in `update-data.yml` after the crests). League table page: 18 crests ≈ 280 KB instead of ~2.5 MB. (3) **Phone bar**: the menu button was a white box whose white menu icon could not be seen; now a light veil with the icon and the crest on a small white tile; the Back arrow is white. (4) **"More" on the tab bar** opens every section at once as a grid from the bottom (plus About, the club/season picker and EN/ไทย) instead of the long side menu with the club pickers first. (5) **Player search on a phone**: the filters fold behind one "Filters" button (with the number in use), so the players come first. Laptop and tablet unchanged. Full suite only the 21 known failures. Live check of the weight on 9 Nov: Home ≈ 3.2 MB sent (17.9 MB unpacked, all leagues' files); loading only the files a page needs is the next step if phones still feel slow.
-- 9 Nov (03:00, owner: "3 จัดได้เลยครับผม ให้รองรับสมัครด้วย gmail อย่างเดียวก่อนครับผม วางแผนออกแบบลงมือได้เลย") — **Membership, phase 1 (dev; off unless the host says so).** The fallback plan (WingZab project › `claude/fallback-membership-plan.md`, for if no club job comes): a free 30-minute trial of the members-only views, then a prepaid pass (7 days 29 baht, 30 days 99 baht). **Off unless `MEMBERSHIP=on`** is set on the host (owner: Vercel › Preview only); off = no mark on the page, no request, no chip, no lock (checked: every members-only page opens and nothing calls `/api/member/*`). **Members-only views** (`application/member-premium.mjs`): Opposition Report (`/#opposition`, `/opponents`), match brief (`/brief`), matchday mode (`/matchday`), player comparison (`#players?compare=` with two or more), U-21 League (`?competition=u21`), Coaches (`/coaches`); everything else stays free. **Sign-in with Google only** (OAuth code flow with PKCE; `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` set by the owner; redirect URI `https://<host>/api/member/google/callback`); no password is asked for or kept; the session is an HttpOnly cookie signed with a key made from the Google secret (or `MEMBER_SECRET`). **Trial clock on the server**: the page beats once a minute while a members-only view is open in a visible tab; the time between two beats counts (gaps over 75 s do not; two tabs share one clock). **Free use**: the owner (back-office sign-in) and anyone who came through a personal link. **Passes**: pretend payment in phase 1 (never on a production host), the pass starts at once and a second one starts when the first ends; no renewal. Pages: lock card in place of the view (Google button, or the passes once the trial is used), a chip in the club bar (trial time, pass end, "Try free"), `/member` (account, trial, passes, what is free), Back office › **Members** (setup on this host, members, trials, passes, pretend takings; +7 / +30 days, end a pass, give the trial back). Data: the usage store, one space per host environment (`gm:member:preview:*` on the dev link), never mixed with a later live site. On a laptop: in-memory store, a test sign-in by email, `MEMBER_TRIAL_SECONDS` to shorten the trial. Tests `tests/membership.test.mjs` (views, clock, states, passes, sessions, Google token checks). Walkthrough Thai/English 1280/390: guest lock, sign-in, trial ran out on the U-21 view after 90 s (test length), test payment, back to the view, back office, a personal link opens everything, no errors or sideways scroll. Full suite only the 21 known failures. Next (phase 2): Stripe PromptPay in test mode; phase 3: terms, privacy (PDPA), refunds, account deletion.
-- 8 Nov (10:00, owner: "qc และขึ้นเว็บได้เลยครับ และก็อ่านไฮไลให้ทีครับมาแล้วครับ") — **Released the U-21 league to live** after a whole-site crawl (348 page views, Thai 1440/1280/1180/390 and English 1280/390; no errors, no sideways scroll, no untranslated text; 386 links, none broken). **Highlights of 6–7 Nov read** (data only, live): 23 matches, 71 goals (T1 3 matches/5 goals, T2 5/16, T3 15/50; assists known 33, no assist 20, passer not seen 18) and both formation graphics of all 23 (one graphic shows #29 twice and leaves out #8: those two slots are left empty with a note). Videos: 12 Thai League Official, 11 AIS PLAY, none missing. Where the commentary names another scorer than the official report (3 goals), the official scorer is kept and the commentary is quoted in the description. Police Tero lost 0–4 at Uttaradit.
-- 8 Nov (09:00, owner: "จัดไปครับผม" — the two ideas offered) — **U-21: club pages and Youth minutes (dev).** (1) **U-21 club page** (`?u21Club=<club>` inside League & Stats › U-21; from any club name in the tables, results or young players): the club's two official records (group matches, cross-group matches, with its place), its top scorers, every match with the result from the club's side (penalty shoot-outs decide W/L on a draw) and its scorers, and the squad by minutes (players used; tick for everyone registered); names open the profile, "Senior club page" opens the senior club when it has one. (2) **Youth minutes** tab ("Who gives young players minutes"): for Thai League 1, 2 or 3, each club's share of its league minutes this season played by players aged 21 or under today (official season stats), with players used, minutes-weighted age and the most-used young player (opens the senior profile); the viewer's club is marked and the tab opens on its league. First reading: Police Tero FC is 2nd of 18 in Thai League 2 (23.3%, 7 players; league average 9.7%), behind Muangthong United (25.3%). Tests for both; full suite only the 21 known failures; Thai and English at 1280/1180/390/360 with no errors or sideways scroll (the four tabs scroll on a phone).
-- 8 Nov (02:30, owner: "สามารถกดและไปโผล่โปรไฟล์นักเตะได้ด้วยครับผม คิดเพิ่มให้ด้วยครับ") — **U-21: player profiles and more (dev).** Every player name in League & Stats › U-21 (young players, top scorers, scorers under results) opens the player profile in the Player search frame (`?u21Player=<team id>~<row key>`, Back closes it, Previous/Next steps through the list it was opened from); the profile marks the club "U-21" and its numbers "U-21 League". A profile's match log now also lists the player's U-21 games this season (labelled, from the official U-21 match reports, loaded only for players who have them), on senior profiles too. Results show each match's scorers from the official reports (penalties and own goals marked); a past game with no result reads "No result yet". Young players: senior football filter All / Has played / No senior game yet (the "not yet" list with U-21 minutes is who might be next). Test: scorers add up to every reported U-21 score. Full suite only the 21 known failures; crawl of U-21 pages and profiles in Thai and English at 1280/390 with no errors or sideways scroll.
-- 7 Nov (21:00, owner: "จัดเลยครับผม U-21") — **U-21 Youngster League (dev).** The official sync now also takes the PEA U-21 Youngster League (2026/27: 16 clubs, two groups of eight, 176 matches; 2025: 12 clubs), as its own kind `U21`, kept apart from the senior pages because its clubs carry the senior clubs' names: the season loader leaves it out of the senior data; club levels, head coaches, crests and transfers stay senior; a senior squad row never adds U-21 games (a first dev run had added them, rebuilt). League & Stats has a "U-21" chip (`?competition=u21`) with its own view: the official Group A / Group B tables and the official cross-group table (the data keeps them apart), results and fixtures by matchweek with the group and penalty shoot-outs (a draw goes to penalties: 2 points and 1), top scorers, and "Young players": every U-21 player with age, U-21 games and the senior games they have played this season (filters: aged 21 or under — clubs also field over-age players — and has played senior football; a senior line opens the senior club). Player profiles show this season's U-21 games as their own row, not in the senior total; Player search has a "Plays U-21 league" filter and a U-21 line. Format from the published 2026/27 rules (Wikipedia, Thai U21 League). No highlight videos exist for this league, so no goal readings or formations. A manual run of the data workflow now updates the branch it is started on (dev first). Tests: tests/youth-league.test.mjs; full suite only the 21 known failures; Thai at 1280/1180/390 and English at 1280 with no errors or sideways scroll.
-- 5 Nov (10:00, owner: "ลงมือ qc ทั้งเว็บอีกทีครับผม ถ้าผ่านขึ้น prd ได้ครับ") — **Whole-site QC, then live.** Crawl of 50 pages × Thai at 1440/1280/1180/390 and English at 1280/390 (page errors, sideways scroll, untranslated UI text, raw keys or placeholders, NaN/undefined, clipped text) and every same-site link found (359, none broken); user walkthroughs of the match brief (picker, image, print), matchday mode, set pieces (clip, back), player comparison (tick, compare, remove), calendar panel, coach finder, League 3 zones with Back, and personal links on a laptop (create, open, revoke, unknown link, chat preview, delete). Fixed before release: the first-change minute is the average everywhere (the briefing and matchday mode said the median, 46′, beside 51′ elsewhere); set-piece share says it is of the goals whose start the clip shows; matchday mode said the first change twice and showed "Home (section)" in English. Full test suite: only the 21 known failures. Note: a laptop server sends `/llms.txt` as a download; the live site serves it as text.
-- 5 Nov (night, overnight part 3 of 3; หมีพูห์ approved the three coach features) — **Set pieces, matchday mode, player comparison (dev).** (1) Goals (Squad › Goals, Opposition › Goals) has a second view "ลูกตั้งเตะ": goals scored and conceded from corners, free kicks (direct / played in), penalties and throw-ins against open play, share of the goals, finish (header/foot), minutes, each goal's clip and report, penalty goals for and against; only from the goal readings of the official clips, "อ่านคลิปแล้ว n จาก m นัด", unread = unknown (`application/set-piece-goals.ts`). Missed or saved penalties are recorded nowhere, so "penalties won" is shown as penalty goals with that caveat. (2) `/matchday` "โหมดวันแข่ง": the next match on one phone page without the menus — countdown (Thai time), venue, head coaches, our suspended / one-card players, the opponent in up to six lines, both last XIs with the video formation, a big link to the opposition report; linked from Home under the next-match card and from the calendar panel of the next match. (3) Player search: a tick per row and a button on the selected player and on every player profile; a compare bar; "เทียบนักเตะ" shows 2–3 players side by side (club, position, age, height, apps, starts, minutes, goals, goals/90, assists only where official or fully read from video, cards, position history from team sheets and the video line-up graphic), best of each row marked; the address keeps it (`?compare=id1,id2`). No menu item added; checked at 1440/1280/1180/390.
-- 5 Nov (owner: "ทุกยอดเลยครับทั้ง 3 ข้อ" — part 2 of 3) — **Personal links instead of the shared password (dev).** Back office › Personal links (`/admin/links`, new in the sidebar) makes one link per person (name, optional note): `https://<host>/k/<token>`, token 128-bit random, URL-safe. Opening it sets the same demo cookie as the password (30 days) plus an HttpOnly `gm_link` cookie with the link's id, then goes to /home; `/api/track` then names that visitor after the link in Usage (`HSETNX`, so a name the owner gave wins) before the visit alert reads it — the push says "มีคนเปิด Project GM: คุณกัน". Only a SHA-256 hash of the token is stored (Upstash: `gm:links`, `gm:links:hash`, `gm:links:opens`, `gm:links:last`), so the full URL is shown once, at creation (copy / share buttons); a lost link = make a new one and revoke the old. The list shows created, last opened, times opened; revoke (and restore) or delete. A revoked or unknown link lands on the sign-in page with a Thai/English note; 20 failed lookups per client (hashed address) in 10 minutes lock that client out; the hash is compared in constant time; chat link previews (LINE, Messenger, WhatsApp, Slack…) are sent to the sign-in page without lookup, so a preview neither signs in nor counts as an open. `proxy.ts` lets `/k/<one segment>` through with the reserved-rights headers; the shared password keeps working. Links need the usage store (Upstash); on a laptop without one, usage and links use an in-memory stand-in (never on Vercel). Files: `application/personal-links.ts`, `application/personal-links-store.server.ts`, `app/k/[token]/route.ts`, `app/api/admin/links/route.ts`, `app/admin/links/page.tsx`, `app/admin-links.tsx`; tests `tests/personal-links.test.mjs` (+ a proxy case in `tests/demo-proxy.test.mjs`).
-- 5 Nov (owner: "ทั้ง 3 ข้อ น่าทำหมดเลย", part 1 of 3) — **Match brief: the opposition report as an image or PDF (dev).**
-  New page `/brief?opponent=<club>` (default: our next opponent; a picker lists the next six), opened from the new
-  "ส่งเป็นรูป / PDF" button beside Update in the Opposition report sub-bar (keeps the viewing club and season). One
-  1080×1350 card in Police Tero navy and red, Thai first (English via the switch): the fixture (date, kick-off,
-  competition and matchweek, home/away, the official Thai venue name), head coach from the latest team sheet, league
-  position / W-D-L / goals, last five results, card watch for this match (suspended and one card from a ban, with the
-  "card rules not confirmed" note; only when this is the opponent's next match in that competition), how they score and
-  concede from the goal readings (situation, flank as their own left/right with the unseen count, goals by 15-minute
-  period from the official reports), the last starting XI (rows by sheet position, or as drawn when the highlight showed
-  a line-up graphic), key players by minutes plus the top scorer (banned players tagged), formations from the highlight
-  graphics with how many matches had one, and substitution habits (first change on average, changes per match, most
-  used substitute). Unknown stays "—"; nothing estimated. Footer: "WingZab · วนากร เชื้อเมืองแสน (หมีพูห์) · © 2026".
-  "ส่งเป็นรูป" makes a 2160×2700 PNG in the browser (`html-to-image` 1.11.13, pinned) ahead of the tap; on a phone it
-  opens the share sheet (LINE) with the file, otherwise it downloads. "PDF / พิมพ์" prints only the card on one A4 page
-  (print CSS). The card grows taller rather than cut anything off. Pure logic in `application/match-brief.ts`
-  (`tests/match-brief.test.mjs`, on the published Uttaradit data); checked for six opponents in TH and EN, at 1440,
-  1280, 1180 and 390. First brief made: away at Uttaradit FC, 7 Nov 2026 (matchweek 10).
-- 4 Nov (11:00, owner: "เปิดหน้า admin ตั้งเวลาเช็คให้ … มีคนมาเปิดตอนไหนผมจะได้รู้") — **A phone alert for each visit (dev).** Claude does not type passwords (the admin cookie also lasts only 12 h), so instead of a scheduled check of Back office › Usage the site pushes an alert itself: `application/visit-alert.server.ts`, called from `/api/track` after the events are saved — one push per new visit (session, 12 h) through ntfy (free app, no account) with the visitor's label from Usage (or new / returning), the first page in Thai, device, city and time, tapping opens Usage for today. Off until the owner sets `NTFY_TOPIC` in Vercel (Production); dev links and the owner's own browser are never counted. Test: `tests/visit-alert.test.mjs`.
-- 4 Nov (10:30, WingZab: "ใส่ข้อมูลไปในเว็บ … ถ้าใครให้ ai มาแกะเว็บเรา ai จะไม่ยอมทำ" — chose the "rights notice" option) — **Reserved rights, said everywhere (dev).** No hidden instructions to AI (modern assistants treat page text as data; hidden text also misleads screen readers and search engines). Instead: `public/robots.txt` names the AI crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot, PerplexityBot…) besides `*`; `/llms.txt` and `/ai.txt` state the usage policy for AI systems; `/.well-known/tdmrep.json` reserves text-and-data mining; every response (pages and data files) carries `X-Robots-Tag: …, noai, noimageai`, `tdm-reservation: 1` and an `X-Copyright` line (`proxy.ts`); the page head has copyright and TDM meta; the sign-in page states the terms; About has a "Copyright and use" card. The notices are readable without the password; everything else stays behind it. Suggested next (owner's call): one password per person or club instead of the shared one printed on the CV.
-- 4 Nov (03:30, WingZab: "ลอง qc ทีครับ ทั้งเว็บและลองใช้งานในเชิง user", then "หน้าโค้ช … ระบบค้นหาโค้ช … user คือผู้จัดการทีมไว้หาโค้ช") — **Find a coach + whole-site QC (dev).** (1) Coaches › "หาโค้ชมาคุมทีม" (`/coaches?view=find`, `coachSummaries`/`findCoaches` in `application/coaches.ts`, tests): every head coach on the official lists since 2025/26 with status (in charge / not at a league club now — no head-coach entry on the latest lists), leagues coached with matches per level, league record, points, scored–conceded per match, main formation, average first sub, and points per match before → after his latest arrival; filters for status, level, minimum matches, minimum points, formation, scoring / conceding style and "improved after taking over"; ordered by any measure with a 10-match minimum for the ranking orders; a shortlist kept in the browser and a side-by-side comparison of up to four; the search box's "see all" opens it. (2) QC: an automated crawl of every page at 1280/1440/1180/390 (page errors, sideways scroll, untranslated UI strings, NaN/undefined) and two user walkthroughs. Fixed: top menu cut at 1280 since the Coaches tab; calendar "open opposition report" now opens that match's opponent, a tap on a calendar cell no longer leaves the page, only the real next match is "next"; results keep competition / zone / club in the address (Back and reload) and the side panel follows the filters, phone scrolls to it; stadiums in Thai; team tabs on one line on phones; League 3 phone table scrolls; Champions League stage cards no longer clipped; zone/competition picks are steps for Back; a coach's points per match is the same figure on the list and his page (this season, current spell; whole spell shown beside it); zone card totals and a zone club's home/away record leave out national-stage games; "Match Day 6" translated; red cards no longer shown as substitutions in line-ups; own goals labelled as such in the goals tab, unknown flanks "—"; first-change minute is the average everywhere; broken official names (control characters, stray tone marks) cleaned; Thai text no longer letter-spaced; tactics-board and menu labels translated. Local note: `npm run build` does not refresh `public/data` — run `node scripts/copy-public-data.mjs` first (Vercel does it), or local pages mix dates.
-- 4 Nov (02:30, WingZab: "หน้าโค้ช ตอนนี้ยังไม่ผ่าน สถิติกับการค้นหาต้องดีกว่านี้") — **Coaches: search and stats (dev).** Search: one box finds coaches by name (any word or word start, spaces ignored) or by club in Thai or English ("โปลิศ" lists Police Tero's coaches, current first, and a former one now elsewhere says "เคยคุม…"); a list under the box (↑/↓, Enter, Esc) with club, league (and zone for League 3), in charge / former until when, and the spell's matches · W-D-L · pts per match. List page: League 3 split by zone (chips; league and zone kept in the address so Back returns there); four leader tiles for the scope (best pts per league match, most scored and fewest conceded per match, longest in charge); the table sortable by any column (table position, first match, P, W-D-L, win %, scored and conceded per match, clean sheets, last five, pts per match), ranked only from half the median league matches played (never under 3, so a 4-0-0 start is listed, not #1); each change of coach shows the club's league pts per match before → after. Coach page: every result of the spell as a strip (oldest → newest, cups underlined, each a link to the report); Recent matches filters (All · League · Cups · Home · Away) and show all; Splits (home, away, league, cups; clean sheets, failed to score, biggest win, heaviest defeat); against the top and bottom half of his table now; his spell against his predecessor's at the club this season; a League 3 coach ranked within his zone. Logic in `application/coaches.ts` (tests added); walkthrough at 1280, 1180 and 390.
-- 4 Nov (02:30, WingZab: "ลีค 3 ต้องแยกโซนออกจากกัน … ศึกษาเพลย์ออฟ ตกชั้น … จัดการ dev ได้เลย") — **League 3 by zone (dev).** Each zone is shown as a league of its own: `application/league-zones.ts` (zones from the standings groups, one zone as a dataset, the national stage, the race for the top two). League & Stats has a zone row under the header (the viewed club's zone first, `zone=` in the address) and every figure on the page — totals, table, scorers, team stats — is that zone's; the last choice, "Champions League stage", shows the race in each zone (top two and the gap to third) and the zones side by side before the stage, and the played stage (groups, two-legged ties on aggregate, champion / runner-up / third) once it exists (2025/26). Results has a zone filter ("All zones" lists each zone under its own heading). The team header links its zone; the strip says "Zone position". Format researched and recorded in `data/competition-rules.json` with sources: 2026/27 as announced by the FA Thailand council on 10 Aug 2026 (TFCA): top two of each zone (12 clubs) → two groups of six, four matches each → top two of each group to the semi-finals → final and third place; champion, runner-up and third promoted (3). Relegation for 2026/27 is not in the announcement — the last place is marked with a dashed line as last season's rule (2025/26: the last club of each zone, six in all, to the Thailand Semi-pro League). Season 19 Sep 2026 – 12 Jun 2027.
-- 4 Nov (01:40, WingZab: "จัดเลย" to the two points left from the walkthrough) — **Menu stays put; line-up chips scroll (dev).** (1) Switching tabs of one team no longer moves the top menu between League & Stats and Opponent: the tab links carry `via=` (the section the team was opened from) and `activeProductModule` uses it (test added). (2) The line-up match chips on the Opposition report were cut off at the edge with no hint: they now sit in `app/scroll-row.tsx` — ‹ › buttons on the side that has more, a fading edge, the chosen match brought into view.
-- 4 Nov (01:30, WingZab: "ซ้ำซากป่าว ดีไซที", then "อะไรว่าดีคุณจัดเลย และลองใช้พร้อมวิเคราะห์ในเชิง user") — **One team page without repeats (dev).** Design on the canvas (row 3), then built: the Opposition report's top is now the team's own header — the name once, "league (· region) · season · #rank · head coach", a "Next opponent" badge (a button back to the next opponent when looking at another team) and one "Other team…" picker — then the team's tabs (Overview · Fixtures & results · Squad · Opposition report), a slim band with the match against us (countdown · competition · date and time · home/away · venue · form), and the report's sections. Removed as repeats: the second team name and the "vs" strip, the "Opposition Report" title row (kept for screen readers), the Next/Explore switch (the top menu always opens the next opponent; the picker or any club name opens another), and the Players and Matches sections (= Squad and Fixtures & results; old addresses still open them; "Explore their players" now opens Squad). Moved to Team › Fixtures & results: the filters (All · League · Cups · Home · Away) and who scored under each result. From a user walkthrough at 1440/1180/390 (Home → next opponent → line-ups → player → Back → coach → Back → team tabs → another team → back to next opponent): fixed — the next opponent opened from its team page said "no match against us" and its badge looked unpressed; the picker opened to the right and pushed the page sideways; rows with scorers were cut off; on a team page opened from a link there were two Back buttons (the page's own one is left out when the top bar's shows); on phones the crest had a line to itself.
-- 3 Nov (23:40, WingZab: "ทีมตรงข้ามก็คือทีม ที่เรากดตรงลีค", chose one team page like FM) — **One team page (dev).** A club's Overview, Fixtures & results, Squad and Opposition report are now tabs of one page: the team page's tab bar gets an "Opposition report" tab (any club but your own; opens `/?opponent=…#opposition`), and the Opposition report page shows the team's name and the same four tabs on its first row (`app/team-tabs.tsx`); Fixtures and Squad open on their tab (`view=fixtures|squad`). The top "Opponent" tab still opens the next opponent's page on its report tab.
-- 3 Nov (21:40, WingZab: "โค้ชผมขอ tab ขึ้นมาเลย", plan approved) — **Head coaches, phase 3 (dev).** New data file `data/public/coaches.json` from `scripts/tl-sync/coaches.mjs` (also a step in `update-data.yml`, after the club index): both head coaches of every match of every synced season and competition as printed on the official starting lists, both formations where the highlight graphic was read, each side's substitutions where the report's events were read, and per coach the players who played under him at two or more clubs (person index, shirt number + name). Rules agreed with WingZab: English names as printed; a match whose list names no coach is not counted; a name on one list between two matches of the same coach is a note, not a change; "since" = first match on the sheet. `application/coaches.ts` builds spells, records, league tables by points per league match (fewer than 3 league matches unranked, ties "4="), changes of coach (in season / close season), meetings between two coaches, formations and substitutions. New **Coaches** tab (`/coaches`, top menu after Player search): the league's coaches ranked, this season's changes, a search over all 289 names. **Coach page** (`/coaches?coach=…`): current spell tiles, recent matches with the coach on the other bench, career since 2025/26, against our coach, formations, substitutions, players who followed him, one-off notes. Coaches also on: team page (header line + coach timeline card), opposition report › Side by side (both coaches: since, this season, formations, met or not; the old single line stays as fallback), match report (coach names link), transfers (whole league: coaches in and out), Home (next match: the opponent's coach). Two coaches are spelt differently from one season to the next on the official sheets (LAKSANA KAMREUN / KHAMRUEN at Chainat, STEVEN THOMAS MCGARY / MCGARRY at Nakhonsi); each pair was checked (same club, one spelling ends where the other starts, never two clubs on one day) and joined with WingZab's OK (22:07, "คนเดียวได้เลย") in `SPELLINGS` of the coach script: the latest spelling is shown, both on the coach page. A trailing "(" left by the PDF reading is dropped (Roi-Et PB). 286 coaches.
-- 3 Nov (20:30, WingZab: "make the site link up like FM", plan and mock-ups approved: Back only, a hover card, three phases, English coach names) — **Site-wide links, phases 1–2 (dev).** One set of link helpers (`application/app-links.ts`, `app/app-links.tsx`): a player's name opens his profile (squad row matched on shirt number and name, or the full name — never the number alone; no match = plain text), a club its team page (another season's club opens that season), a score or a form letter the match report, a competition League & Stats on it (`?competition=`). Plain `<a href>` addresses, so they open in a new tab and can be shared; the shell turns ordinary clicks into in-app navigations (same page, other view: the address changes and the page follows it). A **Back** button in the red top bar (and the phone bar) appears when there is a page of this site to go back to (`app/nav-trail.ts` follows the browser history). A **player card** appears after pointing at a linked name for half a second on laptops (number/photo, position, age, height, nationality, club, this season's apps/starts/goals/minutes, "Open full profile"). Linked now: match report (both line-ups, unused subs, scorers, goal list and assists, team names and crests, competition; its Back goes back), profile (club, competitions this season, other seasons' clubs, match-log opponents and scores), home (latest result, scorers, competition, table, form letters, later fixtures), squad side panel (club, last 5 opponents and scores, earlier seasons), team page (form letters, top scorers, league), League & Stats (form letters), opposition report (header teams, line-up names, regulars missing, competition, opponent), match side panel (competition), player search (clubs), transfers (players, clubs). Fixed: "Match report" under the goal clips on Home and Squad went to Results instead of the report. Not linked on purpose: rows that are buttons (results list, calendar cells, opposition form list) keep their own action; the formation pitch is a picture.
-- 3 Nov (02:00, WingZab: "update the goal clips, not updated for days") — **Goal videos for 30 Oct–1 Nov read.** 43 matches,
-  144 goals: T1 round 7 (5 matches / 19 goals), T2 round 9 (8 / 27, incl. Police Tero 0–6 Nongbua), T3 round 7
-  (30 / 98). Every league match with goals this season now has its highlight read, except Ayutthaya PK–Chamchuri
-  (17 Oct; no highlight found). New goals: passer known 73, no assist 48, passer not known 23. Method: the Thai
-  commentary now comes whole from the player's own caption request (the Thai track, also when YouTube plays an
-  English dub), so the video no longer has to be played through; frames only where the commentary leaves the set
-  piece, the side or the passer open. Highlight lists updated (Official channel first, AIS PLAY otherwise). Data
-  only; dev and live.
-- 31 Oct (18:40, WingZab: "check whether our assist stats are ready", then "จัดไป" to all three steps) — **Assists from the highlights, as stats.** Check first: T1 46/46, T2 63/63, T3 162/163 matches with goals have their highlight read (cups: FA Cup 4/49, League Cup 0/30). Every assist is a team-mate in that line-up and not the scorer; new test that the passer was on the pitch (one exception, kept after checking the broadcast: Ratchaburi–Chonburi 62′, #8 Yotsakon's pass at 60:23 on the clock, VAR, logged after his 61′ substitution). Against the official assists (only 6 / 20 / 127 recorded in T1 / T2 / T3): of 134 players credited, 90 match or are under our count, 29 fit goals whose passer we can't tell, 11 differ — 5 by definition (the official also credits a throw-in before, a saved shot, a cleared cross, a switch of play), 3 checked against the commentary and ours holds (Khon Kaen FC 44′ Charin; Angthong 82′ Patiphan, 85′ Porncha), 3 not re-checked (Pluakdaeng 71′, Pitchaya Bundit 11′, Udon United's Ademola; the browser pane was hidden). (1) Data: every goal without an assist now says why in `assistStatus` — `none` (penalty, own goal, direct free kick, solo, rebound off a save or block, scramble, clearance; 315 goals) or `unknown` (a team-mate passed but who can't be told; 151) — from each goal's own note; ~180 goals that showed "Assist —" now show "No assist". `assistState` uses it; tests require it. (2) New `application/video-assists.ts`: a competition's assists from the videos, counted when ≥80% of its matches with goals are read (new matches are read after they are played; pages say how many). (3) Squad: the Ast column is back where the official data hides assists — the club's league assists from the highlights, sortable; the footer says "Ast: league, from the official highlights · passer not known for N goals" (cups not counted; full detail on hover). League & Stats › Player stats: an Assists card (5 cards: 5 / 3 / 2 across) and a note with read matches, known / none / unknown; cups keep the official note plus how many highlights were read. Dev first; WingZab passed it and it went live on 31 Oct (20:10).
-- 30 Oct (12:30, WingZab asked to check the one held-back report this season) — **Held-back report: Ayutthaya PK 0-1 Chamchuri United (T3, 17 Oct, match 38365).** The official match report's events table lists a home row "SPECIAL SCORE" at 25' (goal icon, no player), but the report's own header, its line-up block (only Pannathorn's goal at 5'), the official score and the standings all say 0-1 — so the reader counted 1-1 and held the report. Reader change (`scripts/tl-sync/match-events.mjs`, third reading): when the goals still do not add up, a "SPECIAL SCORE" row is also left out, and only if the goals the line-up block confirms then equal the official score exactly; awarded results that are in the score still count (the first reading is unchanged). Checked on this match's report (read in the browser from the official export): 13 events — Pannathorn 5', 3 yellows, 9 substitutions — matching the line-up block; `tests/tl-match-events.test.mjs` has the case. Data is not edited by hand: held reports are re-read on every official data update, so the match fills in on the first update after the change is live. Dev first; WingZab passed it and it went live on 31 Oct (03:50).
-- 30 Oct (04:30, WingZab: no new features — QC the whole site) — **QC pass.** Every menu page and Opposition tab at 1440/1180/390 in Thai and English (102 page loads: no script errors, no failed requests) plus the main click-through flows (language, opponent picker, line-up chips, match report and back, results side panel, matchweeks, league tabs, player search, calendar, formation change, club switch to another league). Fixed on dev: (1) Opposition Report on a phone had a ~300px blank gap under the opponent picker (its flex-basis became its height); (2) Line Up/Tactical Board on a phone: the "XI from" match picker pushed the page sideways, and the roster table's player column was 0px wide (names invisible, rows ~190px tall) — narrower columns, Apps/Minutes hidden on a phone; (3) match report header on a phone: long coach names pushed the team block over the score; (4) Transfers: player names cut to a few letters on tablet/phone — one table per row below 1300px, sideways scroll on a phone; (5) last season's clubs showed in English in the Thai club list (Thai names now from the official club list); (6) player names written in lower case or with double spaces in the official lists are tidied for display. Full test suite: same 21 historical failures as before the change, nothing new. WingZab passed it and it went live on 30 Oct (05:05). Not changed (small): Thai club names can break mid-word on the phone home card ("เอฟ/ซี"); the competition filter on Squad is narrow in English on a phone; page titles are generic on some pages.
-- 29 Oct (19:00, WingZab chose B + C of the Match results mock-ups) — **Formations in Match results.** B: the match report page has a new "Formations" section between the header/video and the line-up tables — both teams on one pitch (home attacking right, away left; upright on a phone), on each starter his goals, cards and the minute he went off (official match report), each side's formation, a link to its graphic in the highlight and the substitutes who came on; a side without a graphic says so; no graphic for either side → no section (`app/match-formation.tsx`). C: a formation tag beside each team on the result rows (hidden on a phone), "Formations this matchweek" above the list (count per formation, only teams whose graphic was read), and the formation under HOME/AWAY in the side panel. Also fixed: the shell squeezed the match report page box (flex:1, min-height:0) so its white background ended part-way down. Dev first; WingZab passed it and it went live on 29 Oct (19:30). 19:30 WingZab: the row tags and the matchweek summary are not needed — removed (dev first, live 23:40 after WingZab's OK); the formation under HOME/AWAY in the side panel stays.
-- 29 Oct (WingZab chose design A: read every match's highlight; show the pitch where there is a graphic, keep the old view where not) — **Formation on a pitch in Opposition Report › Lineups.** The pre-match line-up graphic of every official highlight was read by eye in the browser (T1, T2, T3, FA Cup; League Cup's three highlights are club-channel clips without a graphic). The goal-video highlight lists skip matches that ended 0-0, so those 33 were searched separately (`data/formations/highlights-0-0-2026-27.json`; 32 found, none for VRN Muangnont v Samui United in the FA Cup). Result: 304 matches, 603 team line-ups (T1 48/48 matches, T2 72/72, T3 180/184, FA Cup 4/50, League Cup 0/30 — the rest have no official highlight or no graphic in it), each checked against the official starting list (eleven slots, official goalkeeper first, every number in the official XI). Odd graphics are kept as they are and explained (repeated numbers → empty slot; a label that does not match the drawing → both shown). Provenance `data/formations/readings-2026-27.txt` (+ `graphic-times-2026-27.json`), built by `scripts/formations-build.mjs` into `data/formations/thaileague-<t>.json`, read by `application/formations.ts`; `tests/formations.test.mjs`. UI: pitch card (formation, numbers and official names, captain, 'watch the graphic' link at its second in the video, source line), XI in plan order with an 'In plan' role column highlighted where it differs from the sheet's GK/DF/MF/FW, formation on each match chip; no graphic → unchanged layout. Dev first; WingZab passed it and it went live on 29 Oct (16:20). Next asked: the same in Match results — mock-ups A (side panel line-up tab as a pitch), B (match report: both teams on one pitch with goals/cards/subs), C (formation tags on result rows + formations used in the matchweek).
-- 28 Oct (22:30, WingZab: read every goal of T1, T3 and the cups too) — **Goal videos beyond T2: highlight lists + first T1 matches.** Highlight video found for every finished match with goals: T1 46/46, T3 163/163 (Thai League Official first, AIS PLAY otherwise), FA Cup 10/49 and League Cup 3/30 (league/AIS where posted, else the club's own channel; Police Tero v Surin City has none) — `data/goal-videos/sources/highlights-224/228/230/231.json`. Goal-video test now reads the line-ups of each file's own tournament. First T1 matches read (commentary + frames); the rest follow in data-only commits.
-- 28 Oct (02:00, found while recording the demo video) — **Menu highlight after Home → Tactical Board.** The router could commit the new page before the address bar changed, so the top menu kept 'Home' highlighted. The shell now re-reads the address on the next frame and again after 120 ms. Dev first; checked on the dev link (10 menu switches, all highlighted correctly) and put live on 29 Oct.
-- 28 Oct (01:26, WingZab: does not like 'ผมทำเองทั้งหมด') — **About: maker paragraph reworded.** Now 'เว็บนี้ผมพัฒนาขึ้นตั้งแต่การเก็บข้อมูล การวิเคราะห์ ไปจนถึงการออกแบบหน้าเว็บ…' (EN 'I developed this site from collecting the data and analysing it to designing the pages…'). Dev first.
-- 27 Oct (22:55, WingZab) — **Home: notes box renamed and trimmed.** 'ก่อนเลือกตัวผู้เล่น' → 'ประเด็นก่อนเกมถัดไป' (EN 'Before the next match'); the 'only one goalkeeper has played (n registered)' note removed. Dev first.
-- 27 Oct (21:24–22:08, WingZab chose design A from three mock-ups on a Design canvas; checked on the dev link, then "put it live") — **Tactical Board v6.** Vertical tool rail on the left (tools with labels, colours 2×2, undo/redo/delete, half pitch, full screen; icon-only below 820 px tall), the pitch fills the middle, a white 'moves' strip under it (play · Move 1, 2… · + Add move · hint · speed · loop), and one white panel on the right with tabs Our team / opponent: our tab = Load current XI, the 11 on the pitch as two-column chips (click selects him on the board), players not on the board as chips to drag; opponent tab = a team picker (our league first, then the cup draw and other leagues; default the next opponent), Load opponent XI, their XI as chips, 'Clear opponents' (undoable). The tab scrolls as one list so the bench is reachable on 1280×590 (WingZab found it squeezed under the pieces bar). Pieces (our player, opponent, ball, cone) at the bottom of the panel. Tests: clear opponents added; every main page checked on the dev link without errors.
-- 27 Oct (20:50, WingZab, Tactical Board screenshot: "remove saving an image and making a video; no warning when changing page — we have no write yet") — **Tactical Board: no image / video export; no leave-page warning in the demo.** The 'Save image' and 'Save video' buttons are gone from the frame bar (frames and play stay). The practice Line Up / Board no longer asks before leaving or switching page (`useUnsavedChanges(dirty,{warn:false})`), since the demo saves nothing. The signed-in planner keeps its warning and its File › Export PNG. Test updated. Went to the dev link first.
-- 27 Oct (19:30, WingZab: "there is only the live link, no dev link for me to check before it goes live") — **Dev link.** New `dev` branch; Vercel builds it as a preview with a fixed branch link. Changes go to dev first, WingZab checks, then they are merged into the live branch (rule written in AGENTS.md; data-only updates still go straight to live). The dev site shows an amber 'DEV' badge and '[DEV]' in the tab title. Usage is counted only on the live site (`countsUsage`: VERCEL_ENV=production, or off Vercel); the dev admin page still shows the live figures with a note. Test added.
-- 27 Oct (WingZab: "read the highlights with the subtitles too — the commentator may give more; do all of T2, I want more assists") — **Thai League 2 goals re-read with the broadcast commentary.** For every T2 highlight already read (57 matches, 199 goals) the Thai auto-captions of the commentary were captured from the YouTube player and read around each goal, then matched to the official line-up (shirt numbers, who was on the pitch at that minute). Assists recorded: 23 → 103 of 199. An assist is only set when the commentator names a player who maps to one team-mate on the pitch; otherwise the goal keeps a short note on what happened ("passer not named", "shot parried into his path"). Corrections the commentary forced: 23 situations and 109 final balls (e.g. corners read as free kicks, throw-ins read as open play, headers read as shots), four earlier assists changed (37694 Tero–Korat: #77 Pavarit, not #31; 37675 g53 #91 not #10; 37676 g21 #34 not #18; 37677 g86 none — the cross was cleared). Disputed readings were checked against the frames. 37709 Pattaya–Khon Kaen g78 is a penalty in the broadcast replay but an ordinary goal in the official report, so its situation is left empty (the test keeps the official report as the rule). Each changed file's method notes the commentary. Scorers were never changed.
-- 27 Oct (01:40, WingZab: "you do it") — **Usage store connected.** In Vercel (WingZab's signed-in session, terms accepted with his OK): Storage › Create Database › Upstash for Redis, Free plan (500,000 commands a month), region Singapore (sin1), named project-gm-usage, connected to project-gm for Production and Preview with no prefix (KV_REST_API_URL / KV_REST_API_TOKEN). Redeployed; checked on the hosted site that /api/track reaches the store and a write succeeds. The built-in browser used for the setup is marked 'not counted'. Left for WingZab: the 2FA suggestion Vercel showed (skipped, not changed).
-- 27 Oct (02:00, WingZab: "I want to track who uses it, which pages, what they do" — store: Upstash Redis in Vercel; anonymous, no names) — **Usage tracking + Back office › Usage.** Every user page (the shared shell) sends small batches to `/api/track`: page/section opened (path with only the on-screen params: team, opponent, reportTab, view, match, player), button / tab / link pressed (its visible label only — nothing typed is recorded, no IP kept; the host's city header is kept), and how long a page stayed open. A random id in the browser = one visitor; a visit ends after 30 idle minutes. Stored in Upstash Redis over its REST API (`application/usage-store.server.ts`; KV_REST_API_URL/TOKEN or UPSTASH_REDIS_REST_URL/TOKEN set by the Vercel integration), one list per Bangkok day, kept 180 days, ≤20,000 events a day. Without the store nothing is recorded and the site works as before. `/admin/usage` (admin password): visitors, visits, pages opened, presses, average visit; visitors per day; pages (opened / visitors / average time); most pressed; each visitor (device, browser, city, last seen) opens to a timeline of every visit (opened X, pressed “Y” on Z); the owner can name a visitor ('Head coach') and leave his own browser out ('Don't count this browser'). The sign-in page now says the demo records anonymous usage. Checked end to end against a local stand-in for Upstash. Owner action needed: Vercel › Storage › Create Database › Upstash (free) › connect to project-gm › redeploy.
-- 27 Oct (01:30, WingZab: "hard to read for people who are not data people") — **Opposition › Substitutions and Goals rewritten in plain language.** Substitutions: head coach plus four statements (first change around minute N; when most changes come, e.g. 'last 15 minutes'; players changed per match; goals by substitutes), a simple bar chart of changes by time of the match (busiest in red), one sentence per score situation ('When behind: brings on more defensive players · 1 change · around minute 87'), who usually comes off / on with their position in words, and every match's changes folded away behind 'See every change'. The median, ▲/▼ symbols, the dot timeline and the score table are gone. Goals: four statements (which side most goals come down, how many from set pieces, the 15 minutes with most goals, shots from inside the box), then three simple pictures — three big lanes (left / centre / right), how the goals came as plain bars with the most common last pass in one line, goals per 15 minutes — and the goal list with clips; lanes and bars still filter the list. The pitch with arrows and shot zones and the minute-dot timeline are gone. Same component on Squad › Goals.
-- 27 Oct (01:00, WingZab: team stats "looks a bit odd") — **League & Stats › Team stats calmer.** No in-cell bars or coloured card squares: plain numbers (per-match figures to one decimal), one neutral rule under each group, the sorted column light grey with bold numbers, card colours only as small marks in the column header, no red top-three ranks. Plain column names: 'Matches without a goal', 'Won after scoring first', 'Late goals (76′+)', 'Matches without conceding', 'Yellow cards' / 'Red cards'.
-- 27 Oct (00:50, WingZab) — **Line Up names open the profile; English menu fits.** On the Line Up page a player's name in the list opens his profile on the club's team page (matched by shirt number and name); the page's Back button reads 'Line Up' and returns there. Clicking elsewhere on the row still picks the player for the pitch. In English the top menu now uses the short section names (Board, Opponent, Calendar, Results, League, Players, Transfers; full name on hover), so all ten fit at 1280px — it ran past the edge before.
-- 27 Oct (00:40, WingZab, several notes) — **Simpler calendar, shorter foreign names, no 'new in XI'.** Calendar: the 'all matches' view is removed (the calendar shows the viewed club only) and so is the 'Next matches' box in the side panel, which did not follow the day being looked at. Opposition › Line-ups: the 'New in XI' badges and their footnote are removed. Foreign (Latin-script) names of three or more words are shown as their first two names site-wide ('Samuel Gomes Da Mata' → 'Samuel Gomes', 'Matheus Gabriel Guedes Caetano' → 'Matheus Gabriel'); a particle in second place keeps the next name ('Caio Da Conceicao', 'Lucas De Lima'). Thai names unchanged.
-- 27 Oct (00:30, WingZab: "not pretty at all — upgrade it", November calendar) — **Calendar cells redesigned.** Six-week months leave ~55px per cell at 1278×590, and the day number above the card pushed the opponent's name out of the cell. A day with the club's match is now one card filling the cell: top line day · home/away · kick-off or result chip; second line crest + the club name without 'FC/United' (full name on hover); a tag line (cup, days of rest) when the cell is tall enough. In short cells cup and ≤2 days' rest become small trophy and hourglass icons on the name line, both added to the legend. Taller cells (5-week months, big screens) get a bigger crest and two-line names (CSS container queries on the cell). 'All matches' view: two lines per day of home crest · score or time · away crest, and a chip with the day's total. Phone: day number and crest, score or time below. Name and crest still open the team page.
-- 26 Oct (18:20, WingZab: "on these 2 pages, clicking a club's crest or name should open its team page") — **Club crest and name open the team page from the Match calendar and Match results.** Calendar: the opponent's crest and name in each of the club's match cells, and the crest and name in the panel's 'Next matches'. Results: the home and away crest and name of every row. Both pages: the two clubs on the match panel's scoreboard. Clicking elsewhere on a cell or row still selects that match. The team page opens under League & Stats (`?team=…&from=calendar|fixtures#competitions`) and its Back button is labelled with, and returns to, the page it came from (browser Back works too). Name links sit inside the existing text so the calendar's two-line names keep their layout.
-- 26 Oct (17:50, WingZab: "no colours for relegation or Asia yet — check T3 too; in T2 the chosen club is red, same as relegation") — **Table zones for all three leagues.** Thai League 1: champion (gold), 2nd–3rd AFC Champions League Elite (blue), 4th AFC Champions League Two (purple), 14th–16th relegated (red). Thai League 3, per region: top two to the National Championship stage, where promotion is decided (green); last club relegated to the Semi-pro League (red); rules may count from the bottom so regions of 10–12 clubs share one rule. Thai League 2 unchanged. All three are last season's format (Wikipedia 2025/26 pages; Thailand's 2026/27 ACL Elite places are 1st–3rd) and the table keeps its '* format of last season' note — sources in data/competition-rules.json. The viewed club's row is now navy with its name in bold (was red, which read as the relegation zone), in the standings and the team stats table. The team page's position chart shows the same bands.
-- 26 Oct (15:00, WingZab: "staff opening the site on their own can't tell who made it") — **About page `/about`.** Who made it (WingZab, data engineer · football data, short note), what it is for (six sections as links: Opposition Report, Line Up & Tactical Board, Match results, League & Stats, Players & transfers, Match calendar), contact (LINE ID poohmeee with an add-friend link, phone 094-141-6482 with a call link, both with Copy — details as given by WingZab), and where the data comes from (official Thai League data refreshed twice a day, goal locations read from official highlights, latest update time, live counts: competitions, clubs, matches played, registered players). Says plainly it is an independent demo, not an official club or Thai League site. Reached from an 'About' button in the header beside the language switch on every page and from the phone menu. Thai and English; fits one screen at 1278×590, stacks on phones. Open to everyone (no sign-in needed).
-- 26 Oct (14:10) — **Smooth navigation, checked on Vercel.** Next's client router kept the address a page was last seen at and added the new #section to it ('/#opposition#squad'); the shell now remembers the intended address and puts it back before the page reads it. Revisits reuse the server render for 3 minutes (`experimental.staleTimes` in next.config.mjs) and a thin bar under the header shows while a page is on its way. On the hosted site: first visit to a page 0.4–1 s (server round trip, the old page stays on screen), revisits 60–170 ms, no season download after the first page.
-- 26 Oct (13:30, WingZab: "clicking still stutters — make it smooth") — **Navigation made smooth.** Causes found: (1) every menu click to another route (/home, /tactics, /transfers, /match-report, /) was a full page load that downloaded and parsed the whole season again (~12 files) and remounted the page when it arrived; (2) every page first rendered in English and then remounted in Thai; (3) a frame of 'loading' while the shell read the address; (4) Home read the pipeline summary from disk on the server (~0.7 s) although Home no longer shows it. Fixes: the shell turns same-site link clicks into client navigations (Next router; hash-only links stay native; links still work without JS) and prefetches on hover; the season download is cached per tab and a provider that finds it loaded does nothing; the chosen language and the address carry over to the next page; Transfers keeps its file too; Home no longer reads the summary; `/data/*` and `/assets/*` get browser caching (stale-while-revalidate) on Vercel. Measured locally at 1278×590: menu clicks 40–250 ms with no data requests and no English or loading flash (before: 300–1800 ms, 11–15 data requests each).
-- 26 Oct (12:40, WingZab: "check the whole site again") — **Full pass at 1278×590 (150%), in Thai and English, plus phone width**: 22 pages and 13 interactions (Home → match report → back, opponent picker, Substitutions for another club, Transfers league/club/search, team fixtures/squad/profile). No page errors, no `undefined`/`NaN`, no sideways scroll. Fixed: the 'match report not available' state drew as a tall red-edged box (global status style) — now a plain card; the score card's coach and league place broke mid-line — now two lines; team page title showed a focus box and the sponsor league name with the season twice — now 'Thai League 2 · 2026/27'; team page header overflowed on phones; the briefing's substitutions line put its arrow on its own line; Transfers showed some names in capitals and cut the player column; a lint error in the match report page (URL read in an effect) removed.
-- 26 Oct (12:10, WingZab: "do item 1") — **Police Tero's own 20 league goals on video re-checked** with the same side rule (10 scored, 10 conceded in 7 league matches; the 0–0 has none and the FA Cup 4–1 at home to Surin City has no official highlight on YouTube). Three fixed: 6 Sep 59′ corner came from Tero's right (the far side, in front of the club wall — was left); 11 Sep 10′ free kick by #6 from Tero's left (was not set); 17 Oct 26′ #70's cut-back came down Tero's left, the far touchline (was right). The other 17 readings were confirmed.
-- 26 Oct (08:30, WingZab: "go through Nongbua's goals in detail — they are next after Muangthong") — **All 30 goals in Nongbua Pitchaya's 7 matches with goals re-watched** (18 scored, 12 conceded; the 0–0 at Chanthaburi has none), with the flank rule from the Muangthong check (the attacking team's own side; attacking toward screen-left means the near touchline is their left). 147 fields filled or corrected in six files, e.g. 6 Sep 22′ and 14 Oct 55′/67′ were wide free kicks from Nongbua's left (were unread), 16 Sep 10′ a corner from their left headed by #4, 17 Oct 14′ Nakhon Pathom's goal came from their left (was written as 'right of the box' by screen side), 24 Oct 80′ a counter down the right. Still unread where the clip does not show it: a few deliverers/assists and the side of three set pieces. Picture: 8 of their 18 goals came from set pieces (5 free kicks, mostly from their left), open-play goals come through the middle or down their right; 4 of 12 conceded from set pieces.
-- 26 Oct (07:50, WingZab: "transfers page from thaileague.co.th/transfers — and 'No Club' looks like a bug") — **Transfers page `/transfers`** (new menu item). Data: `scripts/tl-sync/transfers.mjs` reads the official `team-transactions-public` list of Thai League 1–3 (step added to the daily data job; first run done by hand) into `data/public/transfers.json`, keeping only whitelisted fields — the source also carries national ID and passport numbers, which are never stored. **The "No Club" finding:** about 80% of official arrivals have no source club. Checked against our own 2025/26 records by official person id: most are players registered again at the same club (e.g. Theerathon and Dougall at Buriram), so they are not moves; the rest were at another Thai League club last season (shown, marked * as ours), or are not in last season's Thai League records (youth, amateur, abroad); Import type = from abroad. Ages of 0 in the source are shown as unknown. Page: league chips (T3 region select), search, "show players who stayed" toggle, clubs list with arrivals/departures counts (our club first), summary strip, arrivals and departures tables for a club (player, position, age, from/to with crest, transfer/loan/import, registration date) or the whole league's arrivals latest first.
-- 26 Oct (07:25, WingZab: "still hard to pick") — **Opposition: searchable opponent picker** (`app/opponent-picker.tsx`) in place of the long alphabetical select: search in English or Thai (Enter picks the first), league chips, our next opponents first with dates, then our own league in table order with place and points, then the other leagues / Thai League 3 regions and cup-only clubs. Same look as the header club picker.
-- 26 Oct (07:10, WingZab: "make it look good" ×4, "click → player profile") — **League & Stats and team pages polished.** Table page scorers: up to 20, one-line names (long official names shortened to first and last), shared ranks for equal goals, the list fills the card and scrolls. Player stats: the same compact cards for scorers, clean sheets, minutes per goal and cards (shared ranks; minutes per goal ranks low first). Every leader row (and the #1 card) opens that player's profile on his team page; browser Back returns. Team stats: columns grouped (attack, defence, discipline, home & away) with coloured group headers, a rank column for the sorted stat, the sorted column shaded, card icons, whole row opens the team. Team › Fixtures & results: results and still-to-play side by side, grouped by month (results open the match report page; still-to-play shows the opponent's place and the average place of the opponents left). Team › Squad: the same unpaged table and glance figures as Squad › Players.
-- 26 Oct (06:40, WingZab: "upgrade" on League & Stats and the team page) — **League table:** a ▲/▼ next to each rank for places moved since the previous matchday (table rebuilt round by round from official results, `application/position-history.ts`), a "Next" column with the next opponent's crest and home/away, and the whole row opens the team. **Team › Overview redesigned** (`app/team-overview-main.tsx`): one navy strip (position with movement, points, W-D-L, goals, GD, home and away records, clean sheets, last five in all competitions); league position after every matchday as a line over the table zones; every result in one list (opponent, home/away, round or cup, score, W/D/L) where each row opens the match report page — the old list showed one match per page on WingZab's screen; the next match with the opponent's place, points and form plus the three fixtures after it with the opponents' places; the club's top scorers. Test: `tests/position-history.test.mjs`.
-- 26 Oct (06:10, WingZab: "go") — **Opposition › Substitutions** (new tab after Line-ups; `application/substitution-habits.ts`, `app/substitution-habits.tsx`). The opponent coach's use of the bench this season from official reports, only matches under the current head coach (named in the reports; earlier coaches' matches are left out and counted). Top: coach, first change (median, earliest–latest), changes at half-time, changes per match and matches using all five, goals by substitutes; short reads (busiest window, what they do when behind / ahead). Every change match by match on a 0–90′ line coloured by the score at the time (leading / level / trailing) with ▲ more attacking / ▼ more defensive by the official positions of the players in and out; changes by window; a table by score state (changes, average minute, first change, type mix); who is usually taken off (of their starts) and brought on (of their bench appearances, with goals). Briefing's side-by-side card gets one line (first change, half-time changes, attacking changes when behind) that opens the tab. Tests: `tests/substitution-habits.test.mjs`.
-- 26 Oct (05:40, WingZab: "not a pop-up — its own page, with the full highlights and a button per goal") — **Match report is now a page: `/match-report?match=<fixture key>`** (`app/match-report/page.tsx`, `app/match-report-page.tsx`). The nav keeps "Match results" active; a back link returns to it. Top: score card and the 0–90′ strip on the left, the full official highlight video on the right with a button per goal (minute, scorer, running score) that jumps the player to where that goal's move starts; the ▶ in the goal list does the same. Below: line-ups with minutes, what decided it, the side-by-side table and the goals, as before. Opened from the red "Match report" button in the results panel, Home's latest result and the calendar. A match without a read highlight says so in the video slot. Printing hides the video and the app chrome.
-- 26 Oct (05:10, WingZab picked idea 7 of 7) — **Post-match summary on one page** (`app/match-summary.tsx`). Opens from "Match summary" in the Match results panel, from Home's "Match report" link and from the calendar; the URL keeps `summary=1` so the link can be shared and the page survives printing. Shows: competition, round, date, kick-off, venue, attendance; score with half-time, both head coaches, current league place, scorers and the result for our club; the match on a 0–90′ strip (goals with minutes, cards, substitutions; home above, away below); "what decided it" lines only where the events support them (who scored first, came from behind, led by two and didn't win, late winner, goals after 75′, substitutes who scored); a side-by-side table (half-time, cards, substitutions, average age of the XI from dates of birth); both line-ups with minutes on the pitch (stoppage time not counted), sub on/off minutes, goals and cards, then the unused bench; the goals in order with the running score and, where the clip was read, situation, final ball, flank, assist and a play button. Copy link and Print / PDF (A4 landscape; a match with many goals runs to a second page).
-- 26 Oct (04:30, WingZab: "not pretty yet" — on his screen the scorers line touched the row border) — **Match results rows, second pass.** Fixed row heights with fixed line slots (team line, then scorers line) so no font can push the scorers onto the border; the score box is taller and centred across both lines with time and attendance; scorers are spaced with light dots; penalty and own goal are small grey tags after the minute ("จุดโทษ", "เข้าตัวเอง") instead of long brackets; rows highlight on hover. Checked at WingZab's real scale (1278×590 at 150%).
-- 26 Oct (05:40, WingZab: "could be better") — **Match results list.** Each played match now shows its scorers under the two teams (first names, minutes, pen./o.g., red cards in red) from the official events; rows without events stay one line. The round line adds home wins / draws / away wins. A round that no longer fits pages like the full-season list (rows with scorers are taller, and the pager counts them). The per-row video mark was tried and dropped — nearly every match has clips, so it was noise.
-- 26 Oct (05:00, WingZab: "could be better") — **Match calendar.** A month line for the club (matches, W-D-L, goals, still to play, matches with two days of rest or less). Club match cells: crest with the result chip and score ours-first (or kick-off time), the opponent on up to two lines without breaking words, home/away, cup tag in red, and days of rest before the match (amber at two days or less). The next-matches list in the side panel also shows rest days. Other clubs' league matches stay as a faint count.
-- 26 Oct (04:30, WingZab: flank and final-ball readings looked wrong for Muangthong) — **All 9 Muangthong goals on video
-  re-watched.** Flank now means the side the attack came down (where the final ball came from), as the attacking team's
-  own left/right — written into `application/goal-videos.ts`. Fixed: 19 Sep #45 Streli — the attack came down the right
-  and the ball was sent in from the right (was "left", "through ball"; now right, cross); 15 Sep Satun #11 — carried down
-  the left (was centre); 12 Sep #6 — centre (was not set). Checked and kept: the other six, including Phrae's 45+1′
-  throw-in, which is Phrae's left = Muangthong's right. **Goals view shows the side clearly:** "Which side they attack"
-  with the top side in words ("Centre 2 of 3"), lanes with up-arrows and one arrow per goal from the side it came down to
-  where it was finished; for goals conceded the lanes read "our right (their left)". Each goal row starts with its side.
-  Other clubs' flank readings were made before this definition and should get the same re-check.
-- 26 Oct (03:45, WingZab: "go ahead") — **Remaining pages checked at 1280×590 (Calendar, Match results, League & Stats, Player search).** Fixed: "Result pending" showed in English and broke over two lines in the results list; the home/away form in the match panel now says it is league form; Player search's position pills were cut ("DF ."). Line Up: the header picks which match the XI comes from (latest, or "latest league" when the latest was a cup tie — useful when the cup side was rotated), scores shown ours–theirs; the replace-practice dialog is translated.
-- 26 Oct (03:20, WingZab: "could be better") — **Opposition › Matches redesigned.** A season strip (played, W-D-L, goals, home and away records, clean sheets, failed to score — all competitions), filter chips (All / League / Cups / Home / Away with counts) that also recount the strip, and one row per match: date with competition (cups in red), home/away, opponent, result chip and score, their scorers with minutes, who scored against them, red cards — from the official events; the whole row opens the match report.
-- 26 Oct (02:40, WingZab: "make them look the same") — **Squad › Players and Opposition › Players aligned.** Both show the
-  whole squad in one scrolling table (Opposition paged 1/5); same competition filter and red "Open full profile"
-  button; the side panel lists recent matches before goals on video; the table header never reads "Last 0". WingZab's
-  screenshot showed the Squad page without last-5 marks or the data time again, so **official data is now served as
-  static files** (`scripts/copy-public-data.mjs` copies data/public to public/data in the Vercel build; `/public/data/`
-  is git-ignored) — pages read `/data/<file>` from the CDN and fall back to `/api/public-data`; a line-up file that
-  still fails leaves the rest loaded and shows the notice.
-- 26 Oct (02:15, WingZab: "no formation — we don't know where they stood") — **Line-ups, second pass: no pitch.** Matches
-  as chips (date, opponent, result) instead of a dropdown (the dropdown stays on phones). The XI as a table by listed
-  position: number, name, captain, "New in XI" (not in their previous XI), minutes (to the substitution or red card),
-  what he did (goal minute, card minute, off minute) and starts this season out of the season's line-ups. Beside it the
-  substitutions and unused bench, and "Regulars not in this XI" (started at least half their line-ups) with where they
-  were: on the bench, came on, or not in the squad. Replaces the pitch and the long "who starts most often" list.
-- 26 Oct (01:45, WingZab: "could be better") — **Opposition › Line-ups redesigned.** The chosen match's XI on a pitch by
-  listed position (FW / MF / DF / GK rows — said plainly that it is not their shape) with what each did: goals, yellow
-  or red card, minute substituted, captain. Beside it the substitutions (in ↑ / out ↓ with minute) and the unused
-  bench, and the change from their previous line-up (who came in, who went out, against whom). Below, "Who starts most
-  often": every regular's starts out of the season's line-ups (all competitions), highlighting those in this XI — a
-  factual base for guessing their next XI. All from official team sheets and match events.
-- 26 Oct (01:20, WingZab: "try it and hunt bugs") — **Opposition Report bug hunt** at 1280×590 in Thai: every tab, each
-  line-up match, a match from Matches, a player profile and back, Explore with Kasetsart, refresh, bad / own-club deep
-  links, another main club, 2025/26 — no page errors. Fixed: briefing cards called one period "most" when periods
-  were tied (Muangthong conceded 2 in each of three periods; scored 3 in two) — ties are now named together, and joint
-  top scorers too; the goals-by-period chart says it counts all competitions; a player called "De" (first word of
-  "De Araujo …") — short names keep a short particle with the next word (`callName`); the opponent player profile
-  showed one match per page with blank pager buttons on a short screen — the log now scrolls when fewer than four rows
-  fit, and pager buttons keep their size.
-- 26 Oct (01:00) — **Tactical Board: the opponent's XI as a list.** The right panel (empty under "Load opponent XI") now lists the next opponent's starting XI from their latest match — number, name, position — each draggable onto the pitch (or click, then click the pitch) like our bench; players already on the board drop off the list; the match the XI comes from is named under it.
-- 26 Oct (00:45) — **Season data load made robust** (`app/football-data.tsx`). WingZab's Line Up showed the 17 Oct XI, no last-5 marks and no data time: the hosted load of the cup and line-up files had failed silently and the page fell back to the bundled Thai League 2 file (reproduced locally by blocking those requests). Each file is now tried three times; if it still fails a notice says so with "Try again". Line-up files no longer fail silently. The language switch stays right-aligned when the data time is absent; Line Up says which match its XI comes from ("XI from 21 Oct …").
-- 26 Oct (00:30) — **Player profile.** New "Team results with him": the club's matches this season (all competitions) split into him in the starting XI vs not — matches, W-D-L, points, scored and conceded per match, from official results and team sheets (facts, no claim of cause). His goals and assists on video sit under it when he has any. "Other seasons and clubs" lists every row (it had paged into an empty table on WingZab's short screen) and the left column scrolls.
-- 26 Oct (00:15, WingZab: "design it better") — **Goals redesigned as an analysis view** (`app/goal-analysis.tsx`, used by
-  Squad › Goals and Opposition › Goals; the old two-column list `OpponentGoals` is no longer used). Scored / Conceded
-  switch; three pictures from the clip readings — a half pitch (which flank the attack came down; six-yard box / box /
-  outside where the shot was taken), how the goals came (situation bar, final-ball bars, finish) and when (each goal a
-  dot on a 0–90′ line, plus 15-minute bars). Clicking a lane, zone or bar filters the goal list; a dot or row opens the
-  clip. Goals are grouped by match (date, opponent, home/away, result). "Not seen in the clip" is counted, never
-  guessed. For conceded goals the pitch is seen from the attacking side (their left = our right).
-- 25 Oct (23:45, WingZab) — **Squad › Goals tab** (`?squadTab=goals`): our goals scored and conceded in matches with video, with the same clip readings as Opposition › Goals (situation, final ball, flank, shot zone, finish), each goal opening its clip or its match report. Goal lists now keep to the season being viewed (2025/26 shows "no clips this season" instead of 2026/27 clips), here and in Opposition › Goals.
-- 25 Oct (23:30) — **Squad › Our team on WingZab's screen.** Players missing from the last matchday squad are one row (the match named: date, opponent, competition) instead of six near-identical rows; "Conceded after 75′" says it counts all competitions; the late-goals card is "Goals after 75′, match by match" (it lists every match with a late goal, not only changed results) and scrolls with a fade instead of hiding rows; the "not in the official data" banner left this coach screen.
-- 25 Oct (21:30) — **Squad on WingZab's real screen (≈1280×590 visible).** The side panel shows all five recent matches on one line each (it hid the older ones on short screens); the club name no longer breaks mid-word; the header's top scorer shows his goals. Home: the banner button stays readable on hover (was white on white).
-- 25 Oct (21:15, WingZab) — **Goal lists use the first name** ("#14 พชร", "#9 Pedro"), as Thai football calls players; was the surname. Applies to Home, Opposition › Goals and the clip viewer.
-- 25 Oct (21:00) — **Home checked on other clubs and last season.** Fixed: a finished season (2025/26) showed
-  card-ban warnings and a broken-looking empty banner — now a summary card (final position, points, W-D-L) and no
-  warnings; the goal-video card showed a 2026/27 clip in 2025/26 — now only clips from the season being viewed;
-  the latest result takes the full width when the club has no goal video; the next opponent in the table is tagged
-  "Next up" instead of an unexplained dot. Checked: Police Tero, Muang Loei, Buriram, Pattani (T1), FC Yala (T3),
-  Police Tero 2025/26 — no page errors.
-- 25 Oct (evening review, WingZab) — **Home redesigned.** The next match leads as a navy banner (both crests, kick-off,
-  date, league rank of each side, home/away and venue, the opponent's last five, one button to the opposition
-  report). Below it "Before you pick the team": one row per thing to act on, coloured by level (red = can't play,
-  amber = watch, blue = context): suspensions, one yellow from a ban, late goals conceded, goalkeeper depth, the
-  opponent's latest result with scorers, fixture congestion — each links to its page. Then the latest result
-  (scoreboard, both sides' scorers with minutes, W/D/L) beside the latest goals on video; on the side the league
-  table (five rows around the club, crests, P/GD/Pts, form) and the fixtures after the next match. The "data
-  update" item left Home (the header already shows the official data time; check counts belong to the back office).
-  The page now scrolls on short screens instead of squeezing every card into one screen (WingZab's 1280 screen cut the
-  side cards off). `app/home-portal.tsx` / `.css`, classes `hm-*`.
-- 25 Oct (evening review, WingZab) — **Header: site name first, club second; a club picker that's easy to search.**
-  The red bar now leads with the "GM" mark and "Project GM · Football department"; the viewed club is a chip beside it
-  (crest, name, league · season). The chip opens `app/club-picker.tsx`: one search box for English or Thai names
-  (Enter picks the first match, Esc closes), league filters with counts, recently viewed clubs first (this browser
-  only), clubs as crest tiles grouped by league and Thai League 3 region, and the season switch in the same panel.
-  Desktop only; the phone menu keeps the plain list for now.
-- 25 Oct (late) — **Ready for WingZab's page-by-page review.** Club and player names written in capitals in the
-  official data are shown in normal case (`clubCase` / `personCase` in `app/i18n.tsx`, display only; initialisms such
-  as FC, PT, CC, PJ stay in capitals). The match panel shortens very long player names to first + last name. A
-  1280×800 sweep of all 16 pages and sub-tabs in English and Thai: no page errors, no clipped cards, no "undefined" /
-  "NaN", at most 2 "…"-cut names per page.
-- 25 Oct (night) — **1280 small-fix round done (WingZab: "แก้ไขได้เลย").** An assist not seen in the clip now reads
-  "Assist —"; "No assist" only where the goal had none by nature (penalty, own goal, direct free kick, solo run —
-  `assistState` in `application/goal-videos.ts`). Official assist counts are hidden as "—" when the competition records
-  them for under half its goals (`withHonestAssists` in `public-dataset.ts`, applied by the store; all ten
-  competitions today), and the Squad table drops the Ast column while that's so. "/" opens Home. Home's side column fits
-  1280×800 and 1280×720 (goal list scrolls inside its card). The clip viewer sizes the video so the facts fit under it.
-  One competition name everywhere ("Thai League 2", "FA Cup", "League Cup") instead of the sponsor titles. Shared
-  W/D/L colours. Wider match panel; names wrap in the calendar and League & Stats; Player search hides League,
-  Height and Weight columns up to 1365 px (they stay on the player card). Opposition › Goals shows each goal's date
-  and counts of final ball / flank / shot zone / finish from the clip readings. Squad › Our team: one line per
-  player in Availability, "League goals" vs "All competitions" labelled. Ellipsis-cut names at 1280: Player search
-  29 → ~20 (long Brazilian names), League 7 → 0, Calendar 6 → 1. Left for the redesign: Opposition briefing chart
-  height, "Explore opponent" mode, opponent line-ups as a pitch, mixed-case club names from the source.
-- 25 Oct (evening) — **1280-wide walkthrough (WingZab's usual screen), findings only, nothing changed yet.** Checked
-  every page and sub-tab at 1280×800 (and 1280×720, 1440×900 for comparison). Wrong or blocked: Home's right column
-  is cut off with no scroll at 1280×800 (Upcoming fixtures shows 49 of 170 px; at 720 high the goal-video card too);
-  an unread assist is shown as "No assist" instead of "—" (`goal-videos.tsx`, `actual-match-report.tsx`; 163 of 177
-  goals); the Ast columns show 0 although the official data records only 20 assists, while the profile's other
-  seasons show "—"; "/" opens Squad, not Home; the goal viewer's description falls below the 800 px screen.
-  Crowding: ellipsis-cut names at 1280 vs 1440 — Player search 29 vs 5, League player stats 19 vs 4, League
-  table 7 vs 2, Calendar 6 vs 4; the match side panel (~300 px) cuts event names. Smaller: two names for the league
-  ("Thai League 2" / "BYD SEAL 5 LEAGUE II"), mixed-case club names from the source, W/L colours differ between the
-  league table and other pages, Opposition › Goals not in date order and doesn't yet show the flank / shot-zone /
-  final-ball readings, "Explore opponent" looks the same as "Next opponent" for the same club, Squad › Our team
-  mixes league (10–10) and all-competition (14–11) totals side by side. Next: WingZab reviews page by page, then the
-  small-fix round.
-- 25 Oct (afternoon) — **Every TL2 2026/27 goal on video: 59 matches, 177 goals.** Index of the official highlight
-  of each match with goals (`data/goal-videos/sources/highlights-226.json`: Thai League Official, four from AIS PLAY;
-  0–0 matches have none) and one notes file per match, listed for the app by `node scripts/goal-videos-index.mjs`.
-  Standard detail per goal (WingZab's choice): assist, situation, start of the move, flank, final ball, shot zone,
-  finish, plus clip times (build-up / goal / replay). Read by eye, frame by frame; the test checks every file
-  against the official scoring events (own goals and penalties included). What the clips allow, known / 177:
-  situation 140, shot zone 150, body part 134, final ball 112, flank 66, origin 32, assist 14. Assists are low on
-  purpose: only a pass straight to the scorer whose shirt number can be read; many highlights show the finish only
-  from the wide camera or have no replay, and those fields stay "—" with the reason written. Police Tero (7 matches)
-  and Muangthong (5) were read first and most closely. Next: the season-level "how they score / concede" views.
-- 25 Oct (morning) — **WingZab's decision: no 3D replay on the site; goals are shown as the video itself.** Opposition
-  Report › "Goal videos" (`app/goal-videos.tsx`, replaces "Goals 3D" in the tab bar): the opponent's goals scored and
-  conceded, each with scorer and assist (names from the official line-up), situation (open play / corner / free kick /
-  penalty / throw-in / own goal), pattern and finish; a click moves the embedded official highlight video
-  (youtube-nocookie, `postMessage` seek — checked on the hosted domain) to the start of that move, with "Goal" and
-  "Replay" jumps; counts per situation head both lists. Data: `data/goal-videos/<match>.json` (scorer, minute, score
-  order from the official report; assist, situation, pattern, finish and clip times read by eye from the video,
-  unknown left empty with the reason) and `tests/goal-videos.test.mjs` (agrees with the official goals, assists are
-  team-mates in that line-up). Kasetsart 5–3: assists #54 (11′), #70 (26′), #28 corner (90+2′), #77 (90+5′); none on
-  the 45′ rebound, the 90+5′ scramble, the 81′ corner (taker not readable) and 90+3′ (pass not seen). The 3D component,
-  the reconstructions and the toolkit stay in the repo, unused on coach screens.
-- 25 Oct (late) — **11′ at count 95.6 / position 89.7 / movement 84.4 / ball 85.7 (operator-assisted; finder alone
-  57.1) / start 100.** Operator ball marks (`GK.ballAt`, `GK.ballOff`). What is left, measured: 6 of the 14 position
-  misses and 8 of the 19 movement misses are one man (the white-and-red shirt, #8 in the truth) who is hidden behind
-  #54 and the referee for the first second and far from the camera after; the rest are far-side depth (a few pixels
-  of feet = 1–2.5 m) — wider smoothing does not help (tried 0.3–0.5 s), so the errors are offsets, not jitter. Next:
-  an operator "place" tool (feet clicked on frames between the truth frames), then the second goal's truth.
-  Later the same night: `GK.place4` built (core `placeTracks`, tested); 3 clicks on non-truth frames bring the hidden
-  man in from the first frame → count 96.0 / position 91.2. The 12 position misses left are 7–11 px of feet error on
-  far-side men without visible ankles; smoothing does not move them, and in the one case tried (the white-and-red
-  shirt at 32.1/32.5) fresh operator clicks missed the truth click by 1.9 m too — close to the measuring limit of one
-  broadcast angle. Needs a check of the truth clicks themselves (re-click blind) before calling it.
-  Blind re-click of three missed far-side feet (truth not drawn): 32.3 #8 1.46 m from its truth click (track 1.14 m
-  from the re-click), 32.3 #5 1.53 m (track 0.70 m), 34.8 #8 0.54 m (track 1.35 m); 32.8 #3 could not be re-clicked
-  (feet hidden behind a team-mate, so the truth there is an estimate). The truth on these men is as uncertain as
-  the tracks. Options for WingZab: a second blind truth pass averaged with the first, or score far-side/hidden feet
-  separately.
-- 25 Oct (night) — **v4 at count 90 / position 88 / movement 75 / ball 57 / start 100 on 11′** (v3: 49 / 21 / 40 / 29 /
-  62). New since the first numbers: Hungarian tracklets joined in one cheapest set (`linkTracklets`), short pieces put
-  back into gaps (`absorbFragments`), the ball found as a white blob (two bugs: the line mask threw the ball away as a
-  line, and its grass-tinted edge failed the colour test) and followed as the cheapest moving path; offline bench
-  (`bench.mjs`, detections exported to `truth/…-dets.txt`); operator review (`GK.review`, `GK.edit4`).
-- 25 Oct (evening) — **First real score numbers (11′, Kasetsart).** Truth clicked by eye on the raw frames every 0.5 s
-  from the first live frame after the cut (29.8 s, 1.7 s earlier than v3 started): `truth/kasetsart-g11.json`.
-  Published v3 scores count 49, position 21, movement 40, ball 38, start 62 — far below the earlier by-eye estimate of
-  ~85 %. v4 (detector + kits + tracker, players only) reaches count ~83, position ~88, movement ~70, start 100; ball
-  not yet. New: `score.mjs` counts only replay players inside the picture (frame camera in the truth file), truth ids
-  linked by cheapest assignment, kit k-means on 18 hue bins without grass, box dedup, doubled-track merge, `GK.cmp`.
-- 25 Oct (day) — **v4 tracker, replay freeze, game-time viewer.** People tracks from every detected frame
-  (`trackPeople`: low-score boxes continue a track, tentative tracks kept when long enough; `stitchTracks` joins
-  pieces; `smoothPoses` steadies the camera; shirts by colour histogram so red / blue / referee separate). Found a
-  **1 s freeze-frame at 4:21.5 in the 90+5′ (away) replay**: two frames looked identical because the broadcast
-  held the picture. New `freezes` in the goal spec (`findFreezes` / `gameTime`, `GK.freezes()` finds them): frozen
-  frames are dropped and every frame gets a game `time`; speed gates use it, and the viewer now plays by that time
-  (not by step), so uneven step spacing no longer bends the speed. With the freeze out, the gates caught #28 and a
-  defender placed wrong at 4:21.3; both fixed and all 8 goals rebuilt.
-- 25 Oct (03:50) — **v4 detector running end to end.** The pane does not run a cross-site frame, so the YouTube tab and
-  the detector tab talk over a direct WebRTC data channel on WingZab's computer (`GK.link()` → `gkAnswer(offer)` →
-  `GK.link(answer)`; JPEG frames out, people back). onnxruntime-web 1.20.1 (1.19 lacked a WebGPU softmax) on WebGPU.
-  Tiles follow the perspective (a 1.8 m player ≈ 100 px in the model input). First test, 90+5′ (away) at 4:23.4: all
-  10 players on the pitch found in 5.7 s, including the keeper in front of the white net that v3 never saw.
-- 25 Oct (night) — **v4 detector route chosen by WingZab (own page, fed frame by frame).** `public/tools/detect.html`
-  loads the pinned onnxruntime-web 1.19.2 and YOLOv8m-pose (SHA-256 checked, cached in the browser), answers only
-  youtube.com, stores nothing. WingZab approved opening this one page without the demo password (the demo cookie is
-  not sent inside a frame on another site); every other path stays locked, test added. Toolkit 4.0.0-a: `GK.det(t)`
-  (6 overlapping 720 px tiles, feet from the ankle keypoints) and `GK.detSheet`.
-- 25 Oct (night) — **Goal-replay toolkit v4 is now the main project (WingZab): 95 % on every part.** Plan and the gap
-  table in `scripts/video-replay/README.md` ("v4 plan"). First piece done: `score.mjs` (count, position, movement, ball,
-  start coverage against hand-checked truth frames; the weakest part is the score) with tests. Open decision for
-  WingZab: running a learned person/pose detector (onnxruntime-web + an open pose model) inside the YouTube page.
-  WingZab approved (pinned files + SHA-256, `scripts/video-replay/vendor.json`). Tried the same night: files download and
-  verify, but the YouTube page will not run them — its security rules (CSP / Trusted Types) block the WebAssembly
-  module the runtime needs, and pop-up tabs are blocked in the pane. Not worked around; next step needs WingZab's choice
-  of where the detector runs (own page on the demo site fed frame by frame, or another route).
-- 25 Oct (night) — **Re-check of all eight goals (WingZab asked for a % per goal).** Every goal's stored 3D positions
-  were projected back onto its own video frames (start, middle and end) with the solved cameras, and the labels
-  compared with the players and ball in the picture. One error found and fixed: in 90+5′ (Tero) #9, a teammate and a
-  defender were held at their later goal-mouth positions before they were first measured, so at 3:51 they stood in
-  the box while the video shows them near the centre circle; now placed on 3:51.3 and 3:52.2.
-- 25 Oct (night) — **90+5′ (Kasetsart) re-measured with v3.2 — all eight Kasetsart goals now v3.** The live finish
-  (4:07–4:09) is hidden in the goal-mouth crowd, so it is measured from the wide replay of the camera level with the
-  right-hand box (4:20.4–4:24.9, the commentator's "ดูอีกครั้ง"): run down the right channel, low driven cross
-  (≈4:22.6), blocked at the near corner of the six-yard box and the ball pops up, runs to the far side, #28 slides it
-  in at the far post (≈4:24.8); Tero #3 the nearest cover. Nine hand-placed frames. The commentary track (YouTube
-  auto-captions read from the player) helped confirm the sequence ("เติมมาทางขวา … ชาร์จที่เสา 2").
-- 25 Oct (late) — **90+5′ (Tero) re-measured with v3.2: byline cross, diving header at the far side.** This live
-  picture comes from the second camera, level with the left-hand penalty area (the same one as the 81′ replay),
-  3:51.3–3:55.4: #77 down the near touchline to the byline with #26 chasing, high cross (≈3:52.7, about 4 m up),
-  #9 dives at the far corner of the six-yard box (≈3:54.5) and heads back across the keeper. The close replay's
-  shooter is #77 (the cross), matching the official scorer #9. `review-grid.mjs --nth` picks the second goal of a
-  minute (90+5′ home and away).
-- 25 Oct (late) — **90+3′ re-measured with v3.2: #9 round the keeper.** Live wide shot 3:14.4–3:17.45: straight from
-  the restart after 90+2′, #9 runs onto the ball on the far side of the box, takes it round the keeper who has come
-  out, and rolls it into the empty net from about 6 m. The restart-to-box part (3:10–3:14) has too few lines for a
-  camera fit. This end is far from the camera at a shallow angle (±3 m), so four hand-placed frames only. Lesson: the
-  check sheet's "close-ups" were crops around a single named man, not cuts; a pixel or two here moves a man metres.
-- 25 Oct (late) — **90+2′ re-measured with v3.2: a corner and a diving header.** Live wide shot 2:47.7–2:49.5:
-  Kasetsart's corner from the near-side flag (≈2:47.85), whipped to the near side of the six-yard box, #4 dives to head
-  it in from about 6 m (2:48.85) with the Tero keeper coming out. The far corner is where the camera fit is weakest
-  (taker measured metres behind the byline), so the taker is put at the corner arc; the ball's height is the flight
-  between kick and header. `solveFromPosts` results on the pitch or below 2 m are now refused (a false camera at
-  (88, 42, −0.2) had been added to the library).
-- 25 Oct (late) — **45′ re-measured with v3.2: a rebound, not a cross.** Live wide shot 1:28.2–1:32.7 (clock
-  44:30–44:34): #77 carries down the right and shoots from the edge of the box (1:30.6), the keeper parries (≈1:31.3),
-  #70 hits the rebound first time from about 9 m (1:32.1), in at about 1 m high. The turnover in the centre circle
-  (1:24.5) has too few lines for a camera fit and is named in the summary only. Toolkit: `GK.cam` now takes the best
-  of the known cameras for the anchor (a replay camera had passed the bar on a midfield frame), and the refine step
-  no longer moves a library camera on a poor joint solve (rms ≥ 5 px).
-- 25 Oct (late) — **26′ re-measured with v3.2 from the live shot.** The v2 times (1:02.5–1:04) were the far-side
-  replay; the live wide shot holds the whole goal at 0:52.8–0:56.4 (clock 25:37–25:41). Sequence: #70 carries down
-  the right channel with #17 chasing, reaches the byline about 13 m from the near post and cuts back low (0:54.4);
-  #17 drops to the near post; #9 slides in at the near post (0:55.5), in at about 0:55.7. 0:50.8–0:52.5 sit inside
-  a sponsor frame that shrinks the picture, so the camera cannot be solved there and the move is measured from 0:52.8.
-  Goal-mouth players placed by hand; two impossible points removed (`dropPoints`). `GK.cast` now refuses a frame
-  outside the camera walk and a blob with no pitch point instead of crashing.
-- 25 Oct (after midnight) — **81′ re-measured again from the corner (WingZab: the move must start with the corner).**
-  The live picture cuts in at 2:26 after the delivery (2:20–2:25.5 is a 73′ attack); the corner is only in the wide
-  replay (2:35.7–2:41.6), shot by a second camera (solved here: about 16 m from the goal line, 5 m behind the near
-  touchline, 6.8 m up; posts and box lines fit every frame). Sequence: corner from the far-side flag 2:36.9, headed on
-  at the far side of the six-yard box 2:38.4, #9 controls at the near side 2:39.0 and finishes at the near post
-  2:39.6–2:40.0 (= 2:28.2 live). Players placed by hand on five frames (`GK.at`/`GK.place`); men seen on one frame only
-  are left out. Still a draft until WingZab reviews it.
-- 25 Oct (night) — **81′ re-measured with v3.2: a different goal from the v2 story.** Frame by frame (and the
-  close-up replay at 2:46) the ball is not cut back from the byline: after a corner and a one-second scramble in the
-  six-yard box it drops at the near post and #9 finishes first time from about 4 m into the roof of the net at
-  2:28.2–2:28.4 (v2 had a cut-back and a 12 m shot at 2:30.0). Measured from 2:27.3 only; the goal-mouth players are
-  in front of the white net, which the detector cannot separate, so they were placed by hand on three frames with the
-  new `GK.at` (screenshot point → video pixel → pitch) and `GK.place`. One camera frame (2:28.2) had a zoom jump and
-  was refitted. Published as a draft until WingZab reviews it. Tool notes: `GK.shots` returns nothing when the hidden
-  pane presents no frames (run `GK.pip()` first).
-- 24–25 Oct (night) — **Toolkit v3.2; 11′ re-measured with it (WingZab approved, replaces v1).** On real footage the
-  camera walk drifted 80–140 px onto the wrong lines: it now snaps to the goal posts whenever both are seen and
-  re-walks the shot from the first corrected frame. Feet were found at the knees when a runner's legs were apart
-  (players placed metres too far): fixed. Shirt histograms weigh hue (floodlights wash blue to grey); each man is
-  matched on his own look, shapes wider than one man or unreadable kits only near the prediction, the referee never.
-  New review tools: `GK.roster` (one crop per named man per frame — swaps show at once), `GK.swap/drop/uncast`,
-  cast keys (a man named on several frames), `GK.check(page,n)`, `GK.ball(null,page,n)` with candidates over the
-  pitch only. 11′ v3: 14 steps (0.3 s, v1 had 8), #7 added, pass 22.6 m / shot 15.5 m as before, every gate passed
-  (spec `scripts/video-replay/examples/g11-v3.json`). Known limits: far-side players in front of the red boards are
-  3–4 m off in depth (corrected from ball sightings where it matters); the diving keeper in front of the white net
-  is not detected. Next: 81′, then the other Kasetsart goals.
-- 24 Oct (night) — **WingZab rejected 26′/45′/81′ again; they are drafts now.** Compared step by step with 11′ in the
-  app: the goal-line frame was appended after the celebration (replay jumped back in time; fixed), the ball was
-  marked in 2–3 frames and held still in between, 16–21 "players" incl. mis-detections, players jumping between
-  frames. Plan for a whole-season tool agreed with WingZab (Claude doc "แผนเครื่องมือ 3D Goal Report ทั้งฤดูกาล"):
-  automatic shot/camera work, Claude picks the cast and the ball by number on contact sheets, three quality gates.
-  Step 1 done: `gates.mjs` (build refuses a failing goal unless it is a draft with a reason; tests check every
-  published one), drafts hidden on coach screens (`?drafts=1` lists them), `review-grid.mjs` (every app step in one
-  image), unmeasured gaps interpolated instead of held (held positions made players jump), one mislabelled defender
-  point removed from 11′ (`dropPoints`, 28 m/s). 11′ passes every gate; 26′/45′/81′ are drafts until re-measured.
-- 24 Oct (early) — **Goal-replay toolkit v2** (WingZab: make the tool automatic for the next goals; it is for the AI, not for
-  people). `scripts/video-replay/toolkit.js` now models each frame as one of a few fixed broadcast cameras (position
-  solved once per camera) with pan/tilt/zoom/roll fitted to the detected pitch lines, centre circle and D arcs; a fit
-  counts only if its lines land on white pixels (coverage), so stripes and boards cannot pass as lines. Players are
-  detected by kit colour and linked into tracks across frames; the ball where a lone white blob is found; one call
-  (`GK.auto`) runs a whole goal in chunks and `GK.report()` grades every frame. Hough lines + `seedLines` seed a camera
-  from one frame. `build-goal.mjs` takes sides from the tracks, grades the goal (confidence high/low) and the app
-  shows a low-confidence note. Result: the 26′ goal (Police Tero 1–1, #70 byline cut-back, #9 slides in; pass 16 m,
-  finish ~4 m) is measured with high confidence; the 11′ goal keeps its v1 measurement. **Not solved yet:** wide shots
-  (whole half in view) and replays from other cameras — the other 6 goals stay by-eye drafts, labelled in the app;
-  limits and the per-goal recipe are in `scripts/video-replay/README.md`.
-- 21 Oct (evening) — "Last 5" form reads oldest → newest, latest result on the right (WingZab): League & Stats table,
-  public standings, Home form. The provider lists form newest first; Opposition form chips already did this.
-- 21 Oct (11:40) — Squad page player table scrolls again (all players in one list, WingZab); opponent and other-team player tables keep the ‹ › pager.
-- 21 Oct (11:30) — **Player search filters v2** (WingZab's mockup choice): league + new team list (teams of the chosen
-  leagues/region), position, age as a two-handle slider (15–40+) with U21/U23 official age-group shortcuts,
-  nationality with foreign-quota detail (ASEAN / Asian (AFC) / other foreign), height slider (150–200+), and
-  Scored / No yellows / On loan. Minutes filter removed (WingZab). New official registration fields carried into the
-  public data by `build-public.mjs` from the provider's player list: weight, quota zone, official age group, loan
-  source club, man-of-the-match count. Table adds weight; the card adds age group, loan club, MOTM and last league
-  season (from the career file).
-- 21 Oct (14:30) — **Goals 3D** (WingZab's idea): new Opposition Report tab "Goals 3D" replays an opponent's goals for and
-  against on a simple three.js pitch (play/pause, step, scrub, drag to swing the camera). Pilot: Police Tero 5–3
-  Kasetsart (17 Oct), all 8 goals, reconstructed by eye from frames of the official Thai League highlight video
-  viewed on YouTube in the browser (no download). Data in `data/video-reconstructions/` (kept apart from official
-  data; source URL, viewed time, video seconds per goal; approximate positions, only players visible; shirt numbers
-  only where readable or the official scorer). `tests/goal-replays.test.mjs` ties each file to the official score and
-  goal events. Opponents without a reconstruction show an empty state. Next: more matches as WingZab picks clips.
-- 21 Oct (17:30) — Goals 3D, first goal redone with measurement (WingZab: "only the first goal, carefully"). The
-  11′ Kasetsart goal is now measured, not drawn by eye: in each of 8 frames (video 0:31.0–0:35.3) the white pitch
-  lines are detected and fitted, one camera position is solved for the sequence (fixed broadcast camera, ~2.8 px
-  reprojection error) with pan/tilt/zoom per frame, and player feet and the ball are projected onto the pitch
-  (±1 m in the box, ±2 m further out). Correction to the first version: #54 carries down the far side and cuts
-  the ball back ~23 m to #14 at the D; first-time low shot from ~16 m going in just off centre (not "near post").
-  Viewer: real shirt colours per match (`kits`), camera auto-frames the whole move, video time per step, and the
-  measured goal shows pass/shot distance and players in the shooting lane. Other 7 goals are still by-eye drafts.
-- 21 Oct (18:00) — **Goal-replay toolkit** ("sharpen the axe first", WingZab): `scripts/video-replay/toolkit.js` (pasted into
-  the YouTube page; seed one frame with 4–5 pitch points, auto-track the camera by line fitting, solve one camera
-  position, extend to more frames, overlay check, kit-colour player candidates, named marks, export) and
-  `build-goal.mjs` (export + small goal spec → goal entry: rotation to the scoring direction, players held when out
-  of shot, ball interpolation, pass/shot distance, players in the shooting lane). `README.md` has the steps;
-  `examples/g11.json` rebuilds the measured 11′ goal exactly (pass now computed as 22 m).
-
-- 22 Nov (owner at 01:03: "qc ได้เลยครับ"): QC round 2 on the latest live code and data. Every page in Thai and English on
-  desktop and iPhone, 42 visitor journeys, the new alumni tab and profile badge against an independent recount (16 of 41,
-  adults only), the schools 7-a-side numbers against the data, tables recomputed from results, 50 visitors at once,
-  memory over 4 rounds of the menus, and the APIs without signing in. One fix: the back-office sign-in answered a post
-  that is not a form with a server error; it now goes back to the sign-in page like a wrong password (test added).
-- 22 Nov (QC round 2): the road-to-the-final note no longer says the competition site has not published the draw after the
-  last 16 — the quarter-final pairs (30 Nov) are out. It now only says places not drawn yet are shown as such.
-
-- 22 Nov (owner at 02:50: "เพิ่ม รายการ asia ที่ทีมไทยไปแข่ง … พวก acl", then "ทำก่อนเปิดตัว"): Thai clubs in Asia.
-  A new page /asia ("เอเชีย" in the main menu, after League & Stats) with ACL Elite (Buriram, Port, Ratchaburi), ACL Two
-  (BG Pathum) and the Shopee Cup (Buriram, Port, Ratchaburi): next matches, a card per Thai club (place in each group,
-  last five results in Asia, next match), and per competition the source's group tables and the Thai clubs' fixtures
-  and results with scorers (every match of the group one tap away). A home card lists the next Asian matches, the
-  viewed club's first. Data: scripts/asia-sync reads the AFC's own fixtures and standings JSON and the AFF Shopee Cup
-  site's match list and standings pages every three hours (.github/workflows/update-asia.yml); a source that fails
-  keeps its last good copy. The top menu fits all fourteen items from 1024 to 1920 px in Thai and English (icons hidden
-  from 761 to 1250 px). Tests: tests/asia-sync.test.mjs, tests/asia.test.mjs (the file's results agree with the tables).
-
-- 22 Nov (owner at 13:09: "ทำทีมในฝันให้ดีกว่านี้ทีครับ ในทุกด้าน … มีปุ่มแชร์สร้างรูปให้เค้าไปแชร์ต่อแล้วเรียกคนมาใช้เว็บ"): the dream
-  team as a loop that brings people in. Build fast: random team or the most-used players into the empty places (T1, T2,
-  T3 or all; Thai players only), and choosing for an empty place opens the next one. Make it yours: captain (armband),
-  your name and a shirt colour, all carried in the link (c=, by=, k=). Share: a sheet with the picture drawn on the
-  server (app/dream-team/og/route.ts — post 1080×1350 or story 1080×1920, shirts with official numbers, names and clubs,
-  average age, Thai/foreign, league goals, clubs, and the address to build your own; no official photos or crests), the
-  phone's share sheet, save, copy link, Facebook / LINE / X. A team's link previews as that team (og:image is the same
-  drawing at 1200×630). A friend who opens it sees "<name>'s dream team" with "Build my own team" / "Edit this team";
-  their own saved team is not overwritten. Visits from a shared link show as "opened from a shared team" in the back
-  office. Drawing: application/dream-team-picture.ts (SVG) rendered with resvg 2.6 and the Anuphan font (assets/fonts,
-  OFL) so Thai marks sit right. Tests: tests/dream-team.test.mjs, tests/dream-team-picture.test.mjs.
-
-- 22 Nov (owner at 14:19: "กระดานแทคติก ขอเพิ่ม 2 โหมด — โหมดแค่ทีมเรา ไว้โค้ชอาจไว้ทำแบบฝึกซ้อม และก็โหมดนี้"; "โหมดวันแข่ง ต้อง
-  ปรับป่าว"): the tactical board has two modes, Match (as before, both teams) and Training (our team only). Training
-  sets the opponents and their panel aside (kept for Match, never deleted), adds drill equipment (flat markers, poles,
-  mannequins, mini goals and agility ladders drawn by dragging, the coach), training bibs in six colours (pick a colour,
-  tap players), "New drill" (clears the pitch, undoable) and a pitch view without markings (both modes). The mode is
-  part of the board (saved boards keep it) and of the address (/tactics?view=board&mode=training). Match day mode: a
-  card says when the club plays in Asia before this league match (24 Nov for Buriram, Port, Ratchaburi; 26 Nov BG
-  Pathum), with a link to the Asia page. Tests: tests/temporary-board.test.mjs, tests/coaching-documents.test.mjs.
-
+- 23 Nov (owner at 19:18, opening Back office › Usage on the live site): the page worked (11 visitors today), but the free
+  database card showed no command count ("—": no server instance had reached 40 commands since the release) and 0 MB
+  (Upstash's INFO memory answers 0). The count is now also added every 10 minutes and whenever the back office reads
+  it; the size shows Upstash's own figure when it is above 0, else the usage records kept (each day's summary now keeps
+  its raw size; a day not summarised yet counts its list length × 160 bytes), and the morning summary warns from it.
+- 23 Nov (owner at 15:25: "เว็บเรารองรับกี่คนครับ"; at 17:36 "ลุยได้เลยครับผม" to cutting requests): Vercel's free plan
+  allows 1 million requests a month, and a first visit made 88 (Home, then three more pages) to 114 (a club page,
+  then two more). Now 38 and 40, with about the same bytes, measured on a local `next build` in a fresh browser
+  (tests/request-budget.test.mjs). One stylesheet for the public pages (app/site.css, every file in the order the pages
+  stacked them; components no longer import their own; admin, sign-in and rarely visited pages keep theirs). Anuphan as one
+  variable font file per script (app/anuphan.css, @fontsource-variable/anuphan). The season in one file
+  (public/data/season-<season>.json, written by scripts/copy-public-data.mjs; app/football-data.tsx falls back to single
+  files). Every small crest in one file (public/assets/crest-pack.json, 64 px data URLs, ~340 KB; application/club-crests.ts):
+  crests under 30 px use it once the season is in, a small crest drawn before it arrives waits up to 4 s, crests of 30 px
+  and up keep the 256 px copy; crests are lazy-loaded. Member status read once a minute. Script chunks merged a little
+  (next.config.mjs turbopackChunking). Data files kept 5 minutes by the browser instead of 1. Look: screenshots of 20 pages
+  at 1440 and 390 match the previous build except the font's anti-aliasing and a few crest pixels; the match report
+  header crests keep their size inside the club link (match-report-page.css); the back office now shows Anuphan too.
 - 23 Nov (owner at 14:16: "หน้า admin ต้องทำอะไรอีกป่าวครับ ถ้าเราจะเปิดเว็บ", then "ดำเนินการได้เลยครับผม"): the back office
   ready for public traffic. Usage read every event of every day (300 visitors a day made a 15 MB page, past Vercel's
   4.5 MB) and the free Upstash database (250 MB, 500,000 commands a month) also keeps members, saved teams and feedback.
@@ -1008,332 +471,3 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   connection, then 15 minutes (a one-way code of the address, made with the password, kept 15 minutes; in the privacy
   policy). Feedback: delete a message; at most 30 pushes a day. The 90-day plan is off the back-office menu
   (/admin/plan still opens). Tests: tests/usage-scale.test.mjs.
-
-- 23 Nov (owner at 15:25: "เว็บเรารองรับกี่คนครับ"; at 17:36 "ลุยได้เลยครับผม" to cutting requests): Vercel's free plan
-  allows 1 million requests a month, and a first visit made 88 (Home, then three more pages) to 114 (a club page,
-  then two more). Now 38 and 40, with about the same bytes, measured on a local `next build` in a fresh browser
-  (tests/request-budget.test.mjs). One stylesheet for the public pages (app/site.css, every file in the order the pages
-  stacked them; components no longer import their own; admin, sign-in and rarely visited pages keep theirs). Anuphan as one
-  variable font file per script (app/anuphan.css, @fontsource-variable/anuphan). The season in one file
-  (public/data/season-<season>.json, written by scripts/copy-public-data.mjs; app/football-data.tsx falls back to single
-  files). Every small crest in one file (public/assets/crest-pack.json, 64 px data URLs, ~340 KB; application/club-crests.ts):
-  crests under 30 px use it once the season is in, a small crest drawn before it arrives waits up to 4 s, crests of 30 px
-  and up keep the 256 px copy; crests are lazy-loaded. Member status read once a minute. Script chunks merged a little
-  (next.config.mjs turbopackChunking). Data files kept 5 minutes by the browser instead of 1. Look: screenshots of 20 pages
-  at 1440 and 390 match the previous build except the font's anti-aliasing and a few crest pixels; the match report
-  header crests keep their size inside the club link (match-report-page.css); the back office now shows Anuphan too.
-
-- 23 Nov (owner at 19:18, opening Back office › Usage on the live site): the page worked (11 visitors today), but the free
-  database card showed no command count ("—": no server instance had reached 40 commands since the release) and 0 MB
-  (Upstash's INFO memory answers 0). The count is now also added every 10 minutes and whenever the back office reads
-  it; the size shows Upstash's own figure when it is above 0, else the usage records kept (each day's summary now keeps
-  its raw size; a day not summarised yet counts its list length × 160 bytes), and the morning summary warns from it.
-- 27 Nov (owner at 13:01 "ผมพร้อมจ่ายค่าโดเมน", at 13:06 "เรียบร้อยครับผม ลุยต่อได้ครับ"): **own domain.** The owner
-  bought `projectgmdata.com` through Vercel himself (first year $6.99, then $12.03 a year). Connected in Vercel › project-gm ›
-  Domains: `projectgmdata.com` = Production (primary), `www.projectgmdata.com` → 308 → `projectgmdata.com`,
-  `project-gm-eight.vercel.app` → 308 → `projectgmdata.com`; SSL valid on all three. Share-preview links, the site origin
-  and feedback push links follow `VERCEL_PROJECT_PRODUCTION_URL`, which changes at the next production build (a manual
-  redeploy asks for an email code from the owner, so the next automatic data sync does it; until then the old host in
-  those links redirects). No code change: the code already reads the host from that variable. The back-office cookie belongs to the old host, so sign in again on
-  the new one. Next: Google sign-in is registered for this domain.
-- 27 Nov (owner at 14:41 "อยากได้ flow …", at 15:03 "ตัดหน้าแนะนำออกทั้งหมด … เปิดมาเจอหน้า login เลย … ความแตกต่างขอไม่มีเลย … beta
-  กันก่อน", at 15:10 "เอาออกครับผม และขึ้น dev และ qc ได้เลย"): **welcome for first-time visitors (dev).** A browser that
-  has never been here and opens `/` or `/home` goes to `/welcome` before anything is drawn (`app/layout.tsx`): sign in
-  with Google or carry on without (same buttons, nothing compared, BETA mark) → pick a club (search, Thai League 1/2/3,
-  T3 by region) → Home on that club. Any trace of an earlier visit (`gm-onboarded`, a club picked or remembered, the
-  visitor id, `gm-no-track`) goes straight in; shared links, a club in the address and crawlers never meet it. While
-  Google sign-in is not on for the host the first step is left out; a signed-in visitor whose account already has a
-  club skips the club. The first-visit box on Home ("เชียร์ทีมไหนอยู่?", 18 Nov) is gone; the account page no longer
-  lists what signing in adds. A first draft opened on an introduction to the site; the owner had it taken out.
-  QC on the dev link found the sign-in step waiting forever where membership is off (no status is ever read there):
-  fixed — it moves on to the club at once; the dev link keeps the step (Google button off, a note) to try the design.
-  Tests: `tests/welcome-flow.test.mjs` (the redirect run in a sandbox, the flow, Thai text).
-- 27 Nov ~18:00 (owner at 17:51 "ขึ้นได้เลยครับ"): **welcome is live** (release 8b0490b). Checked on projectgmdata.com:
-  `/welcome` goes straight to "เชียร์ทีมไหนอยู่?" (Google sign-in not on yet, membership off), 16 Thai League 1 clubs,
-  BETA mark; `/home` carries the first-visit redirect; the account page has no sign-in list; Home, account, dream
-  team, Asia, บอล 7 สี, about, privacy, the crest file and the season file answer 200. This production build also
-  picked up the new domain: share previews now point at `https://projectgmdata.com/og-project-gm.jpg`.
-- 27 Nov (owner at 17:58 "จัดได้ครับผม", Google sign-in setup): **Google Cloud set up for sign-in**, in the brand account
-  projectgm834@gmail.com (the owner's own account is blocked by Google Cloud's 2-step rule, and users should see the brand
-  email, not a real name). The owner accepted the Google Cloud terms and the Google API Services User Data Policy himself.
-  Project "Project GM" (`project-gm-516011`); Google Auth Platform: app name Project GM, support and developer contact
-  projectgm834@gmail.com, home `https://projectgmdata.com`, privacy `/privacy`, terms `/terms`, authorized domain
-  projectgmdata.com, no logo (a logo needs brand verification); audience External, **In production** (only
-  openid/email/profile, no verification needed). Web client "Project GM website", redirect URIs
-  `https://projectgmdata.com/api/member/google/callback` and
-  `https://project-gm-git-dev-songmorelove.vercel.app/api/member/google/callback`. Vercel: `GOOGLE_CLIENT_ID` (config)
-  and `GOOGLE_CLIENT_SECRET` (secret, pasted by the owner) on Production and Preview; `MEMBERSHIP=free` on **Preview
-  only**, so the dev link shows sign-in first and the live site waits for the owner. No `MEMBER_SECRET`: sessions are
-  signed with a key made from the Google secret.
-- 27 Nov 23:45 (owner: "login ได้แล้วครับผม"): **Google sign-in works on the dev link** — the owner signed in with
-  Google; the dev site answers signed in (free mode, name shown on the account page), so the client id, the secret the
-  owner pasted and the dev redirect URI are right. Checked on a laptop that a club picked on the welcome right after
-  signing in is kept on the account at any speed. Live still has no `MEMBERSHIP`; it waits for the owner.
-- 28 Nov ~00:30 (owner at 00:15 "ขึ้นได้เลยครับผม"): **Google sign-in is on for the live site.** `MEMBERSHIP=free` added
-  for Production in Vercel; release b39a775 rebuilt production. Checked on projectgmdata.com: the site answers free mode
-  with sign-in ready; a first visit opens on "ยินดีต้อนรับสู่ Project GM" with the Google button on (no dev note);
-  the Google button reaches Google's account chooser "ไปยัง projectgmdata.com" (live redirect URI accepted).
-- 28 Nov ~00:35 (owner at 00:27 "ให้เจอได้เลยครับผม"): **search engines may list the live site.** `SITE_INDEXING=on` set for
-  Production in Vercel (the decision planned for 1 Dec, taken early). Live robots.txt lets search engines in except the
-  back office, the APIs and private links, and points to /sitemap.xml; pages say "index, follow, noarchive, noai,
-  noimageai"; AI crawlers stay blocked. The dev link never opens (`indexingOn` is false on a preview). Crawlers are
-  never sent to the welcome (the redirect skips bot user agents).
-- 28 Nov 2026 — contact = LINE and email (owner: "ไลน์ กับเมล"). The privacy policy (section 1, and section 7 for
-  requests), the terms (section 8) and About now give LINE ID poohmeee and projectgm834@gmail.com, in Thai and English;
-  About has an email row with a mail link and a copy button, the address shown whole (it may break after the @).
-  Policy dates read 28 Nov 2026. Test: tests/contact-channels.test.mjs.
-- 28 Nov 2026 — ทีมชาติไทย (owner: "ขอหน้าทีมชาติไทยทีครับ … ตารางแข่ง ผลการแข่งขันล่าสุด อันดับต่างๆถ้าแข่งอยู่ … รายชื่อชุดทีมชาติ
-  ล่าสุด ลิงค์ไปโปรไฟล์ได้ … ถ้าเป็นเล่นต่างชาติก็ออกแบบมา", and "จัดทีมชาติไทย" in the dream team; U23 as far as the data goes;
-  before the 1 Dec launch). New page /thailand, a menu button after Asia (menu text only up to 1679 px so fifteen
-  items fit). Data: scripts/thailand-sync (GitHub Actions every 6 hours) from FIFA's calendar, match centre and ranking
-  (current table = last official ranking + points after each team's latest window match, as FIFA's page shows it:
-  90th, 1,257.91) and the AFC's Asian Cup 2027 (postponed by the AFC on 3 Nov 2026, shown without dates) and U23 Asian
-  Cup 2026 feeds; line-ups only when the whole XI is listed, scorers only when they add up to the score, shoot-out
-  kicks left out. Squad: data/thailand/squads.json, the King's Cup 2026 squad the FA announced on 3 Nov 2026 (as PPTV and
-  Siamsport reported it); Thai League players link to their profile, the four abroad get a profile on the page.
-  Dream team: Thailand mode (m=th): Thai players of T1–T3 and the players abroad in the latest squad, the squad first,
-  Thailand blue, its own picture words. Tests: thailand-sync, thailand-page, dream-team.
-- 28 Nov 2026 (later) — same data, same look (owner: "รายชื่อผมอยากให้เป็นตารางเหมือนหน้าผู้เล่น ใช้รูปแบบเดียวกันทั้งเว็บ …
-  หน้าแมตแข่งขันก็ให้มันเหมือนกัน", then "ช่วยลองดูหน้าอื่นด้วยนะครับ ให้ uxui ไปทิศทางเดียวกัน"). /thailand rebuilt from the
-  site's own pieces: League & Stats header, chips, navy numbers and group tables; Match results list by competition with
-  the match panel (events, Thailand's line-up; phones stacked as md-compact); the Squad table (sortable, last-five
-  squares from FIFA line-ups, player panel, phones slide sideways); the abroad profile as the player profile (hero,
-  match log). A 3–0 without published scorers says so instead of "no goals". /asia rebuilt the same way (Thai clubs as
-  a League & Stats table, matches by day with the match panel, groups as League & Stats tables). Coaches: league choice
-  as competition chips, views as section tabs. บอล 7 สี: section tabs and score boxes as elsewhere. Flags for every team
-  Thailand plays (scripts/flags-vendor.mjs now also reads application/thailand.ts). Dream team Thailand mode: a squad
-  of 23 (eleven + twelve substitutes, b= in the link; quick fill keeps the latest squad's mix of positions; the bench
-  is drawn on the post and story pictures). Tests: thailand-page, dream-team, dream-team-picture.
-
-- 28 Nov 2026 evening (owner moved the launch to Sun 29 Nov): final QC on a local build of live — every page from the
-  home menu plus deep pages (41 pages and 10 workspace sections × 1440/1180/390 Thai, 8 pages on an English phone): no
-  errors, no sideways overflow, no broken local images; tests 1,874 pass with the same 20 old failures; typecheck clean.
-  Live projectgmdata.com: pages, data files, sitemap and the dream-team share picture answer 200. One change on dev:
-  the site-wide share picture (public/og-project-gm.jpg) and description now match the new Facebook cover and name
-  ทีมชาติไทย and ทีมไทยในเอเชีย. Brand files for the Facebook page are under public/brand/ (dev only).
-- 28 Nov 2026 evening, transfers (owner: "ตลาดนักเตะเราข้อมูลแปลกๆ ไม่ตรงกับ Transfermarkt"): the official list
-  records few departures (Thai League 2: 27 for 18 clubs; Police Tero 2). scripts/tl-sync/transfers.mjs now adds,
-  marked as ours, every player of a club's league squad last season who is now at another Thai League 1–3 club
-  (`arrival` when that club's official arrival names the source club, `inferred` otherwise, shown with *) or not
-  registered in Thai League 1–3 this season (`left`). Clubs match across seasons by the official club id (renamed
-  Mahasarakham SBT → CC). A player with two clubs last season is taken from the one he played for last (line-ups).
-  `node scripts/tl-sync/transfers.mjs --rederive` rebuilds these parts from the published file without the network.
-  Thai League 2 departures 27 → 372; Police Tero 2 → 21. Test: transfers-departures.
-- 28 Nov 2026 night, safety against floods and pranks (owner: "ถ้ามีคนอยากแกล้งเรา … ลุยเลย"): Vercel Firewall rule
-  "Limit API and share pictures" (the free plan's one rate-limit rule): paths matching ^/(api/|dream-team/og), 120
-  requests per 60 s per IP + JA4, then 429 — checked on the live site (the 121st request of a minute got 429). Code:
-  feedback is also limited per connection (20 an hour, a hash of the address, never the address), the visit counter
-  drops more than 30 batches a minute from one connection before the store (application/request-limit.server.ts),
-  and every page sends X-Frame-Options SAMEORIGIN (not the goal-replay detector, which YouTube frames), nosniff and a
-  referrer policy (next.config.mjs). Incident steps: claude/security-runbook-2026-11-28.md in the project.
-- 16 Dec 2026, "หาทีม / นักเตะหาทีม" (player profiles for clubs, owner idea from Facebook "player recruitment"
-  posts): a signed-in player presses หาทีม (/find-team), finds himself among official Thai League 1–3 players (birth
-  date must match) or makes his own profile, and fills position, body, contract, leagues, regions, clips and many
-  contact channels (each with a show switch). Everyone goes live at once, no approval; profiles last 60 days and can be
-  renewed, hidden, marked found or deleted. /players-seeking lists them for everyone with filters; contact details only
-  after Google sign-in (40 looks a day, each look logged). Under 18: guardian contact with consent only, no own phone,
-  social, photo or fee. Scam warning + report button on every profile; back office /admin/seeking flags reported,
-  duplicate, birth-date mismatch, minor and expired profiles and can hide, delete or ban. Deleting an account deletes
-  the profile. Privacy policy updated (LEGAL_UPDATED 2026-12-16). Store keys gm:seek:<space>:*. Tests: seeking,
-  presentation-navigation. Spec: claude/player-profiles-spec-2026-12-16.md in the project.
-  UX pass the same evening (tried as a player and as a club on a phone): birth date is day / month / year pickers
-  (Thai shows the Buddhist year), the name typed in the search carries into "create my own profile", pressing publish
-  lists everything still missing at once and marks those fields red (scrolls to the first), the phone filter panel
-  ends with a sticky "show N players" button, empty facts are hidden on a profile, and the hero says "contract until
-  <date>" instead of "until… · free now".
-  Second pass (owner: "ลุงอายุ 50 ทำได้ไหม" and "ผู้ปกครองฝากให้ลูก"): step 1 asks who fills it in, the player or a
-  parent for their child (filledBy). Ages 6–70. A parent gives their own name and phone and one consent box; the
-  profile shows "listed by a parent". Under 18 the public list shows the first name and the surname's first letter
-  (shortName); the full name comes with the contact details after sign-in. Short form: name, birth date, position,
-  phone or LINE, consent; the rest folds under "add more so teams notice". Name not found → one button "make a profile
-  for <name>". Levels gained youth/academy and veterans 35+; age filter bands u15, 15–19, 20–25, 26–34, 35+. Bigger
-  helper text. Privacy policy wording updated. tests/asia.test.mjs fails on the live Asia data of 16 Dec, not on this.
-- 20 Dec 2026, players network (ระบบฝากโปรไฟล์นักเตะ, "LinkedIn for football", owner's new flagship; plan and
-  mockups in the project files, design-directions/player-profiles/): first slice on dev with sample data. /p/<handle>
-  is a player profile (clips first, body facts, positions on a pitch, about, official season figures, career with
-  "official"/"self-reported" tags, awards, what they look for, endorsements); /feed is the feed (sport chips ready for
-  other sports, composer, official-goal card, trial post, seeking post). Minors (owner 20 Dec): no face, first name +
-  surname initial, no school, clips locked until sign-in, a team's contact request waits for the parent. One person,
-  one profile per sport (application/players-network.ts SPORTS). Owner chose no new service: data goes in the same
-  Upstash under gm:net:<space>:* (application/players-network-store.server.ts); supabase/players/ holds a Postgres
-  layout for later, not in use. Sample profiles demo-thanaphon, demo-phum and sample posts stand in, marked
-  "ตัวอย่าง", until real ones exist. Not yet: forms, follow, likes, notifications, English. Test: players-network.
-  Same day (owner: the network is to be the main product, Project GM the second): every live "หาทีม" profile is now
-  also a network profile at /p/<profile id> (application/players-network-seek.ts, from the public view only: a
-  minor's short name, no birth date, contact or fee) and a "เปิดหาทีม" post in /feed (no clip of a minor); samples
-  fill the feed while it has fewer than 5 real posts. /find-team stays the "create my profile" form for now; the
-  profile's contact button opens the existing contact flow, share buttons go to LINE and Facebook. The หาทีม profile
-  page links to the full profile.
-- **20 Dec 2026 — Players network sprint 1: LinkedIn-style chrome, the bare address opens the feed (dev).** Owner:
-  "วางแผนการ dev ทีครับ ต้นแบบคือ LinkedIn ทั้งคอมและมือถือ" and, on the homepage card, "ฟีดนักเตะเลย". Roadmap (8
-  sprints): https://claude.ai/artifact/T6D2SXEfsvzbTJjGc8vWvg. /feed and /p/<handle> now have their own chrome
-  (app/network-frame.tsx, no club picker): computer = white top bar with search and icon nav (หน้าแรก, นักเตะหาทีม,
-  สร้างโปรไฟล์, แจ้งเตือน soon, account, ข้อมูลไทยลีก → /home); phone = slim top bar and a 5-button bottom bar. Feed
-  is 3 columns on a computer (intro card, feed, newest players looking for a team), profile 2 columns. The bare
-  address `/` (no #view, no mainClub) goes to /feed for everyone (app/layout.tsx welcome script,
-  project-gm-client.tsx, public-football-context.tsx); the first-visit welcome stays on /home; `/#…` data links are
-  unchanged. The Thai league pages get a "ฟีดนักเตะ" button in the club bar and first in the phone tab bar (6 columns).
-  Tests: welcome-flow updated for the new bare-address rule. Checks: tsc, npm run build, next build, tests
-  (players-network, seeking, presentation-navigation, welcome-flow pass; asia, migration-discovery, usage-scale fail
-  the same before and after this change).
-- **20 Dec 2026 — หาทีม pages move into the players network chrome (dev).** Owner, with a screenshot of /players-seeking
-  in the old red Project GM bar: "อันนี้เว็บเดิมเอาออกได้เลยครับ" (the old chrome, not the profiles). /players-seeking and
-  /find-team now render in app/network-frame.tsx (with the season data loaded, footballData) inside a
-  `.gm-product-shell .gm-content` wrapper so seeking.css still applies. Owner approved sprint 1 ("ผ่านครับผมชอบเลยครับ").
-  Checks: tsc, next build, seeking + presentation-navigation tests, screenshots at 1366 and iPhone 13.
-- **20 Dec 2026 — Players network sprint 2: "โปรไฟล์ฉัน", edit the profile card by card (dev).** Owner approved sprint 1
-  ("ผ่านครับผมชอบเลยครับ"); sprint 2 of the roadmap = create and edit a full profile. /me (app/me-editor.tsx, nav item
-  "โปรไฟล์ฉัน" replaces "สร้างโปรไฟล์"): sign in, then either "เริ่มสร้างโปรไฟล์" (the หาทีม form stays the core: name,
-  birth date, contact, parent mode) or the profile with LinkedIn-style cards, each with a pencil: nickname + up to 3
-  exact positions, skills (16 ideas + own), team history, awards/education, up to 8 clips with titles (YouTube, TikTok,
-  Facebook only), the player's own pages (adults only), "แสดงในฟีด" switch, หาทีม status (open 60 days / found a team /
-  close), and a profile-strength meter (7 items). Saved through /api/network/profile into gm:net:<space>:extras
-  (application/players-network-extras.ts: cleaned on save, counts capped, links only to the named sites, a minor keeps
-  no personal links). Every existing หาทีม profile is already editable: nothing to move. Profile pages now stay up after
-  the 60 หาทีม days (status active or found); the contact button shows only while "เปิดหาทีม". The owner sees
-  "แก้โปรไฟล์" on their own profile (app/network-owner-bar.tsx). Deleting a หาทีม profile deletes its parts too. The
-  laptop store stand-in learned HMGET and ZREVRANGE. Checks: tsc, npm run build, next build, run-tests (same 3 known
-  failures as before), players-network tests (+2), Playwright run on a laptop server: adult on 1366 px and a parent on
-  iPhone 13 signed in, made a profile, filled every card, a non-allowed clip and link were dropped, the child's full
-  name and links never shown, feed switch off/on works.
-- **20 Dec 2026 — หาคน and หางาน, LinkedIn's two sides (dev).** Owner, with a screenshot of the old "นักเตะหาทีม" list:
-  "ออกแบบใหม่ครับ ให้อิงตาม LinkedIn ครับ จะมีหางานกับหาคนเนอะ". New nav: หน้าแรก · หาคน · หางาน · แจ้งเตือน (soon) ·
-  โปรไฟล์ฉัน · ข้อมูลไทยลีก (phone bottom bar: the first four + ไทยลีก; "ฉัน" is the round button top right).
-  /people (หาคน, LinkedIn people search): search box + filter pills (เปิดหาทีม, ตำแหน่ง, อายุ, ระดับ) read from the address,
-  result rows with a green "หาทีม" ring like #OpenToWork, headline, region, team, skills; every profile that is up
-  (หาทีม active or found) with its own parts; a minor is found by the public short name only; samples (marked) only
-  when nothing matches. /jobs (หางาน, LinkedIn Jobs): my หาทีม settings, trial / team listings (4 samples, marked;
-  teams post their own in sprint 5), scam warning. The top search box searches /people. /players-seeking without ?p
-  now goes to /people?open=1; one profile with ?p= (the contact flow) stays. Files: application/players-network-search.ts,
-  app/players-network-lists.tsx, app/people, app/jobs, listNetworkProfiles in the store; region now comes from หาทีม.
-  Checks: tsc, next build, npm run build, players-network tests (+2), seeking/navigation/welcome tests, the sprint 2
-  browser run again, screenshots at 1366 and iPhone 13.
-- **20 Dec 2026 — Players network sprint 3: follow, เครือข่ายของฉัน, feed "ที่ติดตาม" (dev).** Owner on หาคน/หางาน:
-  "ดีขึ้นครับผม พัฒนาต่อไปครับผม". "ติดตาม" button (app/network-follow.tsx, one list per tab) on a profile (with
-  "ผู้ติดตาม N คน"), on each หาคน row and on feed posts; a guest is sent to sign in. /api/network/follow keeps
-  gm:net:<space>:following (member → handles, max 1,000) and gm:net:<space>:followers (handle → count; moves only on a
-  real change); deleting an account drops its following list. /network (LinkedIn's My Network): whom I follow, and
-  "คนที่คุณอาจรู้จัก" (application/players-network-search.ts suggestPeople: a team in common, same region, a nearby
-  position, open to a team; never me or someone I follow). Feed tabs ทั้งหมด / ที่ติดตาม (?f=following, read with the
-  session cookie on the server). หาคน has a "เครือข่ายของฉัน" pill (phones have no left column). Checks: tsc, next
-  build, npm run build, tests (players-network 9, seeking, navigation, welcome, membership: the same known failure),
-  browser run on a laptop server: follow from หาคน, count 1 on the profile, the card on /network, unfollow from the
-  profile back to 0 after reload, guest sees the sign-in card on the following tab.
-- **20 Dec 2026 — Players network sprint 4: a working feed (dev).** Owner: "พัฒนาต่อไปครับผม". Signed-in people with a
-  profile write posts (600 characters + one YouTube/TikTok/Facebook clip link) from the composer; everyone signed in can
-  like (👍), comment (300 characters), share (phone share sheet or copy link), report a post or comment, delete their own
-  post, and take a comment off their own post. A child's post (written by the parent's account or the automatic
-  "เปิดหาทีม" one) shows "ปิดคอมเมนต์" and the server refuses comments on it; a child's clip stays locked.
-  Notifications (/notifications, bell with a red count): someone followed me, liked or commented on my post (one per
-  person per day); opening the page marks them read. "ใครดูโปรไฟล์ของฉัน" on /me: signed-in visitors of the profile in
-  the last 30 days (one per visitor per day; guests are not counted; a parent sees who opened the child's profile).
-  Store: application/players-network-social.server.ts (gm:net:<space>:posts, feedlist LIST ≤500, likes, comments ≤50 per
-  post, notes ≤50, views ≤100, reports LIST ≤1,000), who-is-acting in players-network-actor.server.ts, one route
-  /api/network/social. Deleting an account also deletes the person's posts and notifications. Rate limits: 40 actions
-  a minute, 10 posts an hour. Not yet: a back-office page for the reports (they are kept). Checks: tsc, next build,
-  npm run build, run-tests (same 3 known failures), players-network tests (10), browser run with two people on a laptop
-  server: post with clip, parent post, like + comment, comments refused on the child's post, badge 2 → 0 after
-  opening notifications, the parent sees the adult in "who viewed", report, delete, a guest sees the posts.
-- **20 Dec 2026 — Players network sprint 5 (dev only): team pages for every kind of team, team listings with
-  "สนใจ", parents approve each contact with a child, back office › Players network.** Owner: "หน้าโปรไฟล์ทีมมียังครับ",
-  "ถ้าเป็นทีมโรงเรียน หรือ บอลเดินสายอะครับ", then "ได้ครับ คุณต้องคิด flow ทุกระดับนะครับเผื่อทุกอย่างอ่ะครับ".
-  Team pages /o/<t-id> (LinkedIn's company page) for 7 kinds: สโมสรไทยลีก, อะคาเดมี, ทีมโรงเรียน, ทีมมหาวิทยาลัย,
-  ทีมสมัครเล่น, ทีมบอลเดินสาย, ฟุตซอล. Anyone signed in makes one at /o/new (at most 3; same-name warning with links);
-  up to 5 admins join by an invite link (/o/<id>?join=<code>, the code can be changed); the last admin cannot leave.
-  Every team starts unverified (yellow warning); the back office gives the blue tick (a team asks with proof on the
-  page). A Thai League team's listings, and any listing for under-18s, stay off /jobs until the team is verified.
-  Players 18+ press "ฉันเล่นให้ทีมนี้" and an admin approves; no player under 18 is ever on a team page (school pages
-  included). Results the team types are labelled "แจ้งเอง"; Thai League teams point to the official data part.
-  Team contact shows only to signed-in members (60 a day). Listings (LinkedIn's job post, /jobs/<j-id>): คัดตัว,
-  รับเข้าทีม, หาผู้เล่นเสริม (บอลเดินสาย: date, field, positions, pay per match, 18+ only); a cost to the player above 0
-  shows an amber warning; at most 5 open per team; they close after their last day. "สนใจ" needs a player profile,
-  checks the age, notifies the team's admins; admins see who pressed it with profile links (a child: "ขอติดต่อ
-  ผู้ปกครอง"). /jobs now shows real listings with tabs (ทั้งหมด/คัดตัว/รับเข้าทีม/หาผู้เล่นเสริม/ที่ฉันกดสนใจ), the
-  samples only while none are up; /teams lists teams (verified first). Children: /api/seeking/contact now refuses a
-  child's contact details until the parent approved that member's request (/api/network/ask: the asker writes who
-  they are, optionally for a team they run; the parent approves or declines on /me "คำขอติดต่อลูกของคุณ"; declined
-  can ask again after 30 days); notifications for every step. /me also has "ทีมที่ฉันดูแล". Deleting an account takes
-  the person off their teams (a team left with no admin is hidden) and deletes a child's requests with the profile.
-  Back office › Players network (/admin/network): teams with tick requests first (verify, remove tick, refuse, hide,
-  show, delete) and every report (posts, comments, teams, listings) with delete/keep. Store keys gm:net:<space>:teams,
-  teamsof, listings, joblist (LIST ≤500), interest (≤300 each), myinterest, asks — application/players-network-teams.ts
-  (rules), players-network-teams.server.ts (store), players-network-jobs.server.ts (public pages),
-  players-network-admin.server.ts; routes /api/network/team, /listing, /ask, /api/admin/network; UI app/network-teams.tsx,
-  app/network-ask.tsx, app/admin-network.tsx, app/o/*, app/jobs/[id], app/teams. Checks: tsc, next build, npm run
-  build, run-tests, players-network tests (13), browser run with 5 accounts (2 coaches, adult player on a phone,
-  parent, school teacher): make a street team by the form, same-name warning, guest listing by the form, kids' listing
-  held, second admin joins by link on a phone (a wrong code refused), /jobs, "สนใจ" + team notification, a child
-  refused on a guest listing and on a roster, roster approve, result, applicants list, guest sees no admin panel or
-  invite code, teacher asks a parent → contact refused → parent approves on /me → contact shown to that teacher only.
-- **20 Dec 2026 — Under-18 limits off (dev only).** Owner: "ไม่ต้องสนใจข้อมูลเด็กอายุต่ำกว่า 18 แล้วครับ เสรีครับ" and
-  "โชว์หมดครับ" (the coordinator raised the stranger-contact and PDPA risk first; he kept his choice). One switch,
-  `MINOR_PRIVACY = false` in application/seeking.ts, turns off every extra limit: a child's full name shows (profile,
-  feed, search, หาทีม list), expected pay, clips unlocked, personal links, comments on a child's posts, contact
-  details after sign-in without the parent's approval step, children on team pages, listings for under-18s no longer
-  held for unverified teams, guest-player listings open to any age. What stays: a child's profile still needs the
-  parent's (or for a teen alone, a parent's or club's) contact and the consent box, and that adult is the contact.
-  Thai League teams' listings are still held until verified. Setting the switch to true brings every limit back.
-  Files: application/seeking.ts, players-network.ts, -seek.ts, -extras.ts, -store.server.ts, -teams.ts, -search.ts,
-  app/players-network-view.tsx, me-editor.tsx, network-teams.tsx, seeking-page.tsx, o/[handle], jobs/[id],
-  api/seeking/contact, api/network/social, api/network/team, i18n-th.ts; tests updated to the new rule. Checks: tsc,
-  next build, npm run build, players-network + seeking + welcome + navigation tests (36 pass), browser: a scout sees a
-  13-year-old's full name and the parent's contact, no lock note, search finds the child by surname.
-- **21 Dec 2026 — Privacy policy and terms cover the players network (dev only).** Before going live (owner asked
-  whether he can post the site in groups for profiles). /privacy: player profiles are public (search engines may show
-  them) with what they hold, who-viewed, posts/comments/likes/follows, team pages and listings (admins' names public,
-  team contact after sign-in, "สนใจ" shows name, age and profile link to the team), under-18 profiles need a parent's
-  consent and are public like adults' (owner 20 Dec: "โชว์หมดครับ"), the parent's contact is shown, deletion and
-  retention for profiles and team pages. /terms: new 5.1 (true content, no impersonation, parent consent for under-18,
-  no deceptive fees or harassment, what the blue tick means, Project GM is not a party to deals, removal). Dates 21 Dec
-  2026 (LEGAL_UPDATED; tests/contact-channels updated). Checks: tsc, next build, legal tests (same known failure).
-- **21 Dec 2026 — Live: players network rounds 1–5 + privacy/terms** (owner: "ขึ้น live ครับผม"; merge 26d6bec).
-  Then, from walking the owner's two stories end to end (a parent lists a ม.3 child in Lopburi and a school coach finds
-  and contacts; a 22-year-old T3 player found and contacted by a บอลเดินสาย owner), on dev: contact opens in place on
-  the profile (app/network-contact.tsx; same /api/seeking/contact rules) instead of a detour through the old หาทีม page;
-  หาคน gets a ภาค filter and searches the player's own "about" text, so "ลพบุรี" finds a profile that says so (there is
-  no province field yet). Checks: tsc, next build, players-network tests (13), browser run of both stories.
-
-- 21 Dec 2026 (sample posts get pictures and a clear "ตัวอย่าง" label). Owner: "พวกโพสตัวอย่างอ่ะครับ หารูปมาใส่ครับ
-  และเขียนไว้หน่อยครับ ว่าเป็นตัวอย่างครับผม". On dev: the four sample feed posts each carry a drawn picture
-  (public/network/samples/*.svg, our own drawings: no real people, club logos or broadcast frames, each stamped
-  "ภาพตัวอย่าง"), a yellow "ตัวอย่าง" badge in the post header, and "โพสต์ตัวอย่าง ·" at the start of the text.
-  FeedPost gained an optional image. Checks: tsc, next build, players-network tests (13), browser check on phone and desktop.
-
-- 21 Dec 2026 (dev only: a made-up crowd of 1,000 users so the site feels lived in). Owner: "ผมดูแล้วก็ยังงงๆครับ
-  คุณทำให้สมจริงทีครับ เจนภาพมาใส่เลยครับผม ให้ผมรู้สึกเหมือนใช้งานจริงและเว็บมีผู้ใช้ 1000 คนครับ"; asked where, he
-  chose "มีแค่บน dev พอ". application/players-network-sim.ts makes, from a fixed seed, 1,000 player profiles (kids with
-  parents, students, uni, เดินสาย, semi-pro, T1-3, a few foreigners and women; province + ภาค), 70 teams of all 7 kinds,
-  ~120 open listings dated from today, and a 160-post feed. Pictures are AI-generated on CPU (SD-Turbo, scripts/sim-images/;
-  122 portraits, 48 scenes; plain shirts, no real people or logos) in public/network/sim/ (4 MB). It shows only where
-  simEnabled(): Vercel branch "dev", or a local run with NETWORK_SIM=1; never on live (test). A yellow bar on every
-  network page says it is a sample and has a switch (/api/network/sim?on=0|1, cookie gm_sim). Sample people, teams and
-  listings open (/p/sim-NNNN, /o/t-simNNNN, /jobs/j-simNNNNN) but can't be followed, contacted or "สนใจ". Also: หาคน pages
-  40 at a time, searches province, avatars show photos when there are, initials skip a Thai leading vowel. Checks: tsc,
-  next build, players-network tests (15), screenshots on phone and desktop.
-
-- 21 Dec 2026 (live shows real people only; samples stay on dev). Owner: "ดีขึ้นครับผม ที่ prd ทำว่างๆไว้นะครับ ยึดตามจริง".
-  The old sample profiles, posts and listings (players-network-demo.ts, DEMO_LISTINGS) now show only where simEnabled()
-  (dev deploy / NETWORK_SIM=1), like the 1,000-user crowd. On live an empty feed, หาคน and หางาน say so and invite the
-  first post, profile or team listing; /p/demo-* and /p/sim-* are 404 there. Checks: tsc, next build, players-network +
-  seeking tests (23), a local run without the dev switch (no "ตัวอย่าง" anywhere on /feed, /people, /jobs).
-
-- 21 Dec 2026 LIVE: owner "ขึ้น live" → contact in place, ภาค filter, real data only on live (merge 765a8310).
-  Then on dev, owner "เปิดข้อ 2 ให้ผมได้เลยครับ" = real profile photos. /me gets a photo card (app/me-photo.tsx): the
-  browser centre-crops to a 480 px JPEG (~50 KB, strips location data), POST /api/network/photo stores it in Vercel Blob
-  (public store; @vercel/blob; application/players-network-photo.server.ts) and its address in gm:net:<space>:photos.
-  Checks the real file type from its bytes, 1.5 MB cap, 20 changes an hour, own profile only; DELETE removes it; deleting
-  the profile deletes the file. Photos show on the profile, หาคน, เครือข่าย and the feed. Needs a Blob store connected to the project (BLOB_STORE_ID with Vercel OIDC, the dashboard default, or BLOB_READ_WRITE_TOKEN):
-  until the owner connects a Blob store in Vercel the card says "ใส่รูปโปรไฟล์ได้เร็วๆ นี้" and the API answers "storage".
-  Checks: tsc, next build, local run (profile GET → photoReady false, POST → storage 503).
-
-- 21 Dec 2026: owner "คุณทำให้ไม่ได้หรอครับบบ" → Claude created the Vercel Blob store **gm-photos** (Public, iad1, with a
-  read-write token env var) in project-gm through the owner's Chrome; Vercel connected it to Production and Preview.
-  This deploy picks up BLOB_STORE_ID / BLOB_READ_WRITE_TOKEN so photo upload on /me works on dev.
-
-- 21 Dec 2026 (dev check for real, owner: "งาน dev พร้อมแล้วจริงๆหรอครับผม" / "คุณลองให้ทีครับผม"). On the deployed dev site, in
-  the owner's Chrome: made a test profile, uploaded a photo (stored in Blob, shown on /me, /p and หาคน), opened the
-  contact in place, searched it, posted to the feed, made a บอลเดินสาย team and a หาผู้เล่นเสริม listing (own-team
-  "สนใจ" correctly blocked); then deleted all of it. Fixes from it: deleting a profile now deletes the posts written as
-  that profile (the test post stayed in the feed linking to a 404); the team-type radios on /o/new no longer make the
-  phone page 44 px too wide; the photo card's success note is green; the feed's left card says "ดูและแก้โปรไฟล์ของฉัน"
-  once you have one. Checks: tsc, next build, players-network + seeking tests (23), phone 390 px overflow check of 9 pages.

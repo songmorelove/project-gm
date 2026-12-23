@@ -49,4 +49,4 @@ An alternative smaller pilot is the already-collected Khon Kaen–Police Tero ma
 
 ## Status
 
-Historical preflight above preceded approval. Owner subsequently approved the bounded validation import; 8 reviewed identities were committed and independently read back, bringing canonical players to 38. See [execution record](PIPE03_IDENTITY_IMPORT.md). No canonical performance/Profile integration is claimed. The 30-player count above is retained as pre-import evidence, not current state.
+Historical preflight above preceded approval. Owner subsequently approved the bounded validation import; 8 reviewed identities were committed and independently read back, bringing canonical players to 38. See [execution record](../../PIPE03_IDENTITY_IMPORT.md). No canonical performance/Profile integration is claimed. The 30-player count above is retained as pre-import evidence, not current state.

@@ -1,6 +1,6 @@
 # PIPE-03 — Shared competition event foundation
 
-30 September follow-up: [combined publication implementation and rollback rehearsal](PIPE03_COMBINED_PUBLICATION.md) now covers the event/report/performance/link transaction. The 29 September checkpoint below remains historical; no shared event or audience has yet been committed.
+30 September follow-up: [combined publication implementation and rollback rehearsal](../../PIPE03_COMBINED_PUBLICATION.md) now covers the event/report/performance/link transaction. The 29 September checkpoint below remains historical; no shared event or audience has yet been committed.
 
 29 September 2026 · implementation checkpoint · validation only
 

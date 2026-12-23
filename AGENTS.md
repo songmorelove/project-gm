@@ -1,14 +1,28 @@
 # Project GM — working rules for any AI agent
 
-Project GM (https://projectgmdata.com) is a free Thai football-data website: Thai League 1/2/3 teams, players,
-tables, results, match reports with official highlight clips per goal, opposition reports, a tactics board, a
+Project GM (https://projectgmdata.com) is a free Thai football website with two parts. The main one since 21 Dec 2026 is
+the **players network** (หานักเตะ / หาทีม, see below). The second is football data: Thai League 1/2/3 teams, players, tables, results, match reports with official highlight clips per goal, opposition reports, a tactics board, a
 dream-team builder, coaches, transfers, Asia and บอล 7 สี (Channel 7HD school 7-a-side). It is built and owned by the
 owner, who signs everything as **WingZab** — never write his real name anywhere (site, posts, commits, docs). It launched
 publicly on 29 Nov 2026; sign-in (Google) is optional.
 
-Read first: this file, then [docs/DEMO_PLAN.md](docs/DEMO_PLAN.md) (newest-first log of every change; search it before
-asking), [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md) (stack and data sources) and, for highlight reading,
+Read first: this file, then [docs/DEMO_PLAN.md](docs/DEMO_PLAN.md) (the current plan and a newest-first log of
+every change; search it before asking, entries before 23 Nov 2026 are in `docs/archive/2026-12-23/`), [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md) (stack and data sources) and, for highlight reading,
 [docs/AI_HIGHLIGHT_JOB.md](docs/AI_HIGHLIGHT_JOB.md).
+
+## The players network (หานักเตะ / หาทีม)
+
+A LinkedIn-style network for Thai football: players and parents post a profile, teams of every level post listings, and
+each side finds the other. Reading is open to all; posting and contact details need Google sign-in.
+
+- Pages: `/feed`, `/people` (หานักเตะ), `/jobs` (หาทีม), `/teams`, `/p/<handle>` (profile), `/o/<id>` (team), `/me`,
+  `/find-team`. Back office: `/admin`, `/admin/network`.
+- Code: `application/players-network*.ts`, `application/seeking*.ts`, `app/network-*.tsx`, `app/players-network-*.tsx`. Tests:
+  `tests/players-network*.test.mjs`, `tests/seeking.test.mjs`.
+- Data: Upstash keys `gm:net:<space>:*`, profile photos in Vercel Blob. These are real people's data, some of them children:
+  hard rule 3 applies, and that includes the back office buttons. Try changes on a local run with made-up members.
+- **Live shows real people only.** The sample crowd is for dev and local runs (`simEnabled()` in
+  `application/players-network-sim.ts`) and must never appear on live.
 
 ## Working with the owner
 

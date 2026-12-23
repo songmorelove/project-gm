@@ -1,6 +1,6 @@
 # PIPE-03 — หลักฐาน 4 นัดถัดไป
 
-อัปเดต 30 กันยายน: พบ provider event IDs ของทั้ง 4 นัดผ่าน official public API แล้ว ดู [หลักฐานใหม่](PIPE03_NEXT_PROVIDER_EVENTS.md). เนื้อหาด้านล่างเป็น checkpoint header-only เดิม; canonical club/player mapping และ import ยังไม่อนุมัติ
+อัปเดต 30 กันยายน: พบ provider event IDs ของทั้ง 4 นัดผ่าน official public API แล้ว ดู [หลักฐานใหม่](../../PIPE03_NEXT_PROVIDER_EVENTS.md). เนื้อหาด้านล่างเป็น checkpoint header-only เดิม; canonical club/player mapping และ import ยังไม่อนุมัติ
 
 29 กันยายน 2026 · ตรวจแบบ read-only · **ยังไม่ใช่อนุมัติ import หรือ canonical mapping**
 
@@ -15,7 +15,7 @@
 | 20 | 15 ก.ย. 2026 · 18:30 | Police Tero → Songkhla | 0–3 | NT STADIUM | `MCH_ENG008_003` |
 | 29 | 19 ก.ย. 2026 · 18:00 | Khon Kaen → Police Tero | 2–0 | Khonkaen Stadium | `MCH_ENG008_004` |
 
-ชื่อเต็มและตัวพิมพ์ที่ใช้เปรียบเทียบอยู่ใน [review manifest](../data-staging/thai-league-2/2026-27/next-event-header-review.json) ตารางนี้ย่อชื่อเพื่ออ่านง่าย ไม่ใช่ alias binding ใหม่
+ชื่อเต็มและตัวพิมพ์ที่ใช้เปรียบเทียบอยู่ใน [review manifest](../../../data-staging/thai-league-2/2026-27/next-event-header-review.json) ตารางนี้ย่อชื่อเพื่ออ่านง่าย ไม่ใช่ alias binding ใหม่
 
 `season=2026/27` และ `tournament=226` มาจาก registry ที่มีอยู่ ไม่ใช่ข้อความที่ยืนยันใหม่จากหัว PDF หน้า 1. URL listing `/results/224` เป็นอีก reference หนึ่ง ห้ามแทนค่า 224 กับ 226 โดยไม่มีหลักฐาน semantics
 
@@ -23,10 +23,10 @@
 
 | Report | Archived Match Report | SHA-256 |
 |---|---|---|
-| 6 | [PDF](../data-staging/thai-league-2/2026-27/round1-card-29/match-report-en.pdf) | `420b520f2412b0fc20b9a2e09df8f14de263a990e26b31df5bed5170cf285b9c` |
-| 10 | [PDF](../data-staging/thai-league-2/2026-27/round2-card-26/match-report-en.pdf) | `7aab4578447019729f228faf8dc7764646e91c63eb727ba8e2b4bc665b44f698` |
-| 20 | [PDF](../data-staging/thai-league-2/2026-27/round3-card-16/match-report-en.pdf) | `d4f95d86d047c0f4d60653ae14105457ecd31b348c95c1035ba6bd07c2ffa24f` |
-| 29 | [PDF](../data-staging/thai-league-2/2026-27/match-29/match-report-en.pdf) | `440ecc727c64619010afc0a193ce433e075d555f218b84752582934719b89ded` |
+| 6 | [PDF](../../../data-staging/thai-league-2/2026-27/round1-card-29/match-report-en.pdf) | `420b520f2412b0fc20b9a2e09df8f14de263a990e26b31df5bed5170cf285b9c` |
+| 10 | [PDF](../../../data-staging/thai-league-2/2026-27/round2-card-26/match-report-en.pdf) | `7aab4578447019729f228faf8dc7764646e91c63eb727ba8e2b4bc665b44f698` |
+| 20 | [PDF](../../../data-staging/thai-league-2/2026-27/round3-card-16/match-report-en.pdf) | `d4f95d86d047c0f4d60653ae14105457ecd31b348c95c1035ba6bd07c2ffa24f` |
+| 29 | [PDF](../../../data-staging/thai-league-2/2026-27/match-29/match-report-en.pdf) | `440ecc727c64619010afc0a193ce433e075d555f218b84752582934719b89ded` |
 
 รายงาน 6/10/20 มี direct document URL บันทึกใน lineage. รายงาน 29 เป็นไฟล์เดิมที่ไม่มี direct URL (`LEGACY_DIRECT_URL_NOT_RECORDED`); รอบนี้ยืนยันได้เฉพาะไฟล์ที่เก็บไว้ ไม่อ้างว่า fetch ใหม่หรือยืนยันเวอร์ชันปัจจุบันจากต้นทางแล้ว
 
