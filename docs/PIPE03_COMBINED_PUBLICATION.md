@@ -95,7 +95,7 @@ No DB writes, permission changes, source import, new match allocation, scheduler
 
 ## P3 published-baseline lifecycle — 5 October 2026
 
-The owner approved continuing P3 after the [P2 publication](PIPE03_REMAINING_IDENTITY_QUEUE.md#authorized-publication-and-consumer-qc--5-october-2026). The [new rehearsal](../validation/pipe03-correction-rehearsal.mjs) uses the existing combined writer against **committed report 3 / 21 existing player histories**, not the old empty-foundation runner below. It has no commit CLI option, rejects all arguments before connection, verifies the frozen manifest/receipt, and requires that receipt to remain the current published revision. Each test has its own unconditional outer rollback; writer COMMIT is only a savepoint release.
+The owner approved continuing P3 after the [P2 publication](archive/2026-12-23/PIPE03_REMAINING_IDENTITY_QUEUE.md#authorized-publication-and-consumer-qc--5-october-2026). The [new rehearsal](../validation/pipe03-correction-rehearsal.mjs) uses the existing combined writer against **committed report 3 / 21 existing player histories**, not the old empty-foundation runner below. It has no commit CLI option, rejects all arguments before connection, verifies the frozen manifest/receipt, and requires that receipt to remain the current published revision. Each test has its own unconditional outer rollback; writer COMMIT is only a savepoint release.
 
 Observed at **5 October 2026, 02:44 Bangkok**. [Machine-readable result](../data-staging/thai-league-2/2026-27/correction-lifecycle-validation.json): `PASSED_ROLLBACK_ONLY`, 72 table counts/content digests unchanged, no retained synthetic revisions. Before and after fingerprint: `8bf0043a49a0528265a622a4eb6b68d4bc1f3fc4542b258742524fe8e2aebd48`.
 

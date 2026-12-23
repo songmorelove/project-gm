@@ -23,7 +23,7 @@ Candidate = คิวตรวจหลักฐานเพิ่ม ไม่�
 
 ขั้นถัดไป: เทียบหลักฐานรายบุคคล/วันเกิด/สังกัดที่มีจริง, ยืนยัน provider team → canonical club, แล้วจึงเสนอ exact delta ไม่มีการคำนวณนาที แอสซิสต์ หรือเรตติ้งเพิ่ม
 
-ดูเลขแมตช์จาก API และ gate ที่ยังเหลือใน [Provider event evidence](PIPE03_NEXT_PROVIDER_EVENTS.md)
+ดูเลขแมตช์จาก API และ gate ที่ยังเหลือใน [Provider event evidence](../../PIPE03_NEXT_PROVIDER_EVENTS.md)
 
 ## คิวรายคน
 

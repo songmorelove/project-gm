@@ -8,17 +8,16 @@
 
 ## 1. Start here: what is current
 
-Read in this order:
+**The current plan is [`docs/DEMO_PLAN.md`](DEMO_PLAN.md)** (corrected here 23 Dec 2026). Read in this order:
 
-1. [`docs/PROJECT_PM_ROADMAP.md`](PROJECT_PM_ROADMAP.md) — current product goal, active queue, latest dated work state.
-2. [`docs/README.md`](README.md) — document navigation and how to treat historical records.
-3. [`docs/PROJECT_GM_ARCHITECTURE_V1.md`](PROJECT_GM_ARCHITECTURE_V1.md) and [`docs/DEVELOPMENT.md`](DEVELOPMENT.md) — architecture and local development.
-4. [`docs/THAI_FOOTBALL_POST_MATCH_PLAN.md`](THAI_FOOTBALL_POST_MATCH_PLAN.md), [`docs/PIPE_01_SOURCE_COVERAGE.md`](PIPE_01_SOURCE_COVERAGE.md), and the named receipts linked there — data-source coverage and what has/has not been published.
-5. [`docs/PILOT_RELEASE_PLAN.md`](PILOT_RELEASE_PLAN.md) — presentation acceptance criteria.
+1. [`AGENTS.md`](../AGENTS.md) — working rules and what the site is now, including the players network.
+2. [`docs/DEMO_PLAN.md`](DEMO_PLAN.md) — current plan and the log of changes.
+3. [`docs/README.md`](README.md) — document navigation and how to treat historical records.
+4. This file, for the stack and data sources as they were in October–November 2026.
 
-The roadmap is the current plan. Old `FINAL`, `COMPLETE`, or `READY` milestone documents are historical evidence for that milestone, not proof of current product readiness. Do not continue an old migration/batch merely because a historical runbook says it is next.
+[`docs/PROJECT_PM_ROADMAP.md`](PROJECT_PM_ROADMAP.md) and [`docs/PILOT_RELEASE_PLAN.md`](PILOT_RELEASE_PLAN.md) are history. Old `FINAL`, `COMPLETE`, or `READY` milestone documents are historical evidence for that milestone, not proof of current product readiness. Do not continue an old migration/batch merely because a historical runbook says it is next.
 
-### Product direction
+### Product direction (October 2026, history)
 
 The current presentation is a notebook-first job application/demo for Police Tero. The primary navigation is being reduced to four areas: **Squad** (including player Profile), **Tactics**, **Opposition Report**, and **Matchday** (including competition context). English first; light, professional, readable UI; main-club/season context is switchable across the public football-data views. Opposition Report means “prepare for the next opponent, or explore another opponent,” not a generic dashboard about the selected club.
 

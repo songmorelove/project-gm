@@ -63,4 +63,4 @@ node --env-file=.env.pipe03.local -e "import('./validation/pipe03-bilingual-iden
 
 สองคำสั่งฐานข้อมูลจำกัด validation และไม่ commit ข้อมูลทดสอบ ห้ามนำ SQL import 8 รายเก่ามารันซ้ำ เพราะ guard ตั้งใจอ้างฐานเดิมก่อนนำเข้าครั้งแรก
 
-รายละเอียดหลักฐานและข้อจำกัด: [Identity checkpoint](PIPE03_IDENTITY_IMPORT.md), [Writer rehearsal](PIPE_03_POST_MATCH_REHEARSAL.md), [แผนหลัก](PROJECT_PM_ROADMAP.md)
+รายละเอียดหลักฐานและข้อจำกัด: [Identity checkpoint](../../PIPE03_IDENTITY_IMPORT.md), [Writer rehearsal](PIPE_03_POST_MATCH_REHEARSAL.md), [แผนหลัก](../../PROJECT_PM_ROADMAP.md)

@@ -97,6 +97,6 @@ Definition of done: scope มีรายการชัด, completeness วั
 
 - [Product architecture](PROJECT_GM_ARCHITECTURE_V1.md)
 - [Competition foundation](THAI_LEAGUE_DATA_MODEL_V1.md)
-- [Player foundation draft](ENG014_PRE_PROVIDER_ARCHITECTURE_REVIEW.md)
+- [Player foundation draft](archive/2026-12-23/ENG014_PRE_PROVIDER_ARCHITECTURE_REVIEW.md)
 - [Pilot fixture readiness](DATA_01_FIXTURE_READINESS.md)
 - [PM roadmap](PROJECT_PM_ROADMAP.md)

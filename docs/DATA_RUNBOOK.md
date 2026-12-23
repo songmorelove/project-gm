@@ -59,4 +59,4 @@ Run it yourself: `node scripts/tl-sync/publish-gate.mjs` (against HEAD) or `--ba
 - Alerts reach only the owner's GitHub email. A club would want a second person or a club channel.
 - The official match PDFs are kept only in the GitHub Actions cache and on the owner's PC (hashes are committed).
 - Highlight readings have no measured accuracy figure; corrections are made by editing the JSON and committing.
-- Permission to use the official data, crests and video captions is not settled (see `docs/ENG014_SOURCE_GATE_A.md`).
+- Permission to use the official data, crests and video captions is not settled (see `docs/archive/2026-12-23/ENG014_SOURCE_GATE_A.md`).

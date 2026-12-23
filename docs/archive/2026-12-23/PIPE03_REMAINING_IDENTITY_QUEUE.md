@@ -122,10 +122,10 @@ Page numbers apply to both language versions. The total is **21 selected squad e
 
 | Report | English starting list | Thai starting list |
 |---|---|---|
-| 6 | [English PDF](../data-staging/thai-league-2/2026-27/round1-card-29/starting-list-en.pdf) | [Thai PDF](../data-staging/thai-league-2/2026-27/round1-card-29/starting-list-th.pdf) |
-| 10 | [English PDF](../data-staging/thai-league-2/2026-27/round2-card-26/starting-list-en.pdf) | [Thai PDF](../data-staging/thai-league-2/2026-27/round2-card-26/starting-list-th.pdf) |
-| 20 | [English PDF](../data-staging/thai-league-2/2026-27/round3-card-16/starting-list-en.pdf) | [Thai PDF](../data-staging/thai-league-2/2026-27/round3-card-16/starting-list-th.pdf) |
-| 29 | [English PDF](../data-staging/thai-league-2/2026-27/match-29/starting-list-en.pdf) | [Thai PDF](../data-staging/thai-league-2/2026-27/match-29/starting-list-th.pdf) |
+| 6 | [English PDF](../../../data-staging/thai-league-2/2026-27/round1-card-29/starting-list-en.pdf) | [Thai PDF](../../../data-staging/thai-league-2/2026-27/round1-card-29/starting-list-th.pdf) |
+| 10 | [English PDF](../../../data-staging/thai-league-2/2026-27/round2-card-26/starting-list-en.pdf) | [Thai PDF](../../../data-staging/thai-league-2/2026-27/round2-card-26/starting-list-th.pdf) |
+| 20 | [English PDF](../../../data-staging/thai-league-2/2026-27/round3-card-16/starting-list-en.pdf) | [Thai PDF](../../../data-staging/thai-league-2/2026-27/round3-card-16/starting-list-th.pdf) |
+| 29 | [English PDF](../../../data-staging/thai-league-2/2026-27/match-29/starting-list-en.pdf) | [Thai PDF](../../../data-staging/thai-league-2/2026-27/match-29/starting-list-th.pdf) |
 
 ### Result and remaining evidence
 
@@ -135,7 +135,7 @@ The required bridge is readable corroborating evidence that explicitly connects 
 
 A separate read attempt on 4 October for the four already-cited Police Tero announcement URLs returned Cache miss for each (post IDs 1474850068009993, 1457592783069055, 1461205222707811 and 1468424918652508). No page content was obtained, no evidence added, and no access barrier bypassed. This does not establish that the posts are deleted or false. Do not turn the stored links or failed retrieval into identity corroboration.
 
-These four reports were already [committed](PIPE03_NEXT4_COMMITTED.md). Any approved additions must use a separately reviewed [versioned combined correction](PIPE03_COMBINED_PUBLICATION.md), with fresh revision tokens and write authorization; never rerun the initial import or overwrite an existing receipt. No candidate delta has been approved by preparing this packet.
+These four reports were already [committed](../../PIPE03_NEXT4_COMMITTED.md). Any approved additions must use a separately reviewed [versioned combined correction](../../PIPE03_COMBINED_PUBLICATION.md), with fresh revision tokens and write authorization; never rerun the initial import or overwrite an existing receipt. No candidate delta has been approved by preparing this packet.
 
 Verification in this continuation: final combined queue/local-document/selection/coverage/readiness suite **48/48 passed**. New checks reject conflicting pages, duplicated selections, altered references and accidental approval; scoped lint passed; document checker passed with zero errors/warnings. The readiness preview now requires `listed_result` and valid scores before linking a report or counting a completed match without one. Scheduled placeholder scores and unknown statuses are not inferred as results. Archived coverage remains 306 fixtures / 36 listed results / 35 local reports / 71 PDF checksums, not fresh league coverage or a live database inventory. No application/UI files changed in this continuation, so no new application build is claimed.
 
@@ -155,19 +155,19 @@ The 80 are **selected-squad observations**, including substitutes, not 80 unique
 
 ### Evidence and review scope
 
-- [Raw extraction](../data-staging/thai-league-2/2026-27/expansion-selection-dob-observations.json) preserves all 176 rows as extraction-only observations.
-- [Bounded visual-review record](../data-staging/thai-league-2/2026-27/expansion-evidence-review.json) identifies the 80 candidate selection keys actually compared, report headers, observation fingerprints and archived reference-file hashes. Both starting-list pages per report and page 1 of each match report were inspected: 12 rendered pages from 8 English PDFs. The remaining 96 extracted rows are not claimed as identity-reviewed. Match event timelines/minutes were not re-reviewed in this step.
-- [Read-only preview](../scripts/preview-expansion-identities.mjs) reuses the existing exact-name review helper, checks the eight source PDF checksums and archived report/reference fingerprints, compares DOBs and retains explicit review gates. Even full agreement returns `canonicalPlayerId: null`, `canImport: false`, `writesPerformed: 0` and an empty binding list. It is not another importer or runtime identity bridge.
+- [Raw extraction](../../../data-staging/thai-league-2/2026-27/expansion-selection-dob-observations.json) preserves all 176 rows as extraction-only observations.
+- [Bounded visual-review record](../../../data-staging/thai-league-2/2026-27/expansion-evidence-review.json) identifies the 80 candidate selection keys actually compared, report headers, observation fingerprints and archived reference-file hashes. Both starting-list pages per report and page 1 of each match report were inspected: 12 rendered pages from 8 English PDFs. The remaining 96 extracted rows are not claimed as identity-reviewed. Match event timelines/minutes were not re-reviewed in this step.
+- [Read-only preview](../../../scripts/preview-expansion-identities.mjs) reuses the existing exact-name review helper, checks the eight source PDF checksums and archived report/reference fingerprints, compares DOBs and retains explicit review gates. Even full agreement returns `canonicalPlayerId: null`, `canImport: false`, `writesPerformed: 0` and an empty binding list. It is not another importer or runtime identity bridge.
 - Reference identities come from the historical match-35 validation receipt and reviewed observations, not a fresh database inventory. The new packet does not overwrite player fields, shirt numbers, aliases or application data.
 
 Packet fingerprint: `a8b70ff3bfe88844ec6e4c584b6d42fde275618ca89632c3de4e78be8d83d624`.
 
 | Report | Starting list, pages 1–2 | Match report, header page 1 |
 |---|---|---|
-| 3 | [Starting list](../data-staging/thai-league-2/2026-27/round1-card-33/starting-list-en.pdf) | [Match report](../data-staging/thai-league-2/2026-27/round1-card-33/match-report-en.pdf) |
-| 7 | [Starting list](../data-staging/thai-league-2/2026-27/round1-card-30/starting-list-en.pdf) | [Match report](../data-staging/thai-league-2/2026-27/round1-card-30/match-report-en.pdf) |
-| 18 | [Starting list](../data-staging/thai-league-2/2026-27/round2-card-18/starting-list-en.pdf) | [Match report](../data-staging/thai-league-2/2026-27/round2-card-18/match-report-en.pdf) |
-| 23 | [Starting list](../data-staging/thai-league-2/2026-27/round3-card-14/starting-list-en.pdf) | [Match report](../data-staging/thai-league-2/2026-27/round3-card-14/match-report-en.pdf) |
+| 3 | [Starting list](../../../data-staging/thai-league-2/2026-27/round1-card-33/starting-list-en.pdf) | [Match report](../../../data-staging/thai-league-2/2026-27/round1-card-33/match-report-en.pdf) |
+| 7 | [Starting list](../../../data-staging/thai-league-2/2026-27/round1-card-30/starting-list-en.pdf) | [Match report](../../../data-staging/thai-league-2/2026-27/round1-card-30/match-report-en.pdf) |
+| 18 | [Starting list](../../../data-staging/thai-league-2/2026-27/round2-card-18/starting-list-en.pdf) | [Match report](../../../data-staging/thai-league-2/2026-27/round2-card-18/match-report-en.pdf) |
+| 23 | [Starting list](../../../data-staging/thai-league-2/2026-27/round3-card-14/starting-list-en.pdf) | [Match report](../../../data-staging/thai-league-2/2026-27/round3-card-14/match-report-en.pdf) |
 
 ### Verification and next gate
 
@@ -177,7 +177,7 @@ Initial provider discovery on 4 October: opened the official results page and vi
 
 ### Export references and explicit existing-player review
 
-Clicked each selected match card's **English Starting List** button in the official results UI, then paired the observed export request with the resulting PDF URL. All four returned document URLs match the archived starting-list lineage. [Recorded observations](../data-staging/thai-league-2/2026-27/expansion-export-observations.json) and [read-only checker](../scripts/check-expansion-export-links.mjs) preserve that scope; no URL was guessed from a report number.
+Clicked each selected match card's **English Starting List** button in the official results UI, then paired the observed export request with the resulting PDF URL. All four returned document URLs match the archived starting-list lineage. [Recorded observations](../../../data-staging/thai-league-2/2026-27/expansion-export-observations.json) and [read-only checker](../../../scripts/check-expansion-export-links.mjs) preserve that scope; no URL was guessed from a report number.
 
 | Report number | Observed provider match key | Linked selections / existing identity review | Linked appearances | Linked unused substitutes |
 |---|---|---:|---:|---:|
@@ -189,13 +189,13 @@ Clicked each selected match card's **English Starting List** button in the offic
 
 The export endpoint retains `tournament=224`, despite the visibly selected 2026/27 tournament and archived report edition being **226**. Preserve the literal observed URL; do not derive the canonical edition from its legacy parameter. Fresh PDF response bytes were not captured or hashed in this browser step. The checker verifies archived bytes via the existing evidence loader, not equality to freshly downloaded bytes. Provider keys are not canonical event IDs, and no fresh match-feed state flags have been captured.
 
-[Explicit decisions](../data-staging/thai-league-2/2026-27/expansion-existing-player-decisions.json) record the 42 exact name/club/DOB links to existing identities after comparing the reviewed match-35 references and canonical inventory **observed 30 September**, not a fresh database read. No additional aliases are accepted. The [review runner](../scripts/review-expansion-selections.mjs) reuses `reviewSelectionEvidence` rather than adding a new ingestion engine. It creates an in-memory partial-document review using only the 80 visual-review keys; the raw extraction remains unchanged and the other 96 rows are not promoted to reviewed status. A decision for any non-reviewed row fails, even with recomputed document fingerprints.
+[Explicit decisions](../../../data-staging/thai-league-2/2026-27/expansion-existing-player-decisions.json) record the 42 exact name/club/DOB links to existing identities after comparing the reviewed match-35 references and canonical inventory **observed 30 September**, not a fresh database read. No additional aliases are accepted. The [review runner](../../../scripts/review-expansion-selections.mjs) reuses `reviewSelectionEvidence` rather than adding a new ingestion engine. It creates an in-memory partial-document review using only the 80 visual-review keys; the raw extraction remains unchanged and the other 96 rows are not promoted to reviewed status. A decision for any non-reviewed row fails, even with recomputed document fingerprints.
 
 Identity decision fingerprint: `9cbd12d04cad0cd29c062e47f1a787249f983331c8f95a865c89bf4ac16e1ba4`. This fingerprints the offline result, not a database receipt.
 
 ### Event review and regression result
 
-Inspected both pages of each archived match report (8 pages) against all **56 normalized events**: side, shirt reference, type, minute label, substitution in/out pair and score. [Visual event review](../data-staging/thai-league-2/2026-27/expansion-match-event-review.json) pins the event fingerprints and PDF checksums; no football fact in the archived reports was changed. Important checks included the 45+1 penalty in report 7, a substitution spanning pages in report 18, and a home substitute entering at 46 then leaving at 87 in report 23. Report 3's away scorer #70 is not the home substitute with the same number. Starting-list/match-report spelling differences remain outside the explicit decisions, rather than being silently accepted as aliases.
+Inspected both pages of each archived match report (8 pages) against all **56 normalized events**: side, shirt reference, type, minute label, substitution in/out pair and score. [Visual event review](../../../data-staging/thai-league-2/2026-27/expansion-match-event-review.json) pins the event fingerprints and PDF checksums; no football fact in the archived reports was changed. Important checks included the 45+1 penalty in report 7, a substitution spanning pages in report 18, and a home substitute entering at 46 then leaving at 87 in report 23. Report 3's away scorer #70 is not the home substitute with the same number. Starting-list/match-report spelling differences remain outside the explicit decisions, rather than being silently accepted as aliases.
 
 The existing projection distinguishes **57 linked appearances from 23 linked unused substitutes**. These are a four-report subset, not full-season totals; they do not include the 96 unresolved selections. Total playing minutes and assists remain `null`; matching event minute labels does not approve a new minutes calculation. Event-review fingerprint: `bf93daf4b851f1f8ee8e5b88a703a77668764908b9986b069067242715e36c12`.
 
@@ -216,11 +216,11 @@ Preparation checkpoint: **ready for a scoped validation-publication decision, no
 
 ### Fresh source and canonical observations
 
-The already-observed official results API was successfully read with normal certificate verification. Its response returned 36 records with no next page; only the four selected records and bounded fields are retained in the [provider event observation](../data-staging/thai-league-2/2026-27/expansion-provider-event-observation.json). All four are finished, approved and not cancelled, with ordered teams, dates, kickoff, venues and scores matching the reviewed reports. This is not a fresh audit of all 36 results or full-season coverage. The failed transport attempt on 4 October remains historical, not a current source blocker.
+The already-observed official results API was successfully read with normal certificate verification. Its response returned 36 records with no next page; only the four selected records and bounded fields are retained in the [provider event observation](../../../data-staging/thai-league-2/2026-27/expansion-provider-event-observation.json). All four are finished, approved and not cancelled, with ordered teams, dates, kickoff, venues and scores matching the reviewed reports. This is not a fresh audit of all 36 results or full-season coverage. The failed transport attempt on 4 October remains historical, not a current source blocker.
 
-The [provider reference observation](../data-staging/thai-league-2/2026-27/expansion-provider-reference-observation.json) retains tournament 226 and five selected teams from the official tournament/team responses. The [fresh canonical observation](../data-staging/thai-league-2/2026-27/expansion-canonical-observation.json) was obtained through the fixed validation client in a read-only repeatable-read transaction, with bounded queries and timeouts. It confirms the 42 reviewed identities' name/full-name/DOB fields are unchanged from the archived inventory; it does not infer extra aliases or update players.
+The [provider reference observation](../../../data-staging/thai-league-2/2026-27/expansion-provider-reference-observation.json) retains tournament 226 and five selected teams from the official tournament/team responses. The [fresh canonical observation](../../../data-staging/thai-league-2/2026-27/expansion-canonical-observation.json) was obtained through the fixed validation client in a read-only repeatable-read transaction, with bounded queries and timeouts. It confirms the 42 reviewed identities' name/full-name/DOB fields are unchanged from the archived inventory; it does not infer extra aliases or update players.
 
-The [explicit crosswalk decisions](../data-staging/thai-league-2/2026-27/expansion-canonical-decisions.json) pin those observations and the five clubs' verified Thai names/evidence and edition participation. Provider IDs are reviewed references here, not a claim that they were already stored on canonical aliases.
+The [explicit crosswalk decisions](../../../data-staging/thai-league-2/2026-27/expansion-canonical-decisions.json) pin those observations and the five clubs' verified Thai names/evidence and edition participation. Provider IDs are reviewed references here, not a claim that they were already stored on canonical aliases.
 
 | Club | Provider team / club | Existing canonical club |
 |---|---|---|
@@ -234,7 +234,7 @@ Provider tournament 226 / season 33 maps to existing edition `CPS_ENG008_001`, s
 
 ### Exact candidate and preflight
 
-[Candidate preparation](../scripts/prepare-expansion-candidate.mjs) reuses the existing combined-publication planner. The [frozen candidate](../data-staging/thai-league-2/2026-27/expansion-publication-candidate.json) has manifest hash `1102c98bc4b9aca1bbf1ba43f3cae0addcfd9b61572ced9f30731b60fbb5a5bf`. It has no write authority. Proposed event IDs are not reserved or committed.
+[Candidate preparation](../../../scripts/prepare-expansion-candidate.mjs) reuses the existing combined-publication planner. The [frozen candidate](../../../data-staging/thai-league-2/2026-27/expansion-publication-candidate.json) has manifest hash `1102c98bc4b9aca1bbf1ba43f3cae0addcfd9b61572ced9f30731b60fbb5a5bf`. It has no write authority. Proposed event IDs are not reserved or committed.
 
 | Report | Provider match | Proposed event | Linked histories |
 |---|---|---|---:|
@@ -245,11 +245,11 @@ Provider tournament 226 / season 33 maps to existing edition `CPS_ENG008_001`, s
 
 Expected delta: **4 events + 4 event revisions + 4 report revisions + 80 performances + 4 report/event links**, with zero player/club allocations, coaching changes or audience grants. The 80 cover 42 existing people: 57 appearances and 23 unused substitutes, not 80 appearances or full-season totals. Total minutes and assists remain unknown where unsupported. The other 96 selections stay unresolved.
 
-[Read-only preflight](../validation/pipe03-expansion-preflight.mjs), using the [bounded audit](../validation/pipe03-expansion-reference-audit.mjs), freshly checked proposed IDs as well as provider/report keys, existing revisions, canonical references and all 42 people. No scoped event/report/performance/link collision was observed. A later publication must repeat this check; today's observation cannot reserve IDs or authorize a future write.
+[Read-only preflight](../../../validation/pipe03-expansion-preflight.mjs), using the [bounded audit](../../../validation/pipe03-expansion-reference-audit.mjs), freshly checked proposed IDs as well as provider/report keys, existing revisions, canonical references and all 42 people. No scoped event/report/performance/link collision was observed. A later publication must repeat this check; today's observation cannot reserve IDs or authorize a future write.
 
 ### Hosted rollback rehearsal
 
-The existing [rehearsal runner](../validation/pipe03-next-batch-rehearsal.mjs) now accepts `--expansion-candidate`; its previous modes remain intact. There is **no commit option**. Nested writer commits release savepoints within an outer transaction that is always rolled back.
+The existing [rehearsal runner](../../../validation/pipe03-next-batch-rehearsal.mjs) now accepts `--expansion-candidate`; its previous modes remain intact. There is **no commit option**. Nested writer commits release savepoints within an outer transaction that is always rolled back.
 
 ```powershell
 node scripts/prepare-expansion-candidate.mjs
@@ -259,7 +259,7 @@ node --env-file=.env.pipe03.local validation/pipe03-next-batch-rehearsal.mjs --e
 
 The hosted run passed default dry-run, 20 injected write failures, exact receipt/delta checks and immediate replay returning `NO_CHANGE`. An independent connection saw no uncommitted events. The existing authorized reader saw four reports and 80 histories inside the rehearsal; an unrelated test identity saw none. Competition-event access remained ungranted, and no edition audience was added to make the test pass.
 
-All other tables stayed unchanged inside the rehearsal; after outer rollback, **all 72 checked tables** matched the before-state from the independent connection. Receipt reconciliation then returned `NOT_OBSERVED` for all four proposed events. Before/after fingerprint: `195662af87db6c44129e960f56cbb580af9809368c9ba17ffc061553346c05b9`. [Validation result](../data-staging/thai-league-2/2026-27/expansion-validation-result.json) records the commands, scope and limitations: **zero durable writes**, no browser acceptance or production readiness claim.
+All other tables stayed unchanged inside the rehearsal; after outer rollback, **all 72 checked tables** matched the before-state from the independent connection. Receipt reconciliation then returned `NOT_OBSERVED` for all four proposed events. Before/after fingerprint: `195662af87db6c44129e960f56cbb580af9809368c9ba17ffc061553346c05b9`. [Validation result](../../../data-staging/thai-league-2/2026-27/expansion-validation-result.json) records the commands, scope and limitations: **zero durable writes**, no browser acceptance or production readiness claim.
 
 The Supabase and Postgres skills informed the read-only snapshot, verified-TLS connection, bounded statement/lock timeouts and rollback verification. The existing session-pooler client was retained; see [Supabase connection guidance](https://supabase.com/docs/guides/database/connecting-to-postgres). No platform/dependency update, migration or privilege change was needed.
 
@@ -271,11 +271,11 @@ The remaining gate at that checkpoint was owner approval for **this exact four-r
 
 ### Authorized publication and consumer QC — 5 October 2026
 
-The owner explicitly approved the proposed four matches / 80 histories in validation. The [existing controlled runner](../validation/pipe03-next-controlled-publication.mjs) gained an expansion mode requiring the exact manifest hash, retaining rollback as its default and preserving the earlier batch mode. The [reference reader](../validation/pipe03-expansion-reference-audit.mjs) now shares SELECT-only queries between a transaction-owning read-only audit and the controlled write transaction; it does not relabel a write transaction as read-only.
+The owner explicitly approved the proposed four matches / 80 histories in validation. The [existing controlled runner](../../../validation/pipe03-next-controlled-publication.mjs) gained an expansion mode requiring the exact manifest hash, retaining rollback as its default and preserving the earlier batch mode. The [reference reader](../../../validation/pipe03-expansion-reference-audit.mjs) now shares SELECT-only queries between a transaction-owning read-only audit and the controlled write transaction; it does not relabel a write transaction as read-only.
 
-A fresh preflight passed, followed by canonical/identity/collision recheck inside the publication transaction after the report-table lock. The controlled runner's default dry-run passed before its exact-hash commit invocation. **Commit completed at 01:34 Bangkok on 5 October**, and every receipt was reconciled from a fresh independent connection. [Durable receipt](../data-staging/thai-league-2/2026-27/expansion-publication-receipt.json): 4 events / 4 event revisions / 4 report revisions / 80 performances / 4 links, all revision 1. The other 67 checked tables were unchanged during publication. No new players, aliases, private fixtures, coaching documents, membership/audience grants or migrations were introduced.
+A fresh preflight passed, followed by canonical/identity/collision recheck inside the publication transaction after the report-table lock. The controlled runner's default dry-run passed before its exact-hash commit invocation. **Commit completed at 01:34 Bangkok on 5 October**, and every receipt was reconciled from a fresh independent connection. [Durable receipt](../../../data-staging/thai-league-2/2026-27/expansion-publication-receipt.json): 4 events / 4 event revisions / 4 report revisions / 80 performances / 4 links, all revision 1. The other 67 checked tables were unchanged during publication. No new players, aliases, private fixtures, coaching documents, membership/audience grants or migrations were introduced.
 
-[Post-commit readback](../data-staging/thai-league-2/2026-27/expansion-publication-readback.json) confirmed all four receipts and returned `NO_CHANGE` on default dry-run replay of every payload. Existing authorized-reader scope sees four reports / 80 histories; unrelated test identity sees zero. This readback created no new rows. **Do not rerun initial publication**: its fresh-empty-scope preflight now correctly rejects the committed scope. Use this readback command for verification:
+[Post-commit readback](../../../data-staging/thai-league-2/2026-27/expansion-publication-readback.json) confirmed all four receipts and returned `NO_CHANGE` on default dry-run replay of every payload. Existing authorized-reader scope sees four reports / 80 histories; unrelated test identity sees zero. This readback created no new rows. **Do not rerun initial publication**: its fresh-empty-scope preflight now correctly rejects the committed scope. Use this readback command for verification:
 
 ```powershell
 node --env-file=.env.pipe03.local validation/pipe03-next-publication-readback.mjs --expansion-candidate
@@ -294,9 +294,9 @@ After the owner signed in, authenticated browser checks used the existing localh
 
 Important consumer boundary: Profile history comes through the authenticated database-backed history API. The existing Match Report view still uses the archived local report read model; opening it confirms presentation agrees with this batch, **not that the report screen has switched to a database-backed live feed**. Database report durability was verified independently by receipt/readback. No per-match UI identity bridge was added.
 
-During rapid Back/team-switch navigation, one profile URL retained `team=Phrae United` with a Pattaya player reference, resulting in `Player unavailable` after reload. A deliberate subsequent club switch alone produced the correct URL, so this was not attributed to database corruption or a proven universal select failure. The scoped fix makes [profile URL creation](../application/team-players.ts) set the displayed club and player reference atomically and reject a player outside that club. [TeamPlayers](../app/team-players.tsx) uses it. Regression covers a stale previous-team URL, retained unrelated parameters and cross-club rejection. Repeated Phrae → Taku → Back → Pattaya → Tiago → reload retained the correct team/player and histories. Existing scroll reset now uses the DOM `scrollTo` method to satisfy the React lint rule; the presentation is unchanged.
+During rapid Back/team-switch navigation, one profile URL retained `team=Phrae United` with a Pattaya player reference, resulting in `Player unavailable` after reload. A deliberate subsequent club switch alone produced the correct URL, so this was not attributed to database corruption or a proven universal select failure. The scoped fix makes [profile URL creation](../../../application/team-players.ts) set the displayed club and player reference atomically and reject a player outside that club. [TeamPlayers](../../../app/team-players.tsx) uses it. Regression covers a stale previous-team URL, retained unrelated parameters and cross-club rejection. Repeated Phrae → Taku → Back → Pattaya → Tiago → reload retained the correct team/player and histories. Existing scroll reset now uses the DOM `scrollTo` method to satisfy the React lint rule; the presentation is unchanged.
 
-Screenshots: [Taku desktop](../validation/pipe03/expansion-20261005/taku-desktop.png), [Taku iPad emulation](../validation/pipe03/expansion-20261005/taku-ipad-landscape.png), [Karn unused substitute](../validation/pipe03/expansion-20261005/karn-ipad-landscape.png), [Tiago goal](../validation/pipe03/expansion-20261005/tiago-ipad-landscape.png), [report 23 events](../validation/pipe03/expansion-20261005/report23-events-ipad.png). These are evidence of the tested cases, not acceptance of every profile/device.
+Screenshots: [Taku desktop](../../../validation/pipe03/expansion-20261005/taku-desktop.png), [Taku iPad emulation](../../../validation/pipe03/expansion-20261005/taku-ipad-landscape.png), [Karn unused substitute](../../../validation/pipe03/expansion-20261005/karn-ipad-landscape.png), [Tiago goal](../../../validation/pipe03/expansion-20261005/tiago-ipad-landscape.png), [report 23 events](../../../validation/pipe03/expansion-20261005/report23-events-ipad.png). These are evidence of the tested cases, not acceptance of every profile/device.
 
 Final checks after implementation: publication/evidence regression **148/148 passed**, profile/history/team regression **40/40 passed**, scoped ESLint, TypeScript check and application build passed. Build retained plugin-timing/static-route-classification warnings; no deployment was performed. Browser console inspection returned no captured errors/warnings in the checked session. Documentation check: 165 Markdown files / 823 links / zero errors or warnings. These are scoped checks, not a full-system acceptance percentage.
 
