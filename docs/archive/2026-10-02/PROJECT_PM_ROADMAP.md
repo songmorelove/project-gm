@@ -12,11 +12,11 @@
 
 **Checkpoint ใหม่สุด — ทดสอบบัญชีจริงแล้ว:** [Authenticated coach QC](../../PILOT_AUTHENTICATED_QC_2026_09_30.md). บันทึกสำเนา Line Up 11+9 และบอร์ด early cross แยกจากงานเดิม; เปิดกลับ r4 ครบ 16 วัตถุ ตรวจ desktop/iPad landscape และเลื่อนเฉพาะตารางผ่านเคสที่ระบุ. Profile Kento/Taku อ่านประวัติจริงตรงรายงานพัทยา–แพร่ 0–3; ผู้เล่น unresolved ไม่รับประวัติคนก่อนหน้า. ไม่มีข้อมูลฟุตบอลใหม่หรือ deployment แต่มี QC coaching records ใหม่ 2 รายการโดยตั้งใจ. งานถัดไปยังเป็น canonical event allocation + controlled import/readback/replay ของ 4 นัด ไม่ใช่ออกแบบ UI ใหม่. ตัวเลข/สถานะเก่าด้านล่างเป็นประวัติของ checkpoint ก่อนหน้า
 
-งานตรวจตัวตนล่าสุด: [Remaining identity queue](../../PIPE03_REMAINING_IDENTITY_QUEUE.md) แยก 106 selections เป็น 78 observation groups พร้อม 7 DOB-collision warnings และ 1 text-glyph gate; ไม่ใช่คนใหม่ 78 คน. เครื่องมือตรวจซ้ำและ focused tests 17/17 ผ่าน. หลักฐานประกาศสโมสรเดิม 4 URL ดึงไม่ได้เพราะ throttling จึงยังไม่อนุมัติ alias เพิ่ม และไม่เพิ่ม bindings เกิน 70 รายการเดิม
+งานตรวจตัวตนล่าสุด: [Remaining identity queue](../2026-12-23/PIPE03_REMAINING_IDENTITY_QUEUE.md) แยก 106 selections เป็น 78 observation groups พร้อม 7 DOB-collision warnings และ 1 text-glyph gate; ไม่ใช่คนใหม่ 78 คน. เครื่องมือตรวจซ้ำและ focused tests 17/17 ผ่าน. หลักฐานประกาศสโมสรเดิม 4 URL ดึงไม่ได้เพราะ throttling จึงยังไม่อนุมัติ alias เพิ่ม และไม่เพิ่ม bindings เกิน 70 รายการเดิม
 
 **เป้าส่งมอบที่ใช้ตัดสินใจต่อจากนี้:** [Controlled pilot release](../../PILOT_RELEASE_PLAN.md) — ประมาณการ 1–2 วันทำงานพัฒนาสำหรับ workflow โปลิศ เทโรแบบจำกัดขอบเขต ไม่ใช่ production หรือข้อมูลครบทุกลีก ต้องนำเข้าจริง อ่านผ่านหน้าจอ และผ่านเคสโค้ชด้วยบัญชีจริงก่อนเรียกพร้อมทดลอง จำนวน tests อย่างเดียวไม่ถือว่าพร้อมใช้
 
-**Checkpoint ล่าสุด 30 กันยายน:** [4 นัด + registry](../../PIPE03_NEXT4_REHEARSAL_CHECKPOINT.md) ผ่าน hosted rollback rehearsal 4 รายงาน / 70 performances ของนักเตะเดิม 37 คน และ fault injection 20 จุด; ทั้ง 72 ตารางกลับสภาพเดิม ไม่มีข้อมูลใหม่ commit. ตรวจเอกสารไทยเพิ่มครบ 8 หน้า / 176 selections แล้ว และ registry preview รักษา parity 45 linked / 39 unresolved ครบ 84 โปรไฟล์. Full regression 396/396 ผ่านเมื่อจำกัด concurrency 2; focused หลังเพิ่มหลักฐานไทย 29/29 + build ผ่าน. UI และ scheduler ยังไม่เปลี่ยน
+**Checkpoint ล่าสุด 30 กันยายน:** [4 นัด + registry](../2026-12-23/PIPE03_NEXT4_REHEARSAL_CHECKPOINT.md) ผ่าน hosted rollback rehearsal 4 รายงาน / 70 performances ของนักเตะเดิม 37 คน และ fault injection 20 จุด; ทั้ง 72 ตารางกลับสภาพเดิม ไม่มีข้อมูลใหม่ commit. ตรวจเอกสารไทยเพิ่มครบ 8 หน้า / 176 selections แล้ว และ registry preview รักษา parity 45 linked / 39 unresolved ครบ 84 โปรไฟล์. Full regression 396/396 ผ่านเมื่อจำกัด concurrency 2; focused หลังเพิ่มหลักฐานไทย 29/29 + build ผ่าน. UI และ scheduler ยังไม่เปลี่ยน
 
 **ปิดรอบ QC ล่าสุด:** full regression 398/398 + focused lint ผ่าน และ hosted rollback ซ้ำผ่าน. เก็บ roster โปลิศ เทโร 33 รายการทั้งไทย–อังกฤษแยกจาก Squad เดิมแล้ว; หลักฐานเอกสาร/roster corroborate 175/176 selections อีก 1 รายการติด glyph จาก PDF จึงยังไม่จับคู่. ตัวเลขนี้ไม่ใช่จำนวน canonical identities ที่อนุมัติหรือจำนวนคนใหม่; bindings สำหรับ rehearsal ยังคง 70 รายการ
 
@@ -24,9 +24,9 @@
 
 ผลตรวจรอบ 30 กันยายน: full regression 362/362 + focused หลังเก็บงานล่าสุด 33/33 ผ่าน (สองชุดนับซ้อนกัน ไม่บวกยอด), build/lint ผ่าน; ป้องกัน legacy enrichment ไปเปลี่ยนชุดประวัติที่ผูกกับ event แล้วด้วย
 
-งานถัดไปเตรียมแล้ว: [หลักฐาน 4 นัด Police Tero](../../PIPE03_NEXT_EVENT_EVIDENCE_REVIEW.md) ตรวจหัว PDF และ checksum ผ่าน พร้อมเครื่องมือตรวจการเปลี่ยนแปลง; ยังไม่สร้าง mapping จากชื่อคู่ทีม/วันที่ และยังไม่เพิ่มนักเตะโดยเดาจากหมายเลขเสื้อ
+งานถัดไปเตรียมแล้ว: [หลักฐาน 4 นัด Police Tero](../2026-12-23/PIPE03_NEXT_EVENT_EVIDENCE_REVIEW.md) ตรวจหัว PDF และ checksum ผ่าน พร้อมเครื่องมือตรวจการเปลี่ยนแปลง; ยังไม่สร้าง mapping จากชื่อคู่ทีม/วันที่ และยังไม่เพิ่มนักเตะโดยเดาจากหมายเลขเสื้อ
 
-ความคืบหน้าล่าสุด: [พบ provider event IDs จริงครบ 4 นัด](../../PIPE03_NEXT_PROVIDER_EVENTS.md) จาก API ที่หน้าไทยลีกเรียกใช้ และทำ [คิวตรวจนักเตะ 176 selections](../../PIPE03_NEXT_BATCH_IDENTITY_REVIEW.md) แล้ว: 74 รายการมี candidate ชื่อ+สโมสรตรงกับข้อมูลเดิม, 102 ยังไม่พบชื่อที่ตรง ไม่ใช่จำนวนคนหรือ identity ที่อนุมัติ; ยังไม่เขียนฐานข้อมูล
+ความคืบหน้าล่าสุด: [พบ provider event IDs จริงครบ 4 นัด](../../PIPE03_NEXT_PROVIDER_EVENTS.md) จาก API ที่หน้าไทยลีกเรียกใช้ และทำ [คิวตรวจนักเตะ 176 selections](../2026-12-23/PIPE03_NEXT_BATCH_IDENTITY_REVIEW.md) แล้ว: 74 รายการมี candidate ชื่อ+สโมสรตรงกับข้อมูลเดิม, 102 ยังไม่พบชื่อที่ตรง ไม่ใช่จำนวนคนหรือ identity ที่อนุมัติ; ยังไม่เขียนฐานข้อมูล
 
 QC ชุดเตรียมนำเข้าล่าสุด: focused 31/31 + build/lint ผ่าน; PDF29 ฉบับใหม่ตรวจครบทั้ง 2 หน้า ข้อความและภาพตรงเดิม และ byte comparison ยืนยันว่าต่างเฉพาะ CreationDate เท่านั้น ต้นฉบับไม่ถูกเขียนทับ
 
@@ -52,10 +52,10 @@ QC ชุดเตรียมนำเข้าล่าสุด: focused 31/3
 - Checkpoint ก่อนติดตั้ง event boundary: real-account QC ครบ 84 Profile ผ่านแล้ว (45 มีประวัติ / 39 empty); เพิ่ม pagination ครั้งละ 5 นัดและแก้ Fit/keyboard focus แล้ว ไม่ใช่ผล authenticated QC รอบหลังติดตั้ง
 - เทียบโปรแกรม 306 นัดกับฐานจริงแบบอ่านอย่างเดียวแล้ว: 16 คู่เป็น candidate, 290 ไม่พบคู่, 96 นัดยังติด club review; ยังไม่อนุมัติ import จากชื่อคู่ทีม
 - Checkpoint เก่า: regression 304/304 + build ผ่าน; เปิด 84 Profile ใน fixture ได้ประวัติ 45 / ไม่มีประวัติ 39 ตรงข้อมูล; whole-project tsc ยังติด Cloudflare types เดิม 3 จุด
-- Checkpoint pagination ก่อนรอบนี้: แทนเพดาน 100 แถวด้วย pagination, regression 322/322 และ focused 26/26; build ผ่าน; ดู [Authenticated QC / Pagination](../../PIPE03_HISTORY_PAGINATION_QC.md) สำหรับหลักฐานและข้อจำกัด ไม่ใช่ข้อมูลครบฤดูกาล. ผลล่าสุด 345/345 อยู่ในกระดานงานด้านบน
+- Checkpoint pagination ก่อนรอบนี้: แทนเพดาน 100 แถวด้วย pagination, regression 322/322 และ focused 26/26; build ผ่าน; ดู [Authenticated QC / Pagination](../2026-12-23/PIPE03_HISTORY_PAGINATION_QC.md) สำหรับหลักฐานและข้อจำกัด ไม่ใช่ข้อมูลครบฤดูกาล. ผลล่าสุด 345/345 อยู่ในกระดานงานด้านบน
 - ขอบเขตปลายทางยังเป็น Thai League 1/2/3 และบอลถ้วยไทย; รอบนี้เป็นหนึ่งนัดนำร่อง ไม่อ้างว่าข้อมูลครบทุกลีก
 
-รายละเอียดปัจจุบัน: [Publication closeout / QC / งานถัดไป](../../PIPE03_PUBLICATION_CLOSEOUT_2026-09-29.md) และ [Identity checkpoint](../../PIPE03_IDENTITY_IMPORT.md) ส่วนงานโลโก้ด้านล่างเก็บไว้เป็นประวัติ
+รายละเอียดปัจจุบัน: [Publication closeout / QC / งานถัดไป](../2026-12-23/PIPE03_PUBLICATION_CLOSEOUT_2026-09-29.md) และ [Identity checkpoint](../../PIPE03_IDENTITY_IMPORT.md) ส่วนงานโลโก้ด้านล่างเก็บไว้เป็นประวัติ
 
 ## 1. งานแรก: โลโก้ครบ 18 ทีม
 
@@ -144,8 +144,8 @@ QC ชุดเตรียมนำเข้าล่าสุด: focused 31/3
 | PLAYER-01 | IMPLEMENTED / REVIEW | [รายละเอียดและ QC](../../design-drafts/OPPONENT_PLAYER_PROFILE_V1.md); เปิดโปรไฟล์ 17 ทีมและ Back/Forward ผ่าน; read-only ตามข้อมูลที่มี ไม่เติมอายุ/สัญญา/สถิติ |
 | MATCH-01 | 35 REPORTS PUBLISHED LOCAL / QC PASS | MW1/2/4 ครบ + MW3 8 คู่; เพิ่ม OG/จุดโทษ/ใบเหลืองที่สอง; tests 56 ผ่าน + build ผ่าน; เหลือเมืองเลย–แพร่ 1 คู่ที่ประตูใน EN/TH ขัดกับสกอร์; ยังไม่ import DB/deploy ดู [Coverage](../../MATCH_REPORT_BATCH_COVERAGE.md) |
 | DATA-02 | PLANNED | ทำหลัง mapping และ import ผ่าน |
-| PIPE-03 | DB-BACKED PROFILE PILOT / PARTIAL | Validation retains 1 report + 8 performances; Profile reads authenticated API. Correction/additive writers passed live rollback tests. All 45 selections have corroborated TH/EN/roster evidence; the 37-player delta passed real SQL rollback rehearsal through performance enrichment, but is not committed. Canonical fixture crosswalk, team summaries and auto-refresh remain. See [Identity checkpoint](../../PIPE03_IDENTITY_IMPORT.md) and [Rehearsal](../../PIPE_03_POST_MATCH_REHEARSAL.md). |
-| PIPE-01 | AUDITOR COMPLETE / COVERAGE PARTIAL | T2 306 นัด/35 reports/633 observations; 67 PDF references hash ตรง, legacy 4 references ขาด checksum; กลับมาดำเนินงานแล้ว ไม่ได้พัก; T1/T3/ถ้วยยังไม่ครบ ดู [Coverage](../../PIPE_01_SOURCE_COVERAGE.md) |
+| PIPE-03 | DB-BACKED PROFILE PILOT / PARTIAL | Validation retains 1 report + 8 performances; Profile reads authenticated API. Correction/additive writers passed live rollback tests. All 45 selections have corroborated TH/EN/roster evidence; the 37-player delta passed real SQL rollback rehearsal through performance enrichment, but is not committed. Canonical fixture crosswalk, team summaries and auto-refresh remain. See [Identity checkpoint](../../PIPE03_IDENTITY_IMPORT.md) and [Rehearsal](../2026-12-23/PIPE_03_POST_MATCH_REHEARSAL.md). |
+| PIPE-01 | AUDITOR COMPLETE / COVERAGE PARTIAL | T2 306 นัด/35 reports/633 observations; 67 PDF references hash ตรง, legacy 4 references ขาด checksum; กลับมาดำเนินงานแล้ว ไม่ได้พัก; T1/T3/ถ้วยยังไม่ครบ ดู [Coverage](../2026-12-23/PIPE_01_SOURCE_COVERAGE.md) |
 
 จุดตรวจรอบนี้: **ลองใช้ Match Report ใน Fixtures & reports / Competitions** — รายงาน 35 นัดเป็นข้อมูลจริง, ตัวจริง/สำรอง/เหตุการณ์ตรวจแล้ว, เลื่อนเฉพาะเนื้อหารายงานบน desktop/iPad emulation
 

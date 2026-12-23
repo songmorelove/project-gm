@@ -36,9 +36,9 @@ Used `validation/pipe03/profile-qc-server.mjs`, bound to loopback port 3011. Thi
 
 ### Remaining release gates
 
-The sign-in blocker was subsequently cleared. [Authenticated QC](PILOT_AUTHENTICATED_QC_2026_09_30.md) verified real Kento/Taku histories, an unresolved-player empty state, the linked report, and saved XI/bench/board readback. The 84-profile exhaustive sweep above remains fixture-only; it must not be represented as an authenticated sweep or a permissions audit.
+The sign-in blocker was subsequently cleared. [Authenticated QC](../../PILOT_AUTHENTICATED_QC_2026_09_30.md) verified real Kento/Taku histories, an unresolved-player empty state, the linked report, and saved XI/bench/board readback. The 84-profile exhaustive sweep above remains fixture-only; it must not be represented as an authenticated sweep or a permissions audit.
 
-At the integration checkpoint the four new reports were rollback-only. They were subsequently committed in the fixed validation project; see [four-match publication](PIPE03_NEXT4_COMMITTED.md). No audience expansion or scheduler was enabled.
+At the integration checkpoint the four new reports were rollback-only. They were subsequently committed in the fixed validation project; see [four-match publication](../../PIPE03_NEXT4_COMMITTED.md). No audience expansion or scheduler was enabled.
 
 ## Type boundary maintenance
 

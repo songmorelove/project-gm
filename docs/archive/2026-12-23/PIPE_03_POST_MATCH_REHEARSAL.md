@@ -154,7 +154,7 @@ Next evidence task: inspect bilingual match documents and stable provider/player
 
 Live read-only preflight now confirms 30 canonical players and zero identity/membership evidence rows in the validation project. Foundation schema is already deployed, not just a draft. See [database preflight and write gate](PIPE_03_DATABASE_PREFLIGHT.md). No player import or schema replay performed.
 
-Subsequent approved import: 8 identities with visually reviewed official DOB evidence are now committed in validation (38 total players); see [import record](PIPE03_IDENTITY_IMPORT.md). The earlier zero-links preview remains a candidate-only tool, not a current DB census. 37 selections still need identity review; performance projection has not yet been connected to these canonical IDs.
+Subsequent approved import: 8 identities with visually reviewed official DOB evidence are now committed in validation (38 total players); see [import record](../../PIPE03_IDENTITY_IMPORT.md). The earlier zero-links preview remains a candidate-only tool, not a current DB census. 37 selections still need identity review; performance projection has not yet been connected to these canonical IDs.
 # Reviewed identity projection — 27 September 2026
 
 ## Profile read slice
