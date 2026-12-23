@@ -21,7 +21,7 @@ highlight job, AGENTS.md and other notes point to it.)
 
 ## Status log
 
-- 23 Dec (owner: "จัดการเคลียล์ของที่ไม่จำเป็นออกครับ แต่อย่าให้งานลดประสิทธิภาพนะครับ") — **Documents tidied; no site code, data or tests touched.** On a branch for dev, not live.
+- 23 Dec (owner: "จัดการเคลียล์ของที่ไม่จำเป็นออกครับ แต่อย่าให้งานลดประสิทธิภาพนะครับ") — **Documents tidied; no site code, data or tests touched. LIVE 23 Dec** (PR 1; owner chose "เข้า dev และขึ้น live" on the decision card).
   README, docs/README and STACK_HANDOFF now name this file as the one current plan (they still pointed to PROJECT_PM_ROADMAP); AGENTS.md
   describes the players network; log entries before 23 Nov and 72 old ENG/PIPE/UX notes moved to `docs/archive/2026-12-23/` with their links
   rewritten. Eight ENG/PIPE notes that code, scripts or data files name stayed in place, as did the UX picture folders. Nothing was deleted.
