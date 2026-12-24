@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37506,
+  "date": "2026-12-22",
+  "home": "True Bangkok United",
+  "away": "Singha Chiangrai United",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ ทรู แบงค็อก ยูไนเต็ด พบ สิงห์ เชียงราย ยูไนเต็ด|บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง26/27|22-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=TuFTfbtmzDE",
+    "youtubeId": "TuFTfbtmzDE",
+    "viewedAt": "2026-12-24T20:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g89",
+      "minute": "89",
+      "team": "away",
+      "scorer": 8,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary names the passer only by a nickname that does not match the line-up, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายเรียกผู้จ่ายด้วยชื่อเล่นที่ไม่ตรงกับรายชื่อในใบส่งตัว จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": "centre",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball won in midfield, one-two, one-on-one finish",
+      "patternTh": "แย่งบอลกลางสนาม เล่นหนึ่งสอง ยิงตัวต่อตัว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 228,
+        "goal": 240,
+        "replay": 247
+      },
+      "how": "#8 Wanderson wins the ball in the middle himself, gets past #21 Caceres, plays a one-two with a team-mate the commentary calls only 'Dudu' and, onside, slots it past #1 Patiwat while #35 Kritsada cannot get across. The return pass is by the player called 'Dudu', a nickname that does not match the line-up.",
+      "howTh": "#8 วันเดอร์สัน ตัดบอลกลางสนามเอง ชนะ #21 คาเซเรส แล้วเล่นหนึ่งสองกับเพื่อนที่ผู้บรรยายเรียกว่า 'ดูดู้' ไม่ล้ำหน้า แปผ่าน #1 ปฏิวัติ เข้าไป #35 กฤษดา วิ่งสกัดแต่เข้าไม่ถึง ผู้จ่ายคืนถูกเรียกแค่ชื่อเล่น 'ดูดู้' ซึ่งไม่ตรงกับรายชื่อในใบส่งตัว"
+    }
+  ]
+}

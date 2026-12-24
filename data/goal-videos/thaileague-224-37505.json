@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37505,
+  "date": "2026-12-23",
+  "home": "RASISALAI UNITED",
+  "away": "PT Prachuap FC",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ ราษีไศล ยูไนเต็ด พบ พีที ประจวบ เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 23-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Db1o6qqHhx4",
+    "youtubeId": "Db1o6qqHhx4",
+    "viewedAt": "2026-12-24T20:15+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g48",
+      "minute": "48",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "First effort stopped, unmarked header from the rebound",
+      "patternTh": "จังหวะแรกไม่เข้า โหม่งซ้ำแบบไม่มีคนประกบ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 122,
+        "goal": 128,
+        "replay": 134
+      },
+      "how": "#8 Natchanon runs in and the first attempt is stopped; #11 Ricardo Cardoso, standing alone with nobody following him, heads the loose ball in early in the second half.",
+      "howTh": "#8 ณัฐชนน วิ่งเข้าไป จังหวะแรกไม่เข้า #11 ริคาร์โด คาร์โดโซ ที่ยืนคนเดียวไม่มีใครตามประกบ โหม่งซ้ำเข้าไปต้นครึ่งหลัง"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "home",
+      "scorer": 20,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, run in behind, header",
+      "patternTh": "เปิดเข้ามา วิ่งตัดหลัง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 241,
+        "goal": 246,
+        "replay": 253
+      },
+      "how": "Moments after a Prachuap equaliser by #14 Andros Townsend is ruled out after a VAR check, a cross comes in, #20 Caio Rosa, onside, runs in and heads it home with #15 Jesper Nyholm too late to catch him. The commentary does not name the crosser.",
+      "howTh": "ไม่นานหลังประตูตีเสมอของ #14 แอนดรอส ทาวน์เซนด์ ถูกยกเลิกหลังตรวจ VAR บอลเปิดเข้ามา #20 ไคโอ โรซ่า ไม่ล้ำหน้า วิ่งเข้าไปโหม่ง #15 เจสเปอร์ นีโฮล์ม ตามไม่ทัน ผู้บรรยายไม่ได้บอกว่าใครเปิด"
+    }
+  ]
+}

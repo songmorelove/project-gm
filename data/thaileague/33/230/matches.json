@@ -2482,7 +2482,7 @@
    "id": 108,
    "name": "T1 PLAY SPORTS 651",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-143424-1d4429af-a72f-41fe-8ac3-edf43f4636d2.png",
-   "match_day_count": 16
+   "match_day_count": 19
   },
   "channel_url": "",
   "live_info": {
@@ -2541,7 +2541,7 @@
    "id": 109,
    "name": "T1 PLAY SPORTS 652",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-143431-35b3d098-7f77-41a1-b6dc-83da8c655a72.png",
-   "match_day_count": 14
+   "match_day_count": 17
   },
   "channel_url": "",
   "live_info": {
@@ -2600,7 +2600,7 @@
    "id": 111,
    "name": "T1 PLAY SPORTS 654",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-143450-913c3ba8-7eea-4182-8359-95f0c50089bc.png",
-   "match_day_count": 3
+   "match_day_count": 5
   },
   "channel_url": "",
   "live_info": {
@@ -2718,7 +2718,7 @@
    "id": 132,
    "name": "T2  PLAY SPORTS 657",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-144014-e6244fa3-b5fd-4821-b640-8ca2a31df2f3.png",
-   "match_day_count": 12
+   "match_day_count": 14
   },
   "channel_url": "",
   "live_info": {
@@ -2836,7 +2836,7 @@
    "id": 108,
    "name": "T1 PLAY SPORTS 651",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-143424-1d4429af-a72f-41fe-8ac3-edf43f4636d2.png",
-   "match_day_count": 16
+   "match_day_count": 19
   },
   "channel_url": "",
   "live_info": {
@@ -2895,7 +2895,7 @@
    "id": 109,
    "name": "T1 PLAY SPORTS 652",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-143431-35b3d098-7f77-41a1-b6dc-83da8c655a72.png",
-   "match_day_count": 14
+   "match_day_count": 17
   },
   "channel_url": "",
   "live_info": {
@@ -2954,7 +2954,7 @@
    "id": 110,
    "name": "T1 PLAY SPORTS 653",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-143442-77a3e268-baa0-46a8-8ec7-3384e7502b0c.png",
-   "match_day_count": 12
+   "match_day_count": 14
   },
   "channel_url": "",
   "live_info": {
@@ -3009,7 +3009,12 @@
   "tournament_name_en": "CHANG FA CUP 2026/27",
   "match_no": 53,
   "live": null,
-  "channel_info": null,
+  "channel_info": {
+   "id": 175,
+   "name": "LC PLAY SPORTS 651",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261208-101232-e2ce96c6-016f-48f5-afb9-9b266e8c68ef.jpg",
+   "match_day_count": 4
+  },
   "channel_url": "",
   "live_info": null,
   "url": null,
