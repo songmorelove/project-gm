@@ -8,6 +8,7 @@
   "stage_name_en": "PEA U-21 YOUNGSTER LEAGUE 2025",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250826-171547-fc7e6850-f6b7-4e29-923d-015b0ef25472.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2025-11-28",
@@ -148,6 +149,8 @@
   "win": 11,
   "draw": 0,
   "lose": 0,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 31,
   "goal_against": 3,
   "goal_difference": 28,
@@ -186,6 +189,7 @@
   "stage_name_en": "PEA U-21 YOUNGSTER LEAGUE 2025",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250826-172134-cfb09e22-b55e-437b-b332-dd701e7ab677.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2025-11-20",
@@ -326,6 +330,8 @@
   "win": 8,
   "draw": 1,
   "lose": 2,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 28,
   "goal_against": 10,
   "goal_difference": 18,
@@ -364,6 +370,7 @@
   "stage_name_en": "PEA U-21 YOUNGSTER LEAGUE 2025",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250826-172135-fba81b00-9651-405b-b3be-6c466cec6567.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2025-11-20",
@@ -504,6 +511,8 @@
   "win": 6,
   "draw": 2,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 14,
   "goal_against": 10,
   "goal_difference": 4,
@@ -542,6 +551,7 @@
   "stage_name_en": "PEA U-21 YOUNGSTER LEAGUE 2025",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250826-171547-bed97724-acb3-4ae1-9ae2-7c7d5072c2ba.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2025-11-20",
@@ -682,6 +692,8 @@
   "win": 6,
   "draw": 2,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 30,
   "goal_against": 11,
   "goal_difference": 19,
@@ -720,6 +732,7 @@
   "stage_name_en": "PEA U-21 YOUNGSTER LEAGUE 2025",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250826-171547-b2f06970-3d26-4b39-95cf-0633c1d9362f.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2025-11-19",
@@ -860,6 +873,8 @@
   "win": 5,
   "draw": 3,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 18,
   "goal_against": 12,
   "goal_difference": 6,
@@ -898,6 +913,7 @@
   "stage_name_en": "PEA U-21 YOUNGSTER LEAGUE 2025",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250826-171620-dfa33c67-af4c-4346-ba89-acef46529f57.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2025-11-19",
@@ -1038,6 +1054,8 @@
   "win": 5,
   "draw": 2,
   "lose": 4,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 17,
   "goal_against": 17,
   "goal_difference": 0,
@@ -1076,6 +1094,7 @@
   "stage_name_en": "PEA U-21 YOUNGSTER LEAGUE 2025",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250826-172135-d409d4d8-a161-4bdf-87a2-4511c716e873.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2025-11-20",
@@ -1216,6 +1235,8 @@
   "win": 4,
   "draw": 3,
   "lose": 4,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 16,
   "goal_against": 17,
   "goal_difference": -1,
@@ -1254,6 +1275,7 @@
   "stage_name_en": "PEA U-21 YOUNGSTER LEAGUE 2025",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250826-172134-b86246f4-68dd-40c0-b554-1bf5142c1b66.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2025-11-28",
@@ -1394,6 +1416,8 @@
   "win": 3,
   "draw": 4,
   "lose": 4,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 10,
   "goal_against": 16,
   "goal_difference": -6,
@@ -1432,6 +1456,7 @@
   "stage_name_en": "PEA U-21 YOUNGSTER LEAGUE 2025",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250826-171547-42f74238-76ee-4c06-b0ae-bb8fd84e24d2.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2025-11-19",
@@ -1572,6 +1597,8 @@
   "win": 2,
   "draw": 3,
   "lose": 6,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 5,
   "goal_against": 16,
   "goal_difference": -11,
@@ -1610,6 +1637,7 @@
   "stage_name_en": "PEA U-21 YOUNGSTER LEAGUE 2025",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250826-171620-2245a94d-dbb9-466a-93a1-f518c68d15fc.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2025-11-19",
@@ -1750,6 +1778,8 @@
   "win": 2,
   "draw": 2,
   "lose": 7,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 14,
   "goal_against": 30,
   "goal_difference": -16,
@@ -1788,6 +1818,7 @@
   "stage_name_en": "PEA U-21 YOUNGSTER LEAGUE 2025",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250826-171620-ef772e83-0aaa-4a00-9c70-5fcabd6f0d0f.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2025-11-19",
@@ -1928,6 +1959,8 @@
   "win": 1,
   "draw": 1,
   "lose": 9,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 11,
   "goal_against": 26,
   "goal_difference": -15,
@@ -1966,6 +1999,7 @@
   "stage_name_en": "PEA U-21 YOUNGSTER LEAGUE 2025",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250826-171620-ee8be886-4a44-48aa-8022-944f9f571956.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2025-11-24",
@@ -2106,6 +2140,8 @@
   "win": 0,
   "draw": 3,
   "lose": 8,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 8,
   "goal_against": 34,
   "goal_difference": -26,

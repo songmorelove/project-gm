@@ -8,6 +8,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250626-162404-06bf19ad-4eba-4f42-9813-34ab533bc5a7.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -401,6 +402,8 @@
   "win": 20,
   "draw": 11,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 64,
   "goal_against": 35,
   "goal_difference": 29,
@@ -462,6 +465,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250626-162355-43348124-c607-4ccd-8aa6-3a3ab563beca.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -855,6 +859,8 @@
   "win": 16,
   "draw": 12,
   "lose": 6,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 49,
   "goal_against": 31,
   "goal_difference": 18,
@@ -916,6 +922,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250626-162421-5d8bd446-a278-4a7c-a26d-f9c146e0dea4.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -1309,6 +1316,8 @@
   "win": 16,
   "draw": 10,
   "lose": 8,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 49,
   "goal_against": 45,
   "goal_difference": 4,
@@ -1370,6 +1379,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20251010-101656-bfbf6f77-41ad-4525-b76d-76f00eb0c507.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -1763,6 +1773,8 @@
   "win": 16,
   "draw": 6,
   "lose": 12,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 59,
   "goal_against": 59,
   "goal_difference": 0,
@@ -1824,6 +1836,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250916-114538-468494ef-40d9-42b7-bccf-0f75d2118a51.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -2217,6 +2230,8 @@
   "win": 15,
   "draw": 8,
   "lose": 11,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 50,
   "goal_against": 44,
   "goal_difference": 6,
@@ -2278,6 +2293,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250626-162355-295e2aef-410a-407f-9377-ca24a7cc8f4c.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -2671,6 +2687,8 @@
   "win": 12,
   "draw": 10,
   "lose": 12,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 50,
   "goal_against": 46,
   "goal_difference": 4,
@@ -2732,6 +2750,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250626-162240-ed33bf9d-87da-4520-8673-4e7b8fc9879e.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -3125,6 +3144,8 @@
   "win": 11,
   "draw": 12,
   "lose": 11,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 60,
   "goal_against": 52,
   "goal_difference": 8,
@@ -3186,6 +3207,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250916-113729-98ad8c90-49ce-41d3-9ad4-28eecd3cbc18.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -3579,6 +3601,8 @@
   "win": 12,
   "draw": 9,
   "lose": 13,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 47,
   "goal_against": 42,
   "goal_difference": 5,
@@ -3640,6 +3664,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250916-113750-af072e7e-9505-4739-8df8-5be7c6c07c8d.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -4033,6 +4058,8 @@
   "win": 12,
   "draw": 8,
   "lose": 14,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 49,
   "goal_against": 53,
   "goal_difference": -4,
@@ -4094,6 +4121,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250626-162355-beb18044-ca68-4862-bbec-3babbbc5d588.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -4487,6 +4515,8 @@
   "win": 10,
   "draw": 13,
   "lose": 11,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 40,
   "goal_against": 50,
   "goal_difference": -10,
@@ -4548,6 +4578,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250916-113622-4f191dcc-eb82-4d4a-bf27-d8e94d530c7b.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -4941,6 +4972,8 @@
   "win": 14,
   "draw": 1,
   "lose": 19,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 55,
   "goal_against": 58,
   "goal_difference": -3,
@@ -5002,6 +5035,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250805-161102-35ae1f6a-d839-46f2-8c21-e15ee9a4b3e3.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -5395,6 +5429,8 @@
   "win": 10,
   "draw": 12,
   "lose": 12,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 45,
   "goal_against": 42,
   "goal_difference": 3,
@@ -5456,6 +5492,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250916-113701-af2fc443-b1ec-435c-9078-73e19cad026a.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -5849,6 +5886,8 @@
   "win": 11,
   "draw": 8,
   "lose": 15,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 37,
   "goal_against": 46,
   "goal_difference": -9,
@@ -5910,6 +5949,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250626-162355-02b35bdb-967a-4215-8d70-371fdf0f49ec.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -6303,6 +6343,8 @@
   "win": 10,
   "draw": 10,
   "lose": 14,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 44,
   "goal_against": 46,
   "goal_difference": -2,
@@ -6364,6 +6406,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250626-162231-a7b9357d-a44d-4acc-b6da-ddc2850d0c97.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -6757,6 +6800,8 @@
   "win": 10,
   "draw": 9,
   "lose": 15,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 29,
   "goal_against": 37,
   "goal_difference": -8,
@@ -6818,6 +6863,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250626-162354-a0e42c44-5f40-4005-8cc2-7010a326dac7.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -7211,6 +7257,8 @@
   "win": 9,
   "draw": 11,
   "lose": 14,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 46,
   "goal_against": 49,
   "goal_difference": -3,
@@ -7272,6 +7320,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250626-162354-8e577971-dc14-44d9-911b-c4b24e3d8f1e.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -7665,6 +7714,8 @@
   "win": 8,
   "draw": 12,
   "lose": 14,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 32,
   "goal_against": 54,
   "goal_difference": -22,
@@ -7726,6 +7777,7 @@
   "stage_name_en": "T2",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250626-162355-833fd7d6-cfb6-4a00-8178-84b456115af0.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-04-25",
@@ -8119,6 +8171,8 @@
   "win": 9,
   "draw": 8,
   "lose": 17,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 40,
   "goal_against": 56,
   "goal_difference": -16,
