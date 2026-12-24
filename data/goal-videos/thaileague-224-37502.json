@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37502,
+  "date": "2026-12-23",
+  "home": "Uthai Thani FC",
+  "away": "Buriram United",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ อุทัยธานี เอฟซี พบ บุรีรัมย์ ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 23-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=4oBm4Mq0GRA",
+    "youtubeId": "4oBm4Mq0GRA",
+    "viewedAt": "2026-12-24T20:25+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g11",
+      "minute": "11",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-0",
+      "assist": 99,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Pass forward, run into the box, cut-back, tap-in",
+      "patternTh": "เปิดขึ้นหน้า หลุดเข้ากรอบ ปาดกลับ แตะเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 38,
+        "goal": 49,
+        "replay": 57
+      },
+      "how": "#8 William Weidersjo plays the ball forward to #99 Willian Lira, who gets away into the box, waits and cuts it back; Weidersjo, who followed the move, taps it in from point-blank range.",
+      "howTh": "#8 วิลเลียม เวเดอร์เฌอ เปิดขึ้นหน้าให้ #99 วิลเลียน ลีร่า ที่หลุดเข้าไปในกรอบเขตโทษ รอจังหวะแล้วปาดกลับมาให้เวเดอร์เฌอที่ตามขึ้นมา แตะเข้าในระยะเผาขน"
+    },
+    {
+      "id": "g30",
+      "minute": "30",
+      "team": "away",
+      "scorer": 30,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball reached the scorer off a team-mate's mis-hit shot, not a pass, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ยิงจากลูกยิงที่ไม่เต็มเท้าของเพื่อนร่วมทีม ไม่ใช่การจ่าย จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Cross, knock-down cleared, shot touched in",
+      "patternTh": "เปิดเข้ามา โหม่งตั้งโดนสกัด ยิงแล้วสะกิดเปลี่ยนทาง",
+      "bodyPart": null,
+      "clip": {
+        "from": 78,
+        "goal": 90,
+        "replay": 93
+      },
+      "how": "#27 Phitiwat crosses with his right foot, #33 Thanakrit heads it back across and it is cleared, but only to #2 Sasalak, whose left-foot shot is touched in by #30 Stefan Schimmer for his sixth league goal of the season.",
+      "howTh": "#27 พิธิวัตต์ เปิดด้วยขวา #33 ธนกฤต โหม่งตั้ง โดนสกัดออกมาเข้าทาง #2 ศศลักษณ์ ยิงด้วยซ้าย #30 สเตฟาน ชิมเมอร์ สะกิดเปลี่ยนทางเข้าไป ประตูที่ 6 ในลีกฤดูกาลนี้ของเขา"
+    }
+  ]
+}

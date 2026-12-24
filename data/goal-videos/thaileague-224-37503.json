@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37503,
+  "date": "2026-12-23",
+  "home": "Sukhothai FC",
+  "away": "BG Pathum United",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ สุโขทัย เอฟซี พบ บีจี ปทุม ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 23-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=W8V4uUntHPU",
+    "youtubeId": "W8V4uUntHPU",
+    "viewedAt": "2026-12-24T20:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g42",
+      "minute": "42",
+      "team": "away",
+      "scorer": 26,
+      "score": "0-1",
+      "assist": 48,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "build-up",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Pass inside, one touch to shift, hard low shot",
+      "patternTh": "ไหลเข้าตรงกลาง ขยับหนึ่งจังหวะ ยิงแรง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 102,
+        "goal": 109,
+        "replay": 116
+      },
+      "how": "#48 Waris and #6 Sarach exchange passes, Waris slides it inside and #26 Anthony Belmonte shifts the ball once, past #8 Ratchanat, and shoots; the ball bounces just before #99 Kittipun, who gets a hand to it but cannot keep it out. Belmonte's first goal of the season.",
+      "howTh": "#48 วาริส กับ #6 สารัช เคาะกัน วาริสไหลเข้าตรงกลาง #26 อองโตนี่ เบลมอนต์ ขยับหลบ #8 รัชนาท หนึ่งจังหวะแล้วยิง บอลตบพื้นก่อนถึง #99 กิตติพันธ์ ที่ปัดโดนแต่ไม่ออก ประตูแรกของฤดูกาลของเบลมอนต์"
+    }
+  ]
+}
