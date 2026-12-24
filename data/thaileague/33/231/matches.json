@@ -2335,7 +2335,7 @@
    "id": 175,
    "name": "LC PLAY SPORTS 651",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261208-101232-e2ce96c6-016f-48f5-afb9-9b266e8c68ef.jpg",
-   "match_day_count": 3
+   "match_day_count": 4
   },
   "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
@@ -2443,7 +2443,7 @@
    "id": 176,
    "name": "LC PLAY SPORTS 653",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261208-102304-829c0228-f33f-4686-bd03-130c81413be9.jpg",
-   "match_day_count": 2
+   "match_day_count": 3
   },
   "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
@@ -2551,7 +2551,7 @@
    "id": 175,
    "name": "LC PLAY SPORTS 651",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261208-101232-e2ce96c6-016f-48f5-afb9-9b266e8c68ef.jpg",
-   "match_day_count": 3
+   "match_day_count": 4
   },
   "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
@@ -2659,7 +2659,7 @@
    "id": 176,
    "name": "LC PLAY SPORTS 653",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261208-102304-829c0228-f33f-4686-bd03-130c81413be9.jpg",
-   "match_day_count": 2
+   "match_day_count": 3
   },
   "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
@@ -2929,7 +2929,7 @@
    "id": 175,
    "name": "LC PLAY SPORTS 651",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261208-101232-e2ce96c6-016f-48f5-afb9-9b266e8c68ef.jpg",
-   "match_day_count": 3
+   "match_day_count": 4
   },
   "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
@@ -2979,8 +2979,13 @@
   "tournament_name_en": "MUANGTHAI CUP 2026/27",
   "match_no": 60,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 176,
+   "name": "LC PLAY SPORTS 653",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261208-102304-829c0228-f33f-4686-bd03-130c81413be9.jpg",
+   "match_day_count": 3
+  },
+  "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
   "url": null,
   "highlight_url": "",
