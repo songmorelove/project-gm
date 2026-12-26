@@ -21,6 +21,13 @@ highlight job, AGENTS.md and other notes point to it.)
 
 ## Status log
 
+- 26 Dec (owner: "พร้อมจริงป่าวครับ เนี่ย ผมจะเอาไปโพสวันจันทร์แล้วนะครับ") — **Check before Monday's post; five small fixes, LIVE 26 Dec (PR 3; owner chose "ขึ้น live เลย" on the decision card).**
+  Walked as a newcomer with a real wheel, finger swipes and keyboard: 13 pages on live signed out (4 sizes) and, on a local copy with made-up
+  members, the whole path (parent's and adult's profile, official player, photo, team, listing, สนใจ, contact, search, posts, notifications, edit,
+  hide, delete) at 1920, 1366, 1280, 1024, 820, 390 and 360 px. No page is stuck like /find-team was. Fixed: reading the privacy policy from the consent line
+  emptied the form (now a new tab); a self-made profile said "หมดสัญญา", even for a child (now "กำลังหาทีม"); /me named a choice the form does not
+  have; the feedback button's icon sat above its text; the last filter's panel ran off a tablet's edge. Not checked: a real Google sign-in, a real photo on live,
+  Safari, and the LINE/Facebook apps on a real phone. Left: /about, /privacy and /terms are wider than a phone held sideways (the data pages' menu).
 - 26 Dec (owner: "คุณ qc ยังเนี่ย มันหมุนไม่ได้อ่ะ") — **/find-team could not be scrolled on a computer.** The data pages' "one screen, the page
   never scrolls" rule (`app/a4-fit.css`) matched every page with `.gm-product-shell`, also /find-team and one /players-seeking profile, which
   borrow that shell inside the players network since 20 Dec; the consent box sat below the fold, so the form could not be finished there with

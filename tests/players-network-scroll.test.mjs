@@ -19,3 +19,8 @@ test("the season arriving does not remount the players network pages (a half-fil
   assert.match(read("app/football-data.tsx"), /key=\{keepPage\?0:version\}/);
   assert.match(read("app/seeking-page.tsx"), /useSyncExternalStore\(onSeasonData,dataVersion/);
 });
+
+// 26 Dec 2026: reading the privacy policy from the consent line left the page, and Back showed an empty form at step 1.
+test("the privacy policy opens beside a half-filled form, not over it", () => {
+  assert.match(read("app/seeking-page.tsx"), /id="sk-consent"[^\n]*<a href="\/privacy" target="_blank" rel="noopener">/);
+});
