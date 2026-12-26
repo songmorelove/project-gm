@@ -21,7 +21,7 @@ highlight job, AGENTS.md and other notes point to it.)
 
 ## Status log
 
-- 26 Dec (owner: "พร้อมจริงป่าวครับ เนี่ย ผมจะเอาไปโพสวันจันทร์แล้วนะครับ") — **Check before Monday's post; five small fixes, NOT live yet (waits for "ขึ้น live").**
+- 26 Dec (owner: "พร้อมจริงป่าวครับ เนี่ย ผมจะเอาไปโพสวันจันทร์แล้วนะครับ") — **Check before Monday's post; five small fixes, LIVE 26 Dec (PR 3; owner chose "ขึ้น live เลย" on the decision card).**
   Walked as a newcomer with a real wheel, finger swipes and keyboard: 13 pages on live signed out (4 sizes) and, on a local copy with made-up
   members, the whole path (parent's and adult's profile, official player, photo, team, listing, สนใจ, contact, search, posts, notifications, edit,
   hide, delete) at 1920, 1366, 1280, 1024, 820, 390 and 360 px. No page is stuck like /find-team was. Fixed: reading the privacy policy from the consent line
