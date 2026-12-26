@@ -8,6 +8,7 @@
   "stage_name_en": "GROUP A",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-e4a9d7ba-adef-44e4-a1b9-88fc7cd99560.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-15",
@@ -116,6 +117,8 @@
   "win": 7,
   "draw": 0,
   "lose": 0,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 25,
   "goal_against": 4,
   "goal_difference": 21,
@@ -150,6 +153,7 @@
   "stage_name_en": "GROUP A",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-964e548e-41b8-45aa-b569-2ccde54a8638.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-22",
@@ -258,6 +262,8 @@
   "win": 4,
   "draw": 1,
   "lose": 2,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 12,
   "goal_against": 7,
   "goal_difference": 5,
@@ -292,6 +298,7 @@
   "stage_name_en": "GROUP A",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-1ed58223-d4f7-4534-953b-b05ec805d9ab.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-15",
@@ -400,6 +407,8 @@
   "win": 4,
   "draw": 0,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 12,
   "goal_against": 5,
   "goal_difference": 7,
@@ -434,7 +443,19 @@
   "stage_name_en": "GROUP A",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-aefaa481-e0ca-4452-9be7-e782d17a5b21.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
+   {
+    "date": "2026-12-24",
+    "time": "17:00",
+    "result": "D",
+    "home_team": "เกษตรศาสตร์ เอฟซี",
+    "home_team_en": "Kasetsart FC",
+    "home_team_id": 7225,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
+    "away_goal_count": 1,
+    "home_goal_count": 1
+   },
    {
     "date": "2026-12-08",
     "time": "17:30",
@@ -503,17 +524,17 @@
    }
   ],
   "next_match": {
-   "id": 38714,
-   "home_team": 7225,
-   "home_team_name": "เกษตรศาสตร์ เอฟซี",
-   "home_team_name_en": "Kasetsart FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
-   "away_team": 7221,
-   "away_team_name": "พีที ประจวบ เอฟซี",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-aefaa481-e0ca-4452-9be7-e782d17a5b21.jpg",
-   "away_team_name_en": "PT Prachuap FC",
-   "start_date": "2026-12-24",
-   "start_time": "17:00:00"
+   "id": 38720,
+   "home_team": 7221,
+   "home_team_name": "พีที ประจวบ เอฟซี",
+   "home_team_name_en": "PT Prachuap FC",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-aefaa481-e0ca-4452-9be7-e782d17a5b21.jpg",
+   "away_team": 7218,
+   "away_team_name": "บีจี ปทุม ยูไนเต็ด",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-1ed58223-d4f7-4534-953b-b05ec805d9ab.jpg",
+   "away_team_name_en": "BG Pathum United",
+   "start_date": "2027-01-13",
+   "start_time": "17:30:00"
   },
   "detail": {
    "id": 7304,
@@ -531,14 +552,16 @@
   "win": 3,
   "draw": 2,
   "lose": 2,
-  "goal_for": 12,
-  "goal_against": 7,
+  "win_penalty": 0,
+  "lose_penalty": 0,
+  "goal_for": 13,
+  "goal_against": 8,
   "goal_difference": 5,
   "point": 11,
   "is_checked": false,
   "is_checked_delegate": false,
   "is_checked_playoff": false,
-  "yellow_card": 14,
+  "yellow_card": 15,
   "red_card": 0,
   "match_result": {},
   "home_matches_results": {
@@ -548,7 +571,7 @@
    "KANCHANABURI POWER FC": "4-0"
   },
   "away_matches_results": {
-   "Kasetsart FC": "0-0",
+   "Kasetsart FC": "1-1",
    "BG Pathum United": "2-0",
    "KASEMBUNDIT UNIVERSITY FC": "1-2"
   },
@@ -565,7 +588,19 @@
   "stage_name_en": "GROUP A",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
+   {
+    "date": "2026-12-24",
+    "time": "17:00",
+    "result": "D",
+    "away_team": "พีที ประจวบ เอฟซี",
+    "away_team_en": "PT Prachuap FC",
+    "away_team_id": 7221,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-aefaa481-e0ca-4452-9be7-e782d17a5b21.jpg",
+    "away_goal_count": 1,
+    "home_goal_count": 1
+   },
    {
     "date": "2026-12-17",
     "time": "15:30",
@@ -634,17 +669,17 @@
    }
   ],
   "next_match": {
-   "id": 38714,
-   "home_team": 7225,
-   "home_team_name": "เกษตรศาสตร์ เอฟซี",
-   "home_team_name_en": "Kasetsart FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
-   "away_team": 7221,
-   "away_team_name": "พีที ประจวบ เอฟซี",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-aefaa481-e0ca-4452-9be7-e782d17a5b21.jpg",
-   "away_team_name_en": "PT Prachuap FC",
-   "start_date": "2026-12-24",
-   "start_time": "17:00:00"
+   "id": 38719,
+   "home_team": 7230,
+   "home_team_name": "มหาวิทยาลัยเกษมบัณฑิต เอฟซี",
+   "home_team_name_en": "KASEMBUNDIT UNIVERSITY FC",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-964e548e-41b8-45aa-b569-2ccde54a8638.jpg",
+   "away_team": 7225,
+   "away_team_name": "เกษตรศาสตร์ เอฟซี",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
+   "away_team_name_en": "Kasetsart FC",
+   "start_date": "2027-01-14",
+   "start_time": "15:30:00"
   },
   "detail": {
    "id": 7305,
@@ -662,8 +697,10 @@
   "win": 2,
   "draw": 3,
   "lose": 2,
-  "goal_for": 12,
-  "goal_against": 8,
+  "win_penalty": 0,
+  "lose_penalty": 0,
+  "goal_for": 13,
+  "goal_against": 9,
   "goal_difference": 4,
   "point": 9,
   "is_checked": false,
@@ -674,7 +711,7 @@
   "match_result": {},
   "home_matches_results": {
    "Buriram United": "0-2",
-   "PT Prachuap FC": "0-0",
+   "PT Prachuap FC": "1-1",
    "KASEMBUNDIT UNIVERSITY FC": "1-1"
   },
   "away_matches_results": {
@@ -696,6 +733,7 @@
   "stage_name_en": "GROUP A",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-9b12479c-3b43-4070-ab41-01974870af4e.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-22",
@@ -804,6 +842,8 @@
   "win": 2,
   "draw": 1,
   "lose": 4,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 6,
   "goal_against": 10,
   "goal_difference": -4,
@@ -838,7 +878,19 @@
   "stage_name_en": "GROUP A",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-1914a4ce-a4c6-4e44-86f1-df6eba36efbb.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
+   {
+    "date": "2026-12-24",
+    "time": "15:30",
+    "result": "W",
+    "home_team": "ราษีไศล ยูไนเต็ด",
+    "home_team_en": "RASISALAI UNITED",
+    "home_team_id": 7220,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-2d4b5d45-5803-4378-a280-f55e7fdd33d5.jpg",
+    "away_goal_count": 5,
+    "home_goal_count": 2
+   },
    {
     "date": "2026-11-25",
     "time": "16:00",
@@ -907,17 +959,17 @@
    }
   ],
   "next_match": {
-   "id": 38715,
-   "home_team": 7220,
-   "home_team_name": "ราษีไศล ยูไนเต็ด",
-   "home_team_name_en": "RASISALAI UNITED",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-2d4b5d45-5803-4378-a280-f55e7fdd33d5.jpg",
-   "away_team": 7232,
-   "away_team_name": "สุพรรณบุรี เอฟซี",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-1914a4ce-a4c6-4e44-86f1-df6eba36efbb.jpg",
-   "away_team_name_en": "Suphanburi FC",
-   "start_date": "2026-12-24",
-   "start_time": "15:30:00"
+   "id": 38718,
+   "home_team": 7232,
+   "home_team_name": "สุพรรณบุรี เอฟซี",
+   "home_team_name_en": "Suphanburi FC",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-1914a4ce-a4c6-4e44-86f1-df6eba36efbb.jpg",
+   "away_team": 7224,
+   "away_team_name": "บุรีรัมย์ ยูไนเต็ด",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-e4a9d7ba-adef-44e4-a1b9-88fc7cd99560.jpg",
+   "away_team_name_en": "Buriram United",
+   "start_date": "2027-01-14",
+   "start_time": "16:00:00"
   },
   "detail": {
    "id": 7307,
@@ -932,17 +984,19 @@
   "current_rank": 7,
   "previous_rank": null,
   "match_play": 7,
-  "win": 1,
-  "draw": 2,
+  "win": 2,
+  "draw": 1,
   "lose": 4,
-  "goal_for": 6,
-  "goal_against": 16,
-  "goal_difference": -10,
-  "point": 5,
+  "win_penalty": 0,
+  "lose_penalty": 0,
+  "goal_for": 11,
+  "goal_against": 18,
+  "goal_difference": -7,
+  "point": 7,
   "is_checked": false,
   "is_checked_delegate": false,
   "is_checked_playoff": false,
-  "yellow_card": 9,
+  "yellow_card": 10,
   "red_card": 0,
   "match_result": {},
   "home_matches_results": {
@@ -954,7 +1008,7 @@
   "away_matches_results": {
    "Buriram United": "4-1",
    "PT Prachuap FC": "1-1",
-   "RASISALAI UNITED": "0-0"
+   "RASISALAI UNITED": "2-5"
   },
   "organizer": 2,
   "tournament_team": 7232,
@@ -969,7 +1023,19 @@
   "stage_name_en": "GROUP A",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-2d4b5d45-5803-4378-a280-f55e7fdd33d5.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
+   {
+    "date": "2026-12-24",
+    "time": "15:30",
+    "result": "L",
+    "away_team": "สุพรรณบุรี เอฟซี",
+    "away_team_en": "Suphanburi FC",
+    "away_team_id": 7232,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-1914a4ce-a4c6-4e44-86f1-df6eba36efbb.jpg",
+    "away_goal_count": 5,
+    "home_goal_count": 2
+   },
    {
     "date": "2026-12-17",
     "time": "15:30",
@@ -1038,16 +1104,16 @@
    }
   ],
   "next_match": {
-   "id": 38715,
+   "id": 38721,
    "home_team": 7220,
    "home_team_name": "ราษีไศล ยูไนเต็ด",
    "home_team_name_en": "RASISALAI UNITED",
    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-2d4b5d45-5803-4378-a280-f55e7fdd33d5.jpg",
-   "away_team": 7232,
-   "away_team_name": "สุพรรณบุรี เอฟซี",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-1914a4ce-a4c6-4e44-86f1-df6eba36efbb.jpg",
-   "away_team_name_en": "Suphanburi FC",
-   "start_date": "2026-12-24",
+   "away_team": 7219,
+   "away_team_name": "พลังกาญจน์ เอฟซี",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-9b12479c-3b43-4070-ab41-01974870af4e.jpg",
+   "away_team_name_en": "KANCHANABURI POWER FC",
+   "start_date": "2027-01-13",
    "start_time": "15:30:00"
   },
   "detail": {
@@ -1064,21 +1130,23 @@
   "previous_rank": null,
   "match_play": 7,
   "win": 0,
-  "draw": 1,
-  "lose": 6,
-  "goal_for": 3,
-  "goal_against": 31,
-  "goal_difference": -28,
-  "point": 1,
+  "draw": 0,
+  "lose": 7,
+  "win_penalty": 0,
+  "lose_penalty": 0,
+  "goal_for": 5,
+  "goal_against": 36,
+  "goal_difference": -31,
+  "point": 0,
   "is_checked": false,
   "is_checked_delegate": false,
   "is_checked_playoff": false,
-  "yellow_card": 10,
+  "yellow_card": 11,
   "red_card": 0,
   "match_result": {},
   "home_matches_results": {
    "Kasetsart FC": "1-8",
-   "Suphanburi FC": "0-0",
+   "Suphanburi FC": "2-5",
    "BG Pathum United": "1-3"
   },
   "away_matches_results": {
@@ -1100,6 +1168,7 @@
   "stage_name_en": "GROUP B",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-940a3df0-e69b-495e-bae0-24ee63d662bc.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-23",
@@ -1208,6 +1277,8 @@
   "win": 5,
   "draw": 0,
   "lose": 2,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 22,
   "goal_against": 10,
   "goal_difference": 12,
@@ -1242,6 +1313,7 @@
   "stage_name_en": "GROUP B",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-41f8d8a3-f60e-42f6-bfc3-f33bbc62d508.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-22",
@@ -1350,6 +1422,8 @@
   "win": 4,
   "draw": 2,
   "lose": 1,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 8,
   "goal_against": 6,
   "goal_difference": 2,
@@ -1384,6 +1458,7 @@
   "stage_name_en": "GROUP B",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261022-093527-95190820-5edc-4dc2-a209-69355e61fc3a.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-23",
@@ -1492,6 +1567,8 @@
   "win": 3,
   "draw": 1,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 14,
   "goal_against": 8,
   "goal_difference": 6,
@@ -1526,6 +1603,7 @@
   "stage_name_en": "GROUP B",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-827d2fdf-5a6b-4385-ab08-f69ed5f205a5.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-22",
@@ -1634,6 +1712,8 @@
   "win": 3,
   "draw": 1,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 7,
   "goal_against": 9,
   "goal_difference": -2,
@@ -1668,6 +1748,7 @@
   "stage_name_en": "GROUP B",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-d16e0711-e68d-4cee-ba04-6b9307138496.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-23",
@@ -1776,6 +1857,8 @@
   "win": 2,
   "draw": 3,
   "lose": 2,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 8,
   "goal_against": 10,
   "goal_difference": -2,
@@ -1810,6 +1893,7 @@
   "stage_name_en": "GROUP B",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-fbd27653-10f0-48e0-b27a-5d9d7a710299.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-23",
@@ -1918,6 +2002,8 @@
   "win": 2,
   "draw": 2,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 5,
   "goal_against": 7,
   "goal_difference": -2,
@@ -1952,6 +2038,7 @@
   "stage_name_en": "GROUP B",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-9b09e445-dde6-4190-b797-cfeb922def62.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-23",
@@ -2060,6 +2147,8 @@
   "win": 1,
   "draw": 3,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 11,
   "goal_against": 16,
   "goal_difference": -5,
@@ -2094,6 +2183,7 @@
   "stage_name_en": "GROUP B",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-31baa8cf-6816-4105-8d21-2a0a76655ed5.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-23",
@@ -2202,6 +2292,8 @@
   "win": 1,
   "draw": 2,
   "lose": 4,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 4,
   "goal_against": 13,
   "goal_difference": -9,
@@ -2236,6 +2328,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-964e548e-41b8-45aa-b569-2ccde54a8638.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-02",
@@ -2311,6 +2404,8 @@
   "win": 4,
   "draw": 0,
   "lose": 0,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 11,
   "goal_against": 3,
   "goal_difference": 8,
@@ -2342,6 +2437,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-e4a9d7ba-adef-44e4-a1b9-88fc7cd99560.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-03",
@@ -2398,7 +2494,7 @@
    "away_team_name": "ระยอง เอฟซี",
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-d16e0711-e68d-4cee-ba04-6b9307138496.jpg",
    "away_team_name_en": "Rayong FC",
-   "start_date": "2027-01-20",
+   "start_date": "2027-01-30",
    "start_time": "16:30:00"
   },
   "detail": {
@@ -2417,6 +2513,8 @@
   "win": 3,
   "draw": 1,
   "lose": 0,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 21,
   "goal_against": 3,
   "goal_difference": 18,
@@ -2448,6 +2546,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-1ed58223-d4f7-4534-953b-b05ec805d9ab.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-01",
@@ -2523,6 +2622,8 @@
   "win": 3,
   "draw": 1,
   "lose": 0,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 10,
   "goal_against": 2,
   "goal_difference": 8,
@@ -2554,6 +2655,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-aefaa481-e0ca-4452-9be7-e782d17a5b21.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-01",
@@ -2629,6 +2731,8 @@
   "win": 3,
   "draw": 1,
   "lose": 0,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 7,
   "goal_against": 4,
   "goal_difference": 3,
@@ -2660,6 +2764,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-827d2fdf-5a6b-4385-ab08-f69ed5f205a5.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-03",
@@ -2735,6 +2840,8 @@
   "win": 3,
   "draw": 0,
   "lose": 1,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 15,
   "goal_against": 9,
   "goal_difference": 6,
@@ -2766,6 +2873,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-10",
@@ -2841,6 +2949,8 @@
   "win": 2,
   "draw": 1,
   "lose": 1,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 9,
   "goal_against": 7,
   "goal_difference": 2,
@@ -2872,6 +2982,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-fbd27653-10f0-48e0-b27a-5d9d7a710299.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-01",
@@ -2947,6 +3058,8 @@
   "win": 2,
   "draw": 0,
   "lose": 2,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 9,
   "goal_against": 8,
   "goal_difference": 1,
@@ -2978,6 +3091,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-9b12479c-3b43-4070-ab41-01974870af4e.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-02",
@@ -3053,6 +3167,8 @@
   "win": 1,
   "draw": 2,
   "lose": 1,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 4,
   "goal_against": 6,
   "goal_difference": -2,
@@ -3084,6 +3200,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-940a3df0-e69b-495e-bae0-24ee63d662bc.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-01",
@@ -3159,6 +3276,8 @@
   "win": 1,
   "draw": 1,
   "lose": 2,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 6,
   "goal_against": 7,
   "goal_difference": -1,
@@ -3190,6 +3309,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-2d4b5d45-5803-4378-a280-f55e7fdd33d5.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-03",
@@ -3265,6 +3385,8 @@
   "win": 1,
   "draw": 1,
   "lose": 2,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 6,
   "goal_against": 17,
   "goal_difference": -11,
@@ -3296,6 +3418,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-1914a4ce-a4c6-4e44-86f1-df6eba36efbb.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-01",
@@ -3371,6 +3494,8 @@
   "win": 1,
   "draw": 0,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 3,
   "goal_against": 5,
   "goal_difference": -2,
@@ -3402,6 +3527,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-41f8d8a3-f60e-42f6-bfc3-f33bbc62d508.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-01",
@@ -3477,6 +3603,8 @@
   "win": 1,
   "draw": 0,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 2,
   "goal_against": 6,
   "goal_difference": -4,
@@ -3508,6 +3636,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-d16e0711-e68d-4cee-ba04-6b9307138496.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-02",
@@ -3564,7 +3693,7 @@
    "away_team_name": "ระยอง เอฟซี",
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-d16e0711-e68d-4cee-ba04-6b9307138496.jpg",
    "away_team_name_en": "Rayong FC",
-   "start_date": "2027-01-20",
+   "start_date": "2027-01-30",
    "start_time": "16:30:00"
   },
   "detail": {
@@ -3583,6 +3712,8 @@
   "win": 0,
   "draw": 2,
   "lose": 2,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 4,
   "goal_against": 7,
   "goal_difference": -3,
@@ -3614,6 +3745,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-9b09e445-dde6-4190-b797-cfeb922def62.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-03",
@@ -3689,6 +3821,8 @@
   "win": 0,
   "draw": 2,
   "lose": 2,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 5,
   "goal_against": 10,
   "goal_difference": -5,
@@ -3720,6 +3854,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261022-093527-95190820-5edc-4dc2-a209-69355e61fc3a.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-10",
@@ -3795,6 +3930,8 @@
   "win": 0,
   "draw": 1,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 3,
   "goal_against": 8,
   "goal_difference": -5,
@@ -3826,6 +3963,7 @@
   "stage_name_en": "CROSS GROUP",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-31baa8cf-6816-4105-8d21-2a0a76655ed5.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-12-02",
@@ -3901,6 +4039,8 @@
   "win": 0,
   "draw": 1,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 3,
   "goal_against": 16,
   "goal_difference": -13,

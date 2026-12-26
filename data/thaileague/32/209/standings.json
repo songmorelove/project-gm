@@ -8,6 +8,7 @@
   "stage_name_en": "NORTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250801-111922-99e092e6-79a9-4db0-9cf3-f0ad012612cb.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -269,6 +270,8 @@
   "win": 12,
   "draw": 9,
   "lose": 1,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 55,
   "goal_against": 15,
   "goal_difference": 40,
@@ -318,6 +321,7 @@
   "stage_name_en": "NORTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162231-9546139e-dd79-4a59-9cb5-4e4e5be29189.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -579,6 +583,8 @@
   "win": 12,
   "draw": 6,
   "lose": 4,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 41,
   "goal_against": 24,
   "goal_difference": 17,
@@ -628,6 +634,7 @@
   "stage_name_en": "NORTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250911-155404-761eace6-0f05-46ba-b908-11a83db9f39b.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -889,6 +896,8 @@
   "win": 9,
   "draw": 7,
   "lose": 6,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 39,
   "goal_against": 29,
   "goal_difference": 10,
@@ -938,6 +947,7 @@
   "stage_name_en": "NORTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162231-4822c5b2-50c4-4062-8320-dc5f29ae9b8e.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -1199,6 +1209,8 @@
   "win": 10,
   "draw": 3,
   "lose": 9,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 30,
   "goal_against": 29,
   "goal_difference": 1,
@@ -1248,6 +1260,7 @@
   "stage_name_en": "NORTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162231-4b4f2522-dc65-4b4b-b2b9-e5fa6e60bbb6.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -1509,6 +1522,8 @@
   "win": 7,
   "draw": 11,
   "lose": 4,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 25,
   "goal_against": 20,
   "goal_difference": 5,
@@ -1558,6 +1573,7 @@
   "stage_name_en": "NORTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162231-fcf32223-92cc-4ce8-95ca-ae65cecd93d6.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -1819,6 +1835,8 @@
   "win": 8,
   "draw": 7,
   "lose": 7,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 24,
   "goal_against": 21,
   "goal_difference": 3,
@@ -1868,6 +1886,7 @@
   "stage_name_en": "NORTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162231-a8c77004-459e-408c-b399-942633b32519.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -2129,6 +2148,8 @@
   "win": 7,
   "draw": 9,
   "lose": 6,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 24,
   "goal_against": 29,
   "goal_difference": -5,
@@ -2178,6 +2199,7 @@
   "stage_name_en": "NORTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250808-153507-b3621895-8a50-4213-a835-eb71fd73782c.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -2439,6 +2461,8 @@
   "win": 7,
   "draw": 6,
   "lose": 9,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 29,
   "goal_against": 31,
   "goal_difference": -2,
@@ -2488,6 +2512,7 @@
   "stage_name_en": "NORTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162231-8b65ff51-2f51-43ff-b91b-5b5039848bb1.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -2749,6 +2774,8 @@
   "win": 7,
   "draw": 6,
   "lose": 9,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 17,
   "goal_against": 22,
   "goal_difference": -5,
@@ -2798,6 +2825,7 @@
   "stage_name_en": "NORTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162231-0b5f9e5c-6052-4b41-9611-0fe7fbfe546a.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -3059,6 +3087,8 @@
   "win": 6,
   "draw": 6,
   "lose": 10,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 28,
   "goal_against": 44,
   "goal_difference": -16,
@@ -3108,6 +3138,7 @@
   "stage_name_en": "NORTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162231-170ff1a1-3532-462b-883e-a3abb4679a7d.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -3369,6 +3400,8 @@
   "win": 5,
   "draw": 4,
   "lose": 13,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 17,
   "goal_against": 36,
   "goal_difference": -19,
@@ -3418,6 +3451,7 @@
   "stage_name_en": "NORTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162231-0d886eea-f3f1-4fdd-b7f7-e6be1c4961bf.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -3679,6 +3713,8 @@
   "win": 4,
   "draw": 2,
   "lose": 16,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 19,
   "goal_against": 48,
   "goal_difference": -29,
@@ -3728,6 +3764,7 @@
   "stage_name_en": "NORTHEAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162532-eb129da3-e66a-4b59-8bc5-49abfb509517.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -3989,6 +4026,8 @@
   "win": 14,
   "draw": 7,
   "lose": 1,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 49,
   "goal_against": 21,
   "goal_difference": 28,
@@ -4038,6 +4077,7 @@
   "stage_name_en": "NORTHEAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162531-af6778a4-dfc9-4809-a628-8ddc8789d04f.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -4299,6 +4339,8 @@
   "win": 13,
   "draw": 6,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 48,
   "goal_against": 23,
   "goal_difference": 25,
@@ -4348,6 +4390,7 @@
   "stage_name_en": "NORTHEAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162531-24b194e0-f7ea-4c1d-abbc-238b6c9c8dc0.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -4609,6 +4652,8 @@
   "win": 11,
   "draw": 8,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 32,
   "goal_against": 13,
   "goal_difference": 19,
@@ -4658,6 +4703,7 @@
   "stage_name_en": "NORTHEAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250808-153506-54099e4f-7a54-452a-b40b-c1c209f52a60.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -4919,6 +4965,8 @@
   "win": 7,
   "draw": 12,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 28,
   "goal_against": 16,
   "goal_difference": 12,
@@ -4968,6 +5016,7 @@
   "stage_name_en": "NORTHEAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162532-89ad54f6-a0da-4f4b-a4ec-6e81a1037c64.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -5229,6 +5278,8 @@
   "win": 9,
   "draw": 6,
   "lose": 7,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 28,
   "goal_against": 28,
   "goal_difference": 0,
@@ -5278,6 +5329,7 @@
   "stage_name_en": "NORTHEAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162650-c2aacac8-36fc-449c-a381-18c46d802b27.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -5539,6 +5591,8 @@
   "win": 8,
   "draw": 8,
   "lose": 6,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 25,
   "goal_against": 22,
   "goal_difference": 3,
@@ -5588,6 +5642,7 @@
   "stage_name_en": "NORTHEAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162623-c3fb0683-473e-4bb7-9ec8-d89236e0d912.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -5849,6 +5904,8 @@
   "win": 8,
   "draw": 8,
   "lose": 6,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 28,
   "goal_against": 21,
   "goal_difference": 7,
@@ -5898,6 +5955,7 @@
   "stage_name_en": "NORTHEAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162703-cb59b286-ac4a-44a2-90f1-aae2cb1d6a8b.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -6159,6 +6217,8 @@
   "win": 8,
   "draw": 5,
   "lose": 9,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 22,
   "goal_against": 31,
   "goal_difference": -9,
@@ -6208,6 +6268,7 @@
   "stage_name_en": "NORTHEAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162623-97aecfb1-f3f2-4bd6-abff-b2d857cf28e3.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -6469,6 +6530,8 @@
   "win": 6,
   "draw": 6,
   "lose": 10,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 28,
   "goal_against": 33,
   "goal_difference": -5,
@@ -6518,6 +6581,7 @@
   "stage_name_en": "NORTHEAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162623-1bd993d8-f81b-4ea8-9ceb-2b593ea68d38.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -6779,6 +6843,8 @@
   "win": 4,
   "draw": 4,
   "lose": 14,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 24,
   "goal_against": 51,
   "goal_difference": -27,
@@ -6828,6 +6894,7 @@
   "stage_name_en": "NORTHEAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250808-153506-c00326b7-79aa-4c68-af55-bbcfa3730e24.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -7089,6 +7156,8 @@
   "win": 3,
   "draw": 3,
   "lose": 16,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 18,
   "goal_against": 40,
   "goal_difference": -22,
@@ -7138,6 +7207,7 @@
   "stage_name_en": "NORTHEAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162650-8f99893b-4001-47aa-9f4f-3af6618de1ab.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -7399,6 +7469,8 @@
   "win": 2,
   "draw": 5,
   "lose": 15,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 16,
   "goal_against": 47,
   "goal_difference": -31,
@@ -7448,6 +7520,7 @@
   "stage_name_en": "EAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162729-ab45bc77-4bb1-4798-bafc-f8f65fd71b50.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -7709,6 +7782,8 @@
   "win": 15,
   "draw": 4,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 36,
   "goal_against": 15,
   "goal_difference": 21,
@@ -7758,6 +7833,7 @@
   "stage_name_en": "EAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162754-d682c56a-67b1-464e-bc3c-fdc77bc704ea.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -8019,6 +8095,8 @@
   "win": 15,
   "draw": 4,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 60,
   "goal_against": 18,
   "goal_difference": 42,
@@ -8068,6 +8146,7 @@
   "stage_name_en": "EAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162729-f1be26b6-ef87-4285-935e-dbb2f7d02f98.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -8329,6 +8408,8 @@
   "win": 11,
   "draw": 7,
   "lose": 4,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 32,
   "goal_against": 17,
   "goal_difference": 15,
@@ -8378,6 +8459,7 @@
   "stage_name_en": "EAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162754-d0cd40a1-842c-4d3c-a47a-e4416681c6cd.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -8639,6 +8721,8 @@
   "win": 10,
   "draw": 5,
   "lose": 7,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 34,
   "goal_against": 26,
   "goal_difference": 8,
@@ -8688,6 +8772,7 @@
   "stage_name_en": "EAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162754-4a0777f1-b609-4c7b-ad39-b506bb38894e.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -8949,6 +9034,8 @@
   "win": 10,
   "draw": 5,
   "lose": 7,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 27,
   "goal_against": 25,
   "goal_difference": 2,
@@ -8998,6 +9085,7 @@
   "stage_name_en": "EAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162853-b44faca3-7b50-4a6c-ad75-90ab16a5317a.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -9259,6 +9347,8 @@
   "win": 9,
   "draw": 6,
   "lose": 7,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 24,
   "goal_against": 26,
   "goal_difference": -2,
@@ -9308,6 +9398,7 @@
   "stage_name_en": "EAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250905-133245-d26ccfaf-9571-45c5-8698-21a20931b83b.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -9569,6 +9660,8 @@
   "win": 7,
   "draw": 7,
   "lose": 8,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 29,
   "goal_against": 40,
   "goal_difference": -11,
@@ -9618,6 +9711,7 @@
   "stage_name_en": "EAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162906-ad47c217-7147-4e8c-a012-e5ca7e79bef8.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -9879,6 +9973,8 @@
   "win": 6,
   "draw": 7,
   "lose": 9,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 26,
   "goal_against": 33,
   "goal_difference": -7,
@@ -9928,6 +10024,7 @@
   "stage_name_en": "EAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162921-e1772310-9650-42b2-9476-6ad4466fef74.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -10189,6 +10286,8 @@
   "win": 3,
   "draw": 10,
   "lose": 9,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 13,
   "goal_against": 20,
   "goal_difference": -7,
@@ -10238,6 +10337,7 @@
   "stage_name_en": "EAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162729-a0cecd3f-edee-49b3-8752-374511b0ce54.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -10499,6 +10599,8 @@
   "win": 4,
   "draw": 6,
   "lose": 12,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 16,
   "goal_against": 36,
   "goal_difference": -20,
@@ -10548,6 +10650,7 @@
   "stage_name_en": "EAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162921-8c629fbf-304d-4fb3-8a7b-21de8c0e3e24.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -10809,6 +10912,8 @@
   "win": 4,
   "draw": 5,
   "lose": 13,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 14,
   "goal_against": 30,
   "goal_difference": -16,
@@ -10858,6 +10963,7 @@
   "stage_name_en": "EAST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162729-7df15972-3f6b-4e80-83ea-8ace2b0d09be.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -11119,6 +11225,8 @@
   "win": 3,
   "draw": 4,
   "lose": 15,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 21,
   "goal_against": 46,
   "goal_difference": -25,
@@ -11168,6 +11276,7 @@
   "stage_name_en": "WEST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163008-31933922-5a3d-4e94-a563-3312dc689611.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -11407,6 +11516,8 @@
   "win": 14,
   "draw": 3,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 42,
   "goal_against": 18,
   "goal_difference": 24,
@@ -11454,6 +11565,7 @@
   "stage_name_en": "WEST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163008-64c4f078-1735-472f-987e-6a033583c0be.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -11693,6 +11805,8 @@
   "win": 11,
   "draw": 6,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 35,
   "goal_against": 18,
   "goal_difference": 17,
@@ -11740,6 +11854,7 @@
   "stage_name_en": "WEST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250731-143445-8576618a-0388-438a-8e5a-722f8d63d569.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-15",
@@ -11979,6 +12094,8 @@
   "win": 9,
   "draw": 5,
   "lose": 6,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 22,
   "goal_against": 19,
   "goal_difference": 3,
@@ -12026,6 +12143,7 @@
   "stage_name_en": "WEST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163007-c50a42b2-d004-4fb9-acaa-b341684ffef4.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -12265,6 +12383,8 @@
   "win": 8,
   "draw": 7,
   "lose": 5,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 22,
   "goal_against": 17,
   "goal_difference": 5,
@@ -12312,6 +12432,7 @@
   "stage_name_en": "WEST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163747-ea7baa38-728b-464f-bcb5-115b09e52b55.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -12551,6 +12672,8 @@
   "win": 8,
   "draw": 5,
   "lose": 7,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 23,
   "goal_against": 28,
   "goal_difference": -5,
@@ -12598,6 +12721,7 @@
   "stage_name_en": "WEST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163804-91cd7c0e-1be3-4e1f-b83d-6d4cdb743a9b.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -12837,6 +12961,8 @@
   "win": 8,
   "draw": 4,
   "lose": 8,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 23,
   "goal_against": 22,
   "goal_difference": 1,
@@ -12884,6 +13010,7 @@
   "stage_name_en": "WEST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163747-b0652dc4-5d47-4640-a084-1804b4bb5bb5.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -13123,6 +13250,8 @@
   "win": 5,
   "draw": 8,
   "lose": 7,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 24,
   "goal_against": 27,
   "goal_difference": -3,
@@ -13170,6 +13299,7 @@
   "stage_name_en": "WEST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163817-baacfd4a-d7fb-4e6c-a633-880d49f37cb5.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -13409,6 +13539,8 @@
   "win": 4,
   "draw": 9,
   "lose": 7,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 19,
   "goal_against": 24,
   "goal_difference": -5,
@@ -13456,6 +13588,7 @@
   "stage_name_en": "WEST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163804-76aa46f5-7cc0-4319-85d6-154ac99f74cf.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -13695,6 +13828,8 @@
   "win": 5,
   "draw": 6,
   "lose": 9,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 21,
   "goal_against": 30,
   "goal_difference": -9,
@@ -13742,6 +13877,7 @@
   "stage_name_en": "WEST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163007-2050b350-b729-4cfd-a42b-7a450299b4e5.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -13981,6 +14117,8 @@
   "win": 5,
   "draw": 3,
   "lose": 12,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 22,
   "goal_against": 36,
   "goal_difference": -14,
@@ -14028,6 +14166,7 @@
   "stage_name_en": "WEST",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163008-d9b38b1a-3250-4ba7-b34e-eafca618f660.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-22",
@@ -14267,6 +14406,8 @@
   "win": 3,
   "draw": 4,
   "lose": 13,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 16,
   "goal_against": 30,
   "goal_difference": -14,
@@ -14314,6 +14455,7 @@
   "stage_name_en": "SOUTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163926-4ee98cc8-d26f-4b6a-9e58-a8db91c8c8e5.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -14531,6 +14673,8 @@
   "win": 14,
   "draw": 1,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 39,
   "goal_against": 10,
   "goal_difference": 29,
@@ -14576,6 +14720,7 @@
   "stage_name_en": "SOUTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163926-4b8ba0e2-9460-4ef2-bf26-fdfe3c90d26e.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -14793,6 +14938,8 @@
   "win": 11,
   "draw": 4,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 31,
   "goal_against": 11,
   "goal_difference": 20,
@@ -14838,6 +14985,7 @@
   "stage_name_en": "SOUTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163926-ee1f506d-dd84-44b9-b5d4-3c9eb59495e1.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -15055,6 +15203,8 @@
   "win": 10,
   "draw": 6,
   "lose": 2,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 28,
   "goal_against": 14,
   "goal_difference": 14,
@@ -15100,6 +15250,7 @@
   "stage_name_en": "SOUTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163926-a62fbaeb-125b-4186-ad0d-ab780563b5ea.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -15317,6 +15468,8 @@
   "win": 10,
   "draw": 3,
   "lose": 5,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 37,
   "goal_against": 16,
   "goal_difference": 21,
@@ -15362,6 +15515,7 @@
   "stage_name_en": "SOUTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163926-36a65122-9482-4231-b9ec-245f59015ab9.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -15579,6 +15733,8 @@
   "win": 8,
   "draw": 7,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 29,
   "goal_against": 24,
   "goal_difference": 5,
@@ -15624,6 +15780,7 @@
   "stage_name_en": "SOUTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163926-5342c045-835f-4b38-8e85-d6deafdcab7b.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -15841,6 +15998,8 @@
   "win": 7,
   "draw": 5,
   "lose": 6,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 32,
   "goal_against": 24,
   "goal_difference": 8,
@@ -15886,6 +16045,7 @@
   "stage_name_en": "SOUTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250904-121706-e462b0d4-073c-473f-99c5-04b7e7a084c6.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -16103,6 +16263,8 @@
   "win": 6,
   "draw": 5,
   "lose": 7,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 24,
   "goal_against": 21,
   "goal_difference": 3,
@@ -16148,6 +16310,7 @@
   "stage_name_en": "SOUTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250912-112538-c6b557a1-df41-4f13-883c-725846b46947.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -16365,6 +16528,8 @@
   "win": 2,
   "draw": 4,
   "lose": 12,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 11,
   "goal_against": 34,
   "goal_difference": -23,
@@ -16410,6 +16575,7 @@
   "stage_name_en": "SOUTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163926-0a991fdc-b1af-45ff-9972-86e60d088893.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -16627,6 +16793,8 @@
   "win": 2,
   "draw": 4,
   "lose": 12,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 10,
   "goal_against": 36,
   "goal_difference": -26,
@@ -16672,6 +16840,7 @@
   "stage_name_en": "SOUTH",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163926-04484aa8-89e3-4f84-8a0f-f04b847e9168.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -16889,6 +17058,8 @@
   "win": 0,
   "draw": 1,
   "lose": 17,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 1,
   "goal_against": 52,
   "goal_difference": -51,
@@ -16934,6 +17105,7 @@
   "stage_name_en": "CENTRAL",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162442-445859f5-93bf-4910-bbb8-ca626157300b.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-15",
@@ -17173,6 +17345,8 @@
   "win": 14,
   "draw": 5,
   "lose": 1,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 47,
   "goal_against": 14,
   "goal_difference": 33,
@@ -17220,6 +17394,7 @@
   "stage_name_en": "CENTRAL",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162442-ffd82f17-8e32-487f-bd5b-310502afc5a0.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -17459,6 +17634,8 @@
   "win": 11,
   "draw": 4,
   "lose": 5,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 29,
   "goal_against": 16,
   "goal_difference": 13,
@@ -17506,6 +17683,7 @@
   "stage_name_en": "CENTRAL",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162442-c6aacfa1-a646-4d47-97c8-d1e8c5a22e61.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -17745,6 +17923,8 @@
   "win": 10,
   "draw": 6,
   "lose": 4,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 31,
   "goal_against": 28,
   "goal_difference": 3,
@@ -17792,6 +17972,7 @@
   "stage_name_en": "CENTRAL",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250911-170702-5b87002c-496e-4299-86a9-51b20a79d1b6.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -18031,6 +18212,8 @@
   "win": 11,
   "draw": 3,
   "lose": 6,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 28,
   "goal_against": 20,
   "goal_difference": 8,
@@ -18078,6 +18261,7 @@
   "stage_name_en": "CENTRAL",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162442-a0ac9be2-92b7-41a7-b2f6-24f2c5a580b0.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -18317,6 +18501,8 @@
   "win": 10,
   "draw": 4,
   "lose": 6,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 31,
   "goal_against": 21,
   "goal_difference": 10,
@@ -18364,6 +18550,7 @@
   "stage_name_en": "CENTRAL",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162442-25d1d8a2-2813-46ad-9674-f6b88efaeefb.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -18603,6 +18790,8 @@
   "win": 8,
   "draw": 4,
   "lose": 8,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 33,
   "goal_against": 26,
   "goal_difference": 7,
@@ -18650,6 +18839,7 @@
   "stage_name_en": "CENTRAL",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162442-a7a00bb0-a7b6-4c4b-a2d2-30e811f34042.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -18889,6 +19079,8 @@
   "win": 7,
   "draw": 7,
   "lose": 6,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 26,
   "goal_against": 26,
   "goal_difference": 0,
@@ -18936,6 +19128,7 @@
   "stage_name_en": "CENTRAL",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250808-153506-413192a1-1030-4414-a17c-cf1252d96c90.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -19175,6 +19368,8 @@
   "win": 4,
   "draw": 5,
   "lose": 11,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 27,
   "goal_against": 35,
   "goal_difference": -8,
@@ -19222,6 +19417,7 @@
   "stage_name_en": "CENTRAL",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162442-a224d208-e9da-4ca9-8a76-c89a04770a1e.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -19461,6 +19657,8 @@
   "win": 2,
   "draw": 9,
   "lose": 9,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 28,
   "goal_against": 40,
   "goal_difference": -12,
@@ -19508,6 +19706,7 @@
   "stage_name_en": "CENTRAL",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250912-150047-14a11cda-87e6-43cf-97c3-c4a23311d7f7.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -19747,6 +19946,8 @@
   "win": 3,
   "draw": 5,
   "lose": 12,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 18,
   "goal_against": 41,
   "goal_difference": -23,
@@ -19794,6 +19995,7 @@
   "stage_name_en": "CENTRAL",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250808-153506-7ccf299f-24cd-4776-85f2-f0e5c1674cf8.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-03-21",
@@ -20033,6 +20235,8 @@
   "win": 2,
   "draw": 4,
   "lose": 14,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 19,
   "goal_against": 50,
   "goal_difference": -31,
@@ -20080,6 +20284,7 @@
   "stage_name_en": "CHAMPIONS LEAGUE GROUP A",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250801-111922-99e092e6-79a9-4db0-9cf3-f0ad012612cb.png",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-05-16",
@@ -20165,6 +20370,8 @@
   "win": 3,
   "draw": 2,
   "lose": 1,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 10,
   "goal_against": 8,
   "goal_difference": 2,
@@ -20198,6 +20405,7 @@
   "stage_name_en": "CHAMPIONS LEAGUE GROUP A",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162442-445859f5-93bf-4910-bbb8-ca626157300b.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-05-16",
@@ -20283,6 +20491,8 @@
   "win": 3,
   "draw": 1,
   "lose": 2,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 14,
   "goal_against": 9,
   "goal_difference": 5,
@@ -20316,6 +20526,7 @@
   "stage_name_en": "CHAMPIONS LEAGUE GROUP A",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162442-ffd82f17-8e32-487f-bd5b-310502afc5a0.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-05-16",
@@ -20401,6 +20612,8 @@
   "win": 2,
   "draw": 1,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 7,
   "goal_against": 9,
   "goal_difference": -2,
@@ -20434,6 +20647,7 @@
   "stage_name_en": "CHAMPIONS LEAGUE GROUP A",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162231-9546139e-dd79-4a59-9cb5-4e4e5be29189.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-05-16",
@@ -20519,6 +20733,8 @@
   "win": 1,
   "draw": 2,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 6,
   "goal_against": 11,
   "goal_difference": -5,
@@ -20552,6 +20768,7 @@
   "stage_name_en": "CHAMPIONS LEAGUE GROUP B",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162532-eb129da3-e66a-4b59-8bc5-49abfb509517.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-05-16",
@@ -20637,6 +20854,8 @@
   "win": 4,
   "draw": 1,
   "lose": 1,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 11,
   "goal_against": 7,
   "goal_difference": 4,
@@ -20670,6 +20889,7 @@
   "stage_name_en": "CHAMPIONS LEAGUE GROUP B",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162754-d682c56a-67b1-464e-bc3c-fdc77bc704ea.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-05-16",
@@ -20755,6 +20975,8 @@
   "win": 3,
   "draw": 1,
   "lose": 2,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 8,
   "goal_against": 8,
   "goal_difference": 0,
@@ -20788,6 +21010,7 @@
   "stage_name_en": "CHAMPIONS LEAGUE GROUP B",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162531-af6778a4-dfc9-4809-a628-8ddc8789d04f.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-05-16",
@@ -20873,6 +21096,8 @@
   "win": 2,
   "draw": 0,
   "lose": 4,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 7,
   "goal_against": 7,
   "goal_difference": 0,
@@ -20906,6 +21131,7 @@
   "stage_name_en": "CHAMPIONS LEAGUE GROUP B",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-162729-ab45bc77-4bb1-4798-bafc-f8f65fd71b50.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-05-16",
@@ -20991,6 +21217,8 @@
   "win": 1,
   "draw": 2,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 7,
   "goal_against": 11,
   "goal_difference": -4,
@@ -21024,6 +21252,7 @@
   "stage_name_en": "CHAMPIONS LEAGUE GROUP C",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163926-4b8ba0e2-9460-4ef2-bf26-fdfe3c90d26e.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-05-16",
@@ -21109,6 +21338,8 @@
   "win": 4,
   "draw": 1,
   "lose": 1,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 12,
   "goal_against": 5,
   "goal_difference": 7,
@@ -21142,6 +21373,7 @@
   "stage_name_en": "CHAMPIONS LEAGUE GROUP C",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163926-4ee98cc8-d26f-4b6a-9e58-a8db91c8c8e5.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-05-16",
@@ -21227,6 +21459,8 @@
   "win": 4,
   "draw": 1,
   "lose": 1,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 14,
   "goal_against": 10,
   "goal_difference": 4,
@@ -21260,6 +21494,7 @@
   "stage_name_en": "CHAMPIONS LEAGUE GROUP C",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163008-64c4f078-1735-472f-987e-6a033583c0be.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-05-16",
@@ -21345,6 +21580,8 @@
   "win": 1,
   "draw": 2,
   "lose": 3,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 6,
   "goal_against": 13,
   "goal_difference": -7,
@@ -21378,6 +21615,7 @@
   "stage_name_en": "CHAMPIONS LEAGUE GROUP C",
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250723-163008-31933922-5a3d-4e94-a563-3312dc689611.jpg",
   "tournament_team_hide_score": false,
+  "has_shootout_points": false,
   "last_match_result": [
    {
     "date": "2026-05-16",
@@ -21463,6 +21701,8 @@
   "win": 0,
   "draw": 2,
   "lose": 4,
+  "win_penalty": 0,
+  "lose_penalty": 0,
   "goal_for": 9,
   "goal_against": 13,
   "goal_difference": -4,

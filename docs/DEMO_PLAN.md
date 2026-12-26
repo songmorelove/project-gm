@@ -21,6 +21,13 @@ highlight job, AGENTS.md and other notes point to it.)
 
 ## Status log
 
+- 26 Dec (owner: "คุณ qc ยังเนี่ย มันหมุนไม่ได้อ่ะ") — **/find-team could not be scrolled on a computer.** The data pages' "one screen, the page
+  never scrolls" rule (`app/a4-fit.css`) matched every page with `.gm-product-shell`, also /find-team and one /players-seeking profile, which
+  borrow that shell inside the players network since 20 Dec; the consent box sat below the fold, so the form could not be finished there with
+  a mouse. Phones were fine. Fix: the lock skips `.nf-legacy`; the sticky preview card stops below the top bar (`app/seeking.css`). Found while
+  checking: when the season's data arrived, the page was rebuilt and a form already being filled was emptied, back to step 1 (slow connections);
+  these two pages now stay (`keepPage`, `app/football-data.tsx`, `app/network-frame.tsx`). Checks: wheel over the form, the preview card and with
+  a dropdown focused at 6 screen sizes; a profile filled in and published on a local copy; `tests/players-network-scroll.test.mjs`.
 - 24 Dec (19:55–, scheduled job, data only) — **Highlights of 22–23 Dec read** (T1 matchday 14): 5 matches with goals, 11 goals — T1 5 / 11 (22 Dec: 2 / 6; 23 Dec: 3 / 5), T2 0 and T3 0 (no new result in the official data); no 0-0 match in this batch. Assists known 6, no assist 2 (Rasisalai 48′ header after the first effort was stopped; Buriram 30′ Schimmer touched in a team-mate's shot), passer left open 3 (Rayong 63′ — pass came off a sliding defender's foot; Chiangrai 89′ — return pass by a player called only by a nickname; Rasisalai 86′ — crosser not named). Videos: all 5 on Thai League Official, none missing; highlight list updated. Read from the commentary only (Thai auto-captions). Not counted: a Sisaket goal (Jefesson) ruled offside and a Prachuap equaliser (Townsend) ruled out after VAR — neither is in the official report. No Police Tero match in this batch. Tests: 2,076 tests, 24 failures — the 20 known plus 4 that fail on live before this run's data too (`tests/migration-discovery.test.mjs` LF check, `tests/rendered-html.test.mjs`, `tests/ui-components.test.mjs`, and `tests/youth-league.test.mjs` U-21 club page — checked on a clean copy of live); typecheck clean.
 - 23 Dec (owner: "จัดการเคลียล์ของที่ไม่จำเป็นออกครับ แต่อย่าให้งานลดประสิทธิภาพนะครับ") — **Documents tidied; no site code, data or tests touched. LIVE 23 Dec** (PR 1; owner chose "เข้า dev และขึ้น live" on the decision card).
   README, docs/README and STACK_HANDOFF now name this file as the one current plan (they still pointed to PROJECT_PM_ROADMAP); AGENTS.md

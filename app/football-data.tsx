@@ -88,7 +88,9 @@ async function fetchSeason(seasonLabel:string){
  return {competitions,lineups,generatedAt:index.generatedAt??null,partial:settled.some(r=>r.status==='rejected'),crestPack:await packP};
 }
 
-export function FootballDataProvider({children}:{children:ReactNode}){
+/** keepPage: the page follows the season itself (useSyncExternalStore on dataVersion) and must not remount when it arrives:
+ *  on /find-team the remount threw away what the person had already typed (26 Dec 2026). */
+export function FootballDataProvider({children,keepPage=false}:{children:ReactNode;keepPage?:boolean}){
  const context=usePublicFootballContext();
  const season=context?.selection.season??'2026/27';
  const [version,setVersion]=useState(dataVersion());
@@ -111,6 +113,6 @@ export function FootballDataProvider({children}:{children:ReactNode}){
   }).catch(()=>{/* keep the bundled Thai League 2 data */setCrestPack(null);if(live){markSeasonLoadFailed();setFailed(true);setVersion(dataVersion());}});
   return()=>{live=false;};
  },[season,retry]);
- return <><Fragment key={version}>{children}</Fragment>
+ return <><Fragment key={keepPage?0:version}>{children}</Fragment>
   {failed&&<div className="gm-load-failed" role="alert"><span>{t('Some official data did not load (cups, line-ups). Pages show Thai League 2 only.')}</span><button type="button" onClick={()=>setRetry(n=>n+1)}>{t('Try again')}</button></div>}</>;
 }

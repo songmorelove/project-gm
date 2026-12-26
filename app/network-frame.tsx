@@ -83,5 +83,5 @@ function Frame({children,sim}:{children:React.ReactNode;sim?:boolean}){
 /** footballData: the page reads the official season (หาทีม matches official players): load it as the data pages do. */
 export function NetworkFrame({children,footballData=false,sim=false}:{children:React.ReactNode;footballData?:boolean;sim?:boolean}){
  const page=<Frame sim={sim}>{children}</Frame>;
- return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><UsageTracker/>{footballData?<PublicFootballProvider><FootballDataProvider>{page}</FootballDataProvider></PublicFootballProvider>:page}</LocaleProvider></ThemeProvider>;
+ return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><UsageTracker/>{footballData?<PublicFootballProvider><FootballDataProvider keepPage>{page}</FootballDataProvider></PublicFootballProvider>:page}</LocaleProvider></ThemeProvider>;
 }
