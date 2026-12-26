@@ -176,6 +176,8 @@
  .sk-filter-btn{display:none}
  .sk-profile-cols{grid-template-columns:minmax(0,1fr) 340px}
  .sk-profile-side{position:sticky;top:16px}
+ /* The players network's top bar stays in view: the sticky side cards stop below it. */
+ .nf-legacy :is(.sk-form-side,.sk-profile-side){top:84px}
  .sk-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
