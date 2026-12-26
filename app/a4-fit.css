@@ -5,7 +5,9 @@
  */
 @media (min-width:761px) and (min-height:480px){
   /* Shell: compact club bar + section bar, content fills the rest. */
-  html:root:has(.gm-product-shell),html:root:has(.gm-product-shell) body{height:100%!important;overflow:hidden!important}
+  /* Not for the players network pages that borrow this shell for its styles (.nf-legacy: /find-team, one /players-seeking
+     profile): they have no inner scroll panel, so the lock left the form impossible to scroll on a computer (26 Dec 2026). */
+  html:root:has(.gm-product-shell:not(.nf-legacy)),html:root:has(.gm-product-shell:not(.nf-legacy)) body{height:100%!important;overflow:hidden!important}
   .gm-product-shell.gm-shell{display:flex!important;flex-direction:column;height:100dvh;min-height:0!important}
   .gm-product-shell.gm-shell>.gm-clubbar{flex:none;min-height:0;padding:5px 20px;gap:12px}
   .gm-product-shell.gm-shell>.gm-clubbar .gm-crest,.gm-product-shell.gm-shell>.gm-clubbar>img{width:30px;height:30px}
