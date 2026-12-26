@@ -393,7 +393,7 @@
 .ob-steps{padding:14px;border-radius:10px;background:#F3F5F8}.ob-steps ol{list-style:decimal;margin:8px 0;padding-left:22px;line-height:1.9}
 .ob-copy{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ob-copy input{flex:1;min-width:0;height:42px;padding:0 10px;border:1px solid #C9D2DC;border-radius:8px;background:#fff;color:#53647A;font-size:16px}
 .ob-copy p{flex-basis:100%}.ob-back{display:block;margin-top:16px;color:#1F5C99;font-size:14px;text-align:center}
-.nf-feedback{display:flex;justify-content:center;margin-top:28px}.nf-feedback+.lg-foot{margin-top:12px}
+.nf-feedback{display:flex;justify-content:center;margin-top:28px}.nf-feedback .gm-feedback-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;font-size:14px}.nf-feedback+.lg-foot{margin-top:12px}
 /* Email alerts switch (app/network-mail.tsx, 23 Dec 2026) */
 .nm-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px}
 .nm-switch{position:relative;width:52px;height:44px;padding:0;border:0;background:none;cursor:pointer}
@@ -402,3 +402,5 @@
 .nm-switch[aria-checked=true]::before{background:#0E7A47}.nm-switch[aria-checked=true] i{transform:translateX(22px)}
 .nm-switch:disabled{opacity:.6;cursor:progress}.nm-switch:focus-visible{outline:3px solid #1F5C99;outline-offset:2px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){.nm-switch i{transition:none}}
+/* Tablets: the last filter's panel stays on the screen (26 Dec 2026). */
+@media(min-width:761px) and (max-width:900px){.ls-drop>div{max-width:260px}}

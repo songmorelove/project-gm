@@ -60,7 +60,7 @@ export function MeEditor(){
  const {core,extras}=load,views=load.views??[];
  if(!core)return <main className="me-page"><section className="me-card me-start"><h1>สร้างโปรไฟล์นักเตะของคุณ</h1>
   <p className="me-muted">เริ่มจากข้อมูลหลัก (ชื่อ วันเกิด ตำแหน่ง ช่องทางติดต่อ) ใช้เวลาประมาณ 2 นาที จากนั้นกลับมาหน้านี้เพื่อเพิ่มคลิป ทักษะ และเส้นทางฟุตบอล</p>
-  <div className="me-two"><a className="me-btn" href="/find-team">เริ่มสร้างโปรไฟล์</a></div><p className="me-hint">ผู้ปกครองลงให้ลูกได้ โดยเลือก "ผู้ปกครองลงให้" ในฟอร์ม</p></section><MyTeams/><AccountLink/></main>;
+  <div className="me-two"><a className="me-btn" href="/find-team">เริ่มสร้างโปรไฟล์</a></div><p className="me-hint">ผู้ปกครองลงให้ลูกได้ โดยเลือก “ฉันเป็นพ่อแม่ ฝากให้ลูก” ในฟอร์ม</p></section><MyTeams/><AccountLink/></main>;
 
  // Owner 20 Dec 2026: no extra limits for under-18s (MINOR_PRIVACY off); a child's profile edits like an adult's.
  const minor=core.minor&&MINOR_PRIVACY;
