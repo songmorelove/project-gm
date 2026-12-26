@@ -252,7 +252,7 @@ export function FindTeamRoute(){
       <input id={`sk-c-${k}`} value={input.contacts[k].value} onChange={e=>set('contacts',{...input.contacts,[k]:{...input.contacts[k],value:e.target.value}})} maxLength={120} placeholder={k==='agent'?t('Agent name and phone'):k==='phone'?'08x-xxx-xxxx':''}/>
       <label className="sk-switch"><input type="checkbox" checked={input.contacts[k].show} onChange={e=>set('contacts',{...input.contacts,[k]:{...input.contacts[k],show:e.target.checked}})}/><span>{t('Teams can see')}</span></label></div>)}</div></details>
     </section>}
-    <label id="sk-consent" className={'sk-check sk-consent'+(bad.includes('consent')?' is-bad':'')}><input type="checkbox" checked={input.consent} onChange={e=>set('consent',e.target.checked)}/><span>{parent&&minor?t('I am the parent or guardian of this child and agree that Project GM shows this profile on "Players seeking a team", as in the'):t('I agree that Project GM shows this profile on "Players seeking a team", as in the')} <a href="/privacy">{t('privacy policy')}</a>{t('. I can delete it at any time.')}</span></label>
+    <label id="sk-consent" className={'sk-check sk-consent'+(bad.includes('consent')?' is-bad':'')}><input type="checkbox" checked={input.consent} onChange={e=>set('consent',e.target.checked)}/><span>{parent&&minor?t('I am the parent or guardian of this child and agree that Project GM shows this profile on "Players seeking a team", as in the'):t('I agree that Project GM shows this profile on "Players seeking a team", as in the')} <a href="/privacy" target="_blank" rel="noopener">{t('privacy policy')}</a>{t('. I can delete it at any time.')}</span></label>
     <details className="sk-more" open={!!mine}><summary><b>{t('Add more so teams notice (optional)')}</b><small>{t('Height, stronger foot, level wanted, regions, video clips')}</small></summary>{optional}</details>
    </div>
    <aside className="sk-form-side"><p className="sk-label">{t('Preview')}</p><ProfileCard p={{...preview,name:minor&&MINOR_PRIVACY?shortName(preview.name):preview.name}} row={null} preview/>
@@ -343,7 +343,7 @@ function ProfileCard({p,row,preview=false}:{p:SeekPublic;row:SearchRow|null;prev
  const {t,teamName,locale}=useI18n();
  const today=bangkokToday();
  const now=!p.availableFrom||p.availableFrom<=today;
- const status=p.status==='found'?t('Found a club'):p.contract==='free'?(now?t('Out of contract · free now'):t('Out of contract')):p.contract==='until'?t('Contract until {d}',{d:p.contractUntil?fmtDay(p.contractUntil,locale):'—'}):t('Wants a move');
+ const status=p.status==='found'?t('Found a club'):p.contract==='free'&&!p.official?(now?t('Looking for a team · free now'):t('Looking for a team')):p.contract==='free'?(now?t('Out of contract · free now'):t('Out of contract')):p.contract==='until'?t('Contract until {d}',{d:p.contractUntil?fmtDay(p.contractUntil,locale):'—'}):t('Wants a move');
  return <article className={'sk-pcard'+(preview?' is-preview':'')}>
   <div className="sk-pcard-top"><span className={'sk-avatar'+(p.minor?' is-minor':'')} aria-hidden>{p.minor?<UserRound size={22}/>:p.shirt??p.position}</span>
    <div><h3>{p.name||t('Your name')}</h3><p>{[p.age!==null?t('{n} yrs',{n:p.age}):null,p.positionDetail||t(POS_LABEL[p.position]),p.province||null,p.official?`${teamName(p.official.club)} (${p.official.league})`:p.nationality||null].filter(Boolean).join(' · ')}</p></div></div>
@@ -389,7 +389,7 @@ function ProfileView({id}:{id:string}){
   {mineId===p.id?<div className="sk-ownerbar" role="status"><b>{saved?t('Your profile is live.'):t('This is your profile.')}</b><a href="/find-team">{t('Edit')}</a><button type="button" onClick={share}><Copy size={14} aria-hidden/>{copied?t('Link copied'):t('Share my profile')}</button></div>:null}
   <header className="sk-hero"><span className={'sk-avatar is-big'+(p.minor?' is-minor':'')} aria-hidden>{p.minor?<UserRound size={30}/>:p.shirt??p.position}</span>
    <div><h1>{p.name}</h1><p>{[p.age!==null?t('{n} yrs',{n:p.age}):null,t(POS_LABEL[p.position]),p.official?teamName(p.official.club):null].filter(Boolean).join(' · ')}</p>
-    <p className="sk-hero-tags"><span className={'sk-tag '+(p.status==='found'?'is-grey':p.contract==='until'?'is-amber':'is-green')}><i aria-hidden/>{p.status==='found'?t('Found a club'):p.contract==='until'?t('Contract until {d}',{d:p.contractUntil?fmtDay(p.contractUntil,locale):'—'}):`${t(CONTRACT_LABEL[p.contract])} · ${avail}`}</span></p></div>
+    <p className="sk-hero-tags"><span className={'sk-tag '+(p.status==='found'?'is-grey':p.contract==='until'?'is-amber':'is-green')}><i aria-hidden/>{p.status==='found'?t('Found a club'):p.contract==='until'?t('Contract until {d}',{d:p.contractUntil?fmtDay(p.contractUntil,locale):'—'}):`${p.contract==='free'&&!p.official?t('Looking for a team'):t(CONTRACT_LABEL[p.contract])} · ${avail}`}</span></p></div>
    <button type="button" className="sk-iconbtn" onClick={share} aria-label={t('Share this profile')}><Copy size={18} aria-hidden/></button></header>
   <div className="sk-profile-cols">
    <div className="sk-profile-main">
