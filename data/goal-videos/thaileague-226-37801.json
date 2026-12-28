@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37801,
+  "date": "2026-12-26",
+  "home": "Muangthong United",
+  "away": "CHANTHABURI FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ เมืองทอง ยูไนเต็ด พบ จันทบุรี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 26-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=R24bt1_TvBk",
+    "youtubeId": "R24bt1_TvBk",
+    "viewedAt": "2026-12-28T21:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g44",
+      "minute": "44",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Deep chipped ball, defender hesitates, keeper parries, tap-in",
+      "patternTh": "ตักบอลลึกเข้ามา กองหลังลังเล ผู้รักษาประตูปัด แปเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 157,
+        "goal": 167,
+        "replay": 178
+      },
+      "how": "#36 Pichaya moves it out to #23 Siradanai on the right and back, Pichaya chips a deep ball in, #44 Amirhossein Nemati leaves it, #1 Anusit has to parry it and it falls straight to #9 Rivaldo, who taps it in: his second goal in two games.",
+      "howTh": "#36 พิชญะ ให้ #23 สิรดนัย ออกขวาแล้วกลับมาที่พิชญะ ตักบอลลึกเข้ามา #44 อามีร์ฮอสเซน เนมาติ ปล่อยบอล #1 อนุศิษฏ์ ต้องปัดไว้ก่อน บอลไปตกตรงหน้า #9 ริวัลโด แปง่ายๆ เข้าไป ประตูที่ 2 ใน 2 เกมของเขา"
+    },
+    {
+      "id": "g74",
+      "minute": "74",
+      "team": "away",
+      "scorer": 81,
+      "score": "1-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, control with back to goal, turn and shoot",
+      "patternTh": "เปิดเข้ามา ตัวพิงรับบอล พลิกยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 236,
+        "goal": 240,
+        "replay": 249
+      },
+      "how": "With Chanthaburi pressing, substitute #7 Nopphakao crosses and #81 Amadou Ouattara, with his back to goal, controls it, turns and shoots for the equaliser.",
+      "howTh": "จันทบุรีกดดันต่อเนื่อง ตัวสำรอง #7 นพเก้า เปิดเข้ามา #81 อามาดู อูอัตตารา ตัวพิงรับบอลแล้วพลิกตัวยิงตีเสมอ"
+    }
+  ]
+}

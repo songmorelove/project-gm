@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37512,
+  "date": "2026-12-26",
+  "home": "Singha Chiangrai United",
+  "away": "Rayong FC",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ สิงห์ เชียงราย ยูไนเต็ด พบ ระยอง เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 26-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=L58e54XXJbk",
+    "youtubeId": "L58e54XXJbk",
+    "viewedAt": "2026-12-28T20:15+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g62",
+      "minute": "62",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Cross headed out, shot parried, rebound finished",
+      "patternTh": "เปิดเข้ากรอบ โหม่งสกัดออกมา ยิงติดเซฟ ซ้ำเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 161,
+        "goal": 170,
+        "replay": 181
+      },
+      "how": "#33 Ricardo Gomes floats a cross into the box, #37 Mayron heads it out, #8 Wanderson hits it with his right foot, the ball bounces and #30 Wichaya can only parry it, and #11 Robson follows up to score with no offside flag.",
+      "howTh": "#33 ริคาร์โด โกเมซ เปิดย้อยเข้ากรอบ #37 ไมรอน โหม่งสกัดออกมา #8 วันเดอร์สัน ยิงด้วยขวา บอลตกพื้นแล้ว #30 วิชญะ ทำได้แค่ปัดออกมา #11 ร็อบสัน ซ้ำเข้าไป ไม่มีธงล้ำหน้า"
+    }
+  ]
+}

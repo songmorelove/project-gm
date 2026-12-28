@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37508,
+  "date": "2026-12-27",
+  "home": "BG Pathum United",
+  "away": "LAMPHUN WARRIORS",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ บีจี ปทุม ยูไนเต็ด พบ ลำพูน วอริเออร์ | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 27-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Scd_XPujrwU",
+    "youtubeId": "Scd_XPujrwU",
+    "viewedAt": "2026-12-28T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g7",
+      "minute": "7",
+      "team": "away",
+      "scorer": 14,
+      "score": "0-1",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "outside",
+      "pattern": "Clearance headed back, lay-off, deflected shot from outside the box",
+      "patternTh": "บอลเคลียร์โดนโหม่งกลับ พักบอลแล้วจ่าย ยิงนอกกรอบเปลี่ยนทาง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 60,
+        "goal": 74,
+        "replay": 95
+      },
+      "how": "#11 Luis Machado gets past #18 Chanathip and his low cross is cut out by #5 Kritsada; BG's clearance is headed back, #9 Anderson Chaves controls it and lays it off, and #14 Mohammed Osman shoots from outside the box; the ball takes a deflection off a BG player and #28 Saranon has no chance.",
+      "howTh": "#11 ลุยส์ มาชาโด ผ่าน #18 ชนาธิป แล้วเปิดเรียด #5 กฤษดา ดักได้ บีจีเคลียร์แต่โดนโหม่งกลับเข้ามา #9 แอนเดอร์สัน ชาเวส พักบอลลงแล้วจ่ายให้ #14 โมฮัมเหม็ด ออสมาน ยิงนอกกรอบ บอลโดนผู้เล่นบีจีเปลี่ยนทาง #28 ศรานนท์ หมดสิทธิ์เซฟ"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "away",
+      "scorer": 32,
+      "score": "0-2",
+      "assist": 6,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Carry through the middle, pass, shift both ways and finish",
+      "patternTh": "ลากบอลตรงกลาง ไหลให้ หลบซ้ายหลบขวาแล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 247,
+        "goal": 257,
+        "replay": 265
+      },
+      "how": "Two substitutes combine: #6 Christian Ilic carries it through the middle and slips it in to #32 Boworn, who shifts left and right past two or three BG players and coolly shoots in.",
+      "howTh": "ตัวสำรองสองคนประสานกัน #6 คริสเตียน อิลิช ลากบอลมาตรงกลางแล้วไหลเข้ามาให้ #32 บวร หลบซ้ายหลบขวาผ่านผู้เล่นบีจีสองสามคนแล้วยิงเข้าไปอย่างเลือดเย็น"
+    }
+  ]
+}

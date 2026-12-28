@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37797,
+  "date": "2026-12-27",
+  "home": "SONGKHLA FC",
+  "away": "Kasetsart FC",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ สงขลา เอฟซี พบ เกษตรศาสตร์ เอฟซี | วายดี ซีล ไฟว์ ลีกสอง 26/27 | 27-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=vkfv890D9eA",
+    "youtubeId": "vkfv890D9eA",
+    "viewedAt": "2026-12-28T21:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g28",
+      "minute": "28",
+      "team": "home",
+      "scorer": 39,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary does not say who made the pass before the goal, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้บอกว่าใครจ่ายบอลก่อนประตู จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Defender's half-cross, half-shot bounces in at the far post",
+      "patternTh": "กองหลังขึ้นมากึ่งยิงกึ่งเปิด บอลตกพื้นเสียบเสาสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 72,
+        "goal": 82,
+        "replay": 91
+      },
+      "how": "Centre-back #39 Waradorn steps up and whips the ball in with his left foot; it is half a cross and half a shot, #16 Siwakorn leaves it, #1 Thirawooth hesitates and the ball bounces and goes in at the far post. The commentary does not say who gave him the ball.",
+      "howTh": "กองหลัง #39 วราดร ขึ้นมาเปิดยัดด้วยซ้าย กึ่งยิงกึ่งเปิด #16 ศิวกร ปล่อยบอล #1 ถิรวุฑ ชะงัก บอลตกพื้นแล้วพุ่งเสียบเสาสองพอดี ผู้บรรยายไม่ได้บอกว่าใครส่งบอลให้เขา"
+    },
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "home",
+      "scorer": 6,
+      "score": "2-0",
+      "assist": 24,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": "right",
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Long ball, touch past the defender, ball across, tap-in",
+      "patternTh": "บอลยาว แตะหลบได้เปรียบ ไหลมาจ่อๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 149,
+        "goal": 159,
+        "replay": 167
+      },
+      "how": "Songkhla win the ball back and it is played long down the right to #24 Niras, who takes a touch past his defender into the box and slides it across for #6 Nobparut to tap in.",
+      "howTh": "สงขลาแย่งบอลคืนได้แล้ววางยาวมาทางขวาให้ #24 นิราศ แตะหลบได้เปรียบเข้ากรอบเขตโทษแล้วไหลมาจ่อๆ ให้ #6 นพรุจ ยิงเข้าไป"
+    },
+    {
+      "id": "g48",
+      "minute": "48",
+      "team": "home",
+      "scorer": 4,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The ball was flicked on or deflected before the goal; the last touch can't be identified.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "assistStatus": "unknown",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Cross flicked on, header off the post, rebound in",
+      "patternTh": "เปิดเสาแรก โหม่งเช็ดมาเสาสอง โหม่งชนเสาแล้วซ้ำเข้า",
+      "bodyPart": null,
+      "clip": {
+        "from": 205,
+        "goal": 217,
+        "replay": 231
+      },
+      "how": "#18 Tachanon crosses to the near post, the ball is flicked on to the far post, a close-range header hits the post and #4 Sitthichai follows up to score, onside.",
+      "howTh": "#18 ธัชนนท์ เปิดเข้าเสาแรก โหม่งเช็ดไปเสาสอง โหม่งจ่อๆ ชนเสา #4 สิทธิชัย ซ้ำอีกทีเข้าประตู ไม่ล้ำหน้า"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37804,
+  "date": "2026-12-25",
+  "home": "Chainat Hornbill",
+  "away": "Police Tero FC",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ ชัยนาท ฮอร์นบิล พบ โปลิศ เทโร เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 25-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=bKUs5nNe1JM",
+    "youtubeId": "bKUs5nNe1JM",
+    "viewedAt": "2026-12-28T20:45+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g90+2",
+      "minute": "90+2",
+      "team": "home",
+      "scorer": 19,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Curling cross, free header into the net",
+      "patternTh": "เปิดโค้งเข้ามา โขกคนเดียวตุงตาข่าย",
+      "bodyPart": "head",
+      "clip": {
+        "from": 154,
+        "goal": 162,
+        "replay": 174
+      },
+      "how": "In stoppage time a curling cross comes in, #3 Jeferson does not step across to mark and #19 Mubarak, completely free, heads it into the net. The commentary does not name the crosser.",
+      "howTh": "ช่วงทดเวลา บอลเปิดโค้งเข้ามา #3 เจฟเฟอร์สัน ไม่ได้ขยับเข้ามาประกบ #19 มูบารัค โขกคนเดียวตุงตาข่าย ผู้บรรยายไม่ได้บอกว่าใครเปิด"
+    },
+    {
+      "id": "g90+5",
+      "minute": "90+5",
+      "team": "home",
+      "scorer": 82,
+      "score": "2-0",
+      "assist": 66,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Ball won, break, cut-back, firm finish",
+      "patternTh": "ฉกบอลได้ สวนกลับ หักกลับ แปเน้นๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 185,
+        "goal": 207,
+        "replay": 226
+      },
+      "how": "Police Tero lose the ball pushing for an equaliser and Chainat break: #66 Phanupong drives at the defence, cuts back and #82 Chaiwat side-foots it in. Both came on as substitutes.",
+      "howTh": "โปลิศ เทโร เทขึ้นไปแล้วโดนฉกบอล ชัยนาทสวนกลับ #66 ภานุพงศ์ จี้เข้าไปแล้วหักกลับ ไหลมาให้ #82 ชัยวัฒน์ แปเน้นๆ เข้าไป ทั้งคู่เป็นตัวสำรองที่ลงมาเปลี่ยนเกม"
+    }
+  ]
+}

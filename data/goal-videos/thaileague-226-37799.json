@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37799,
+  "date": "2026-12-27",
+  "home": "Khon Kaen United",
+  "away": "UTTARADIT FC",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ ขอนแก่น ยูไนเต็ด พบ อุตรดิตถ์ เอฟซี | วายดี ซีล ไฟว์ ลีกสอง 26/27 | 27-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=mD8gHei-NUY",
+    "youtubeId": "mD8gHei-NUY",
+    "viewedAt": "2026-12-28T21:15+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g64",
+      "minute": "64",
+      "team": "home",
+      "scorer": 91,
+      "score": "1-0",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "build-up",
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball through the gap, screened, chipped cross, header",
+      "patternTh": "ทะลุช่อง บังบอล เปิดย้อย โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 176,
+        "goal": 186,
+        "replay": 195
+      },
+      "how": "#5 Wasusiwakit gets in down the right and plays it inside to #92 Chitsanuphong, who screens it at the edge of the box and lays it out; #17 Weerawat finds the angle to chip a cross in and #91 Settawut, tussling with #6 Worrapat, heads it in.",
+      "howTh": "#5 วสุศิวกิจ ทะลุช่องมาทางขวาแล้วแตะเข้ามาข้างในให้ #92 ชิษณุพงษ์ บังบอลหน้ากรอบก่อนไหลออก #17 วีรวัฒน์ หามุมเปิดย้อยเข้ามา #91 เสฏฐวุฒิ เบียดกับ #6 วรพัฒน์ แล้วโหม่งเข้าไป"
+    },
+    {
+      "id": "g68",
+      "minute": "68",
+      "team": "home",
+      "scorer": 7,
+      "score": "2-0",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross from the corner flag, header back to the near post",
+      "patternTh": "เปิดย้อนจากมุมธง โหม่งย้อนเสาแรก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 211,
+        "goal": 221,
+        "replay": 242
+      },
+      "how": "#21 Pongsapark plays it down the right, #17 Weerawat chases it to the corner flag and crosses back, and #7 Veeraphong heads it back across to the near post, into the side of the net, with the man on the line unable to stop it. His sixth goal of the season.",
+      "howTh": "#21 พงศภัค เปิดลงไปทางขวา #17 วีรวัฒน์ วิ่งไปทันที่มุมธงแล้วเปิดย้อนกลับ #7 วีรพงศ์ โหม่งย้อนกลับมาเสาแรกเข้าบริเวณหน้าต่างของตาข่าย ตัวบนเส้นช่วยไม่ทัน ประตูที่ 6 ของฤดูกาลของเขา"
+    },
+    {
+      "id": "g83",
+      "minute": "83",
+      "team": "home",
+      "scorer": 22,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The ball reached the scorer off a team-mate's mis-hit shot, not a pass, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ยิงจากลูกยิงที่ไม่เต็มเท้าของเพื่อนร่วมทีม ไม่ใช่การจ่าย จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Corner, header blocked, shot deflects in",
+      "patternTh": "เตะมุม โหม่งดัก ยิงแฉลบเข้า",
+      "bodyPart": null,
+      "clip": {
+        "from": 248,
+        "goal": 257,
+        "replay": 266
+      },
+      "how": "From a corner to the near post the ball is headed out, #92 Chitsanuphong hits it and it deflects in off #22 Jiradet. The commentary first calls it an own goal and then names #5 Nattawat of Uttaradit; the official report gives the goal to Jiradet, so it is recorded that way and there is no assist.",
+      "howTh": "เตะมุมเปิดเข้าเสาแรกโดนโหม่งดักออกมา #92 ชิษณุพงษ์ ยิงอัด บอลแฉลบ #22 จิระเดช เข้าไป ผู้บรรยายเรียกว่าเข้าประตูตัวเองแล้วแก้เป็น #5 ณัฐวัฒน์ ของอุตรดิตถ์ แต่รายงานทางการให้ประตูเป็นของจิระเดช จึงบันทึกตามนั้นและไม่มีแอสซิสต์"
+    }
+  ]
+}

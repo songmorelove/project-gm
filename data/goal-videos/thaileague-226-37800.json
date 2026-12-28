@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37800,
+  "date": "2026-12-26",
+  "home": "MUANG LOEI UNITED",
+  "away": "MAHASARAKHAM CC FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ เมืองเลย ยูไนเต็ด พบ มหาสารคาม ซีซี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 26-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=kOVo4HSZLIU",
+    "youtubeId": "kOVo4HSZLIU",
+    "viewedAt": "2026-12-28T21:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g68",
+      "minute": "68",
+      "team": "home",
+      "scorer": 48,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": "left",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Quick free kick out wide, drive into the box, shot",
+      "patternTh": "เล่นฟรีคิกเร็ว ออกซ้ายสุด จี้เข้ากรอบ ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 165,
+        "goal": 184,
+        "replay": 193
+      },
+      "how": "#28 Ruan is pulled back and Muang Loei take the free kick quickly out to the far left before the visitors are set; substitute #48 Ratthaphum drives at goal, finds his gap and shoots in. The commentary does not name who played the free kick.",
+      "howTh": "#28 รวน โดนดึง เมืองเลยกดบอลเล่นเร็วออกไปซ้ายสุดก่อนแนวรับทีมเยือนตั้งตัว ตัวสำรอง #48 รัฐภูมิ จี้เข้ามาหาช่องแล้วยิงเข้าไป ผู้บรรยายไม่ได้บอกว่าใครเป็นคนเล่นฟรีคิก"
+    },
+    {
+      "id": "g76",
+      "minute": "76",
+      "team": "away",
+      "scorer": 23,
+      "score": "1-1",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Long ball, curling cross, powerful header",
+      "patternTh": "บอลยาว เปิดโค้งเข้ากรอบ โขกแรง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 204,
+        "goal": 212,
+        "replay": 224
+      },
+      "how": "#22 Nathan James plays a long ball to substitute #19 Apiwit, fresh off the bench, who curls a cross into the box and #23 Chitchanok runs in to head it powerfully into the net.",
+      "howTh": "#22 นาธาน เจมส์ วางบอลยาวให้ตัวสำรอง #19 อภิวิชญ์ ที่เพิ่งลงมา เปิดโค้งเข้ากรอบเขตโทษ #23 ชิดชนก วิ่งมาโขกแรงตุงตาข่าย"
+    },
+    {
+      "id": "g90+3",
+      "minute": "90+3",
+      "team": "away",
+      "scorer": 14,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Low cross fumbled by the keeper, dummy, calm finish",
+      "patternTh": "เปิดเรียด ผู้รักษาประตูรับหลุด หลอกหนึ่งจังหวะแล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 231,
+        "goal": 242,
+        "replay": 256
+      },
+      "how": "#19 Apiwit sends a low ball across, #35 Pirot fumbles it and #14 Punnawat, instead of shooting first time, takes one touch to send the keeper the wrong way and coolly shoots in.",
+      "howTh": "#19 อภิวิชญ์ ตบบอลเรียดเข้ามา #35 ไพโรจน์ รับหลุด #14 ปัณณวัชร์ ไม่ยิงจังหวะแรก แต่งหนึ่งจังหวะหลอกจนผู้รักษาประตูเหวอแล้วยิงอย่างเยือกเย็น"
+    }
+  ]
+}

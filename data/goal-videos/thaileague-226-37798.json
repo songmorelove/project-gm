@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37798,
+  "date": "2026-12-27",
+  "home": "Nakhonratchasima Mazda FC",
+  "away": "PT SATUN FC",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ นครราชสีมา มาสด้า เอฟซี พบ พีที สตูล เอฟซี | วายดี ซีล ไฟว์ ลีกสอง 26/27 | 27-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=akYGEkmekvE",
+    "youtubeId": "akYGEkmekvE",
+    "viewedAt": "2026-12-28T21:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g30",
+      "minute": "30",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Direct free kick inside the post",
+      "patternTh": "ฟรีคิกโดยตรงเบียดเสา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 105,
+        "goal": 118,
+        "replay": 124
+      },
+      "how": "On the half-hour #9 Caio curls a direct free kick in at the post; #27 Thanaphat had left too much of the near side and cannot get across in time.",
+      "howTh": "นาทีที่ 30 #9 ไคโอ ซัดฟรีคิกโดยตรงเบียดเสาเข้าไป ได้ทั้งน้ำหนักและทิศทาง #27 ธนภัทร ทิ้งเสาแรกไว้เยอะ พุ่งมาไม่ทัน"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "away",
+      "scorer": 77,
+      "score": "0-2",
+      "assist": 31,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Keeper's long kick, defender misjudges the header, round the keeper, empty net",
+      "patternTh": "ผู้รักษาประตูเปิดยาว กองหลังกะจังหวะโหม่งพลาด แตะหลบผู้รักษาประตู ยิงประตูเปล่า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 194,
+        "goal": 198,
+        "replay": 213
+      },
+      "how": "#31 Kittipong's long kick goes untouched past #6 Watcharapong, who misjudges his header; #77 Akrom pounces, takes it round #27 Thanaphat and rolls it into the empty net, so the keeper gets the assist.",
+      "howTh": "#31 กิตติพงศ์ เปิดยาว #6 วัชรพงศ์ กะจังหวะโหม่งพลาด บอลไม่โดนใคร #77 อัครอม โฉบเข้ามาแตะหลบ #27 ธนภัทร แล้วยิงประตูเปล่า เป็นแอสซิสต์ของผู้รักษาประตูพีที สตูล"
+    }
+  ]
+}

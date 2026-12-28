@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37514,
+  "date": "2026-12-26",
+  "home": "PT Prachuap FC",
+  "away": "AYUTTHAYA UNITED",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ พีที ประจวบ เอฟซี พบ อยุธยา ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 26-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=DvGF7aWJRAU",
+    "youtubeId": "DvGF7aWJRAU",
+    "viewedAt": "2026-12-28T20:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g14",
+      "minute": "14",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Break, cross past the defence, finish at the far post",
+      "patternTh": "หลุดตัวต่อตัว เปิดผ่านแนวรับ ชาร์จเสาสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 55,
+        "goal": 63,
+        "replay": 70
+      },
+      "how": "#7 Lucas Dias gets away with his pace, beats #15 Jesper Nyholm and crosses past #3 Bernardo, and #9 Willen Mota attacks the far post to finish from close range: his 76th Thai League goal.",
+      "howTh": "#7 ลูคัส ดิอาส ใช้ความเร็วหนีไป ผ่าน #15 เจสเปอร์ นีโฮล์ม แล้วเปิดผ่าน #3 เบอร์นาโด มาให้ #9 วิลเลน โมต้า ชาร์จที่เสาสอง จ่อเข้าไป ประตูที่ 76 ในไทยลีกของเขา"
+    },
+    {
+      "id": "g19",
+      "minute": "19",
+      "team": "home",
+      "scorer": 17,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty into the corner off the post",
+      "patternTh": "จุดโทษชนเสาในเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 92,
+        "goal": 115,
+        "replay": 121
+      },
+      "how": "From #23 Kannarin's fine pass through the gap a Prachuap attacker is brought down and the penalty is given; #17 Edgar Mendez sends it in off the inside of the post although #1 Warut goes the right way.",
+      "howTh": "จากบอลแทงช่องสวยๆ ของ #23 กานต์นรินทร์ ผู้เล่นประจวบโดนทำฟาวล์ ได้จุดโทษ #17 เอ็ดการ์ เมนเดส ยิงชนเสาในเข้าไป #1 วรุฒ ไปถูกทางแต่ไม่ถึง"
+    },
+    {
+      "id": "g43",
+      "minute": "43",
+      "team": "home",
+      "scorer": 21,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The commentary names the passer only by a nickname that does not match the line-up, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายเรียกผู้จ่ายด้วยชื่อเล่นที่ไม่ตรงกับรายชื่อในใบส่งตัว จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": null,
+      "pattern": "Control, turn, right-foot rocket",
+      "patternTh": "เอาบอลลง เทิร์นกลับ กดขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 138,
+        "goal": 145,
+        "replay": 149
+      },
+      "how": "A team-mate the commentary calls only 'Villa' plays the ball in; #21 Tailson's first touch with his left looks heavy but he rolls it back, turns away from #6 Ewerton and fires it with his right foot past #1 Warut. The passer is named only by a nickname that does not match the line-up.",
+      "howTh": "เพื่อนที่ผู้บรรยายเรียกว่า 'วิลล่า' ส่งบอลมา #21 ไทสัน เอาบอลลงด้วยซ้ายบอลแรกเหมือนจะไม่ดี แต่ม้วนกลับมาหนี #6 เอเวอร์ตัน แล้วกดด้วยขวา บอลพุ่งเป็นจรวด #1 วรุฒ หมดสิทธิ์ ผู้จ่ายถูกเรียกแค่ชื่อเล่นที่ไม่ตรงกับรายชื่อ"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "home",
+      "scorer": 17,
+      "score": "3-1",
+      "assist": 23,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "six-yard",
+      "pattern": "Ball lost in build-up, quick passes, tap-in",
+      "patternTh": "แย่งบอลได้ตอนบิลด์เกม เคาะต่อ จ่อเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 201,
+        "goal": 208,
+        "replay": 215
+      },
+      "how": "#6 Ewerton loses the ball while building up from the back, #9 Lee Jeonghyeop gives it to #23 Kannarin and he lays it on for #17 Edgar Mendez to finish from close range, his second of the game.",
+      "howTh": "#6 เอเวอร์ตัน เสียบอลตอนบิลด์เกม #9 อี จองฮยอบ ให้ #23 กานต์นรินทร์ แปะต่อให้ #17 เอ็ดการ์ เมนเดส จ่อเข้าไป ประตูที่สองของเขาในเกมนี้"
+    }
+  ]
+}

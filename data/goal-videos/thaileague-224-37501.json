@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37501,
+  "date": "2026-12-24",
+  "home": "PATTANI FC",
+  "away": "Chonburi FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ปัตตานี เอฟซี พบ ชลบุรี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 24-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=UtUZX4CUDZE",
+    "youtubeId": "UtUZX4CUDZE",
+    "viewedAt": "2026-12-28T19:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g13",
+      "minute": "13",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": 18,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "build-up",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Quick passing, ball laid off, close-range finish",
+      "patternTh": "เคาะต่อกัน แปะให้ แปจากระยะใกล้",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 74,
+        "goal": 79,
+        "replay": 96
+      },
+      "how": "Chonburi pass it around: #30 Bruno gives it to #18 Stenio Junior, who lays it off to #9 Dennis Murillo, and he passes it in from close range with #13 Damyanov helpless. His ninth goal of the season.",
+      "howTh": "ชลบุรีเคาะกัน #30 บรูโน่ ให้ #18 สเตนิโอ จูเนียร์ แปะต่อให้ #9 เดนนิส มูริลโล่ แปง่ายๆ จากระยะใกล้ #13 ดามิยานอฟ หมดสิทธิ์ป้องกัน ประตูที่ 9 ของฤดูกาลของเขา"
+    },
+    {
+      "id": "g90+5",
+      "minute": "90+5",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": 64,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cleared ball returned, cross, header to the far post",
+      "patternTh": "บอลเคลียร์ออกมา เปิดกลับ โหม่งเสาไกล",
+      "bodyPart": "head",
+      "clip": {
+        "from": 249,
+        "goal": 252,
+        "replay": 274
+      },
+      "how": "Down to ten men after #24 Chaiyawat's red card, Pattani win a loose clearance; #64 Thirapak has time to cross and #10 Felipe Nunes heads it to the far post just beyond #1 Kevin Mendoza's fingertips in the fifth minute of stoppage time.",
+      "howTh": "ปัตตานีเหลือ 10 คนหลัง #24 ชัยวัฒน์ โดนใบแดง บอลเคลียร์มาเข้าทาง #64 ธีรภักดิ์ มีเวลาเปิด #10 เฟลิเป้ นูเนส โขกเข้าเสาไกล สุดปลายนิ้ว #1 เควิน เมนโดซ่า ในนาทีที่ 90+5"
+    }
+  ]
+}

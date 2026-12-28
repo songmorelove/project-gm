@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37802,
+  "date": "2026-12-26",
+  "home": "KANCHANABURI POWER FC",
+  "away": "Nongbua Pitchaya FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ พลังกาญจน์ เอฟซี พบ หนองบัว พิชญ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 26-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=IM9iCOtpYBw",
+    "youtubeId": "IM9iCOtpYBw",
+    "viewedAt": "2026-12-28T20:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g5",
+      "minute": "5",
+      "team": "home",
+      "scorer": 70,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "throw-in",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "After a throw-in, cross, unmarked looping header back to the near post",
+      "patternTh": "หลังทุ่มบอล เปิดเข้ากลาง โหม่งย้อนเสาแรกแบบไม่มีคนตาม",
+      "bodyPart": "head",
+      "clip": {
+        "from": 45,
+        "goal": 51,
+        "replay": 59
+      },
+      "how": "From a throw-in on the right the ball is worked down the line and crossed into the middle; #70 Robson Duarte arrives behind #4 Matheus Guedes, nobody follows him, and he heads it back towards the near post from point-blank range with #26 Kittipong only able to watch. The commentary does not name the crosser.",
+      "howTh": "จากจังหวะทุ่มบอล บอลเซตริมเส้นแล้วเปิดเข้ากลาง #70 ร็อบสัน ดูอาร์เต้ สอดมาข้างหลัง #4 มาเตอุส เกเดส ไม่มีใครตาม โหม่งย้อนกลับไปเสาแรกในระยะเผาขน #26 กิตติพงษ์ ได้แต่มอง ผู้บรรยายไม่ได้บอกชัดว่าใครเปิด"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Dribble into the box, two saves, third attempt goes in",
+      "patternTh": "เลี้ยงเข้ากรอบ ติดเซฟสองครั้ง ซ้ำเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 146,
+        "goal": 156,
+        "replay": 163
+      },
+      "how": "#77 Peeranan beats a man and cuts into the box, his shot at the near post is saved by #31 Sumethee, the follow-up is saved again with a leg, and #10 Luan Costa keeps going to put in the third attempt.",
+      "howTh": "#77 พีรนันท์ ลุยผ่านไปหนึ่งแล้วแหวกเข้าเขตโทษ ยิงเสาแรกติดเซฟ #31 ศุเมธี ซ้ำอีกทีติดเซฟด้วยขา #10 ลวน คอสต้า ตามมาเก็บเองเข้าไป"
+    },
+    {
+      "id": "g62",
+      "minute": "62",
+      "team": "away",
+      "scorer": 11,
+      "score": "1-2",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Run to the byline, cut-back, first-touch finish",
+      "patternTh": "พาบอลถึงเส้นหลัง เปิดย้อน ยิงจังหวะแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 178,
+        "goal": 185,
+        "replay": 196
+      },
+      "how": "#33 Caio moves out to the right and lays it on to #10 Luan Costa, who carries it to the byline and pulls it back to #11 Thanayut, on the pitch for barely a minute and standing alone, who scores with his first touch.",
+      "howTh": "#33 ไคโอ้ โยกมาทางขวาแล้วให้ #10 ลวน คอสต้า ลากเข้ากรอบถึงเส้นหลังแล้วเปิดย้อนกลับมาให้ #11 ธนายุทธ ที่เพิ่งลงมาและยืนอยู่คนเดียว สัมผัสแรกก็ยิงเข้าไปเลย"
+    }
+  ]
+}
