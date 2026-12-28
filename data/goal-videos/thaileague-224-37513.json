@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37513,
+  "date": "2026-12-26",
+  "home": "Buriram United",
+  "away": "True Bangkok United",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ บุรีรัมย์ ยูไนเต็ด พบ ทรู แบงค็อก ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 26-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=r38GLtJZaDc",
+    "youtubeId": "r38GLtJZaDc",
+    "viewedAt": "2026-12-28T20:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g45+3",
+      "minute": "45+3",
+      "team": "home",
+      "scorer": 33,
+      "score": "1-0",
+      "assist": 55,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "build-up",
+      "flank": "left",
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Down the left, low cut-back, decoy run, finish",
+      "patternTh": "ขึ้นเกมซ้าย ปาดเรียด วิ่งหลอก ยิงเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 115,
+        "goal": 124,
+        "replay": 132
+      },
+      "how": "Against ten men after #35 Kritsada's red card, Buriram go down the left: #2 Sasalak slips #55 Theerathon in, his low cut-back is let through by #19 Kingsley Schindler's decoy run and #33 Thanakrit shoots in just before half-time.",
+      "howTh": "เจอแบงค็อกที่เหลือ 10 คนหลัง #35 กฤษดา โดนใบแดง บุรีรัมย์ขึ้นเกมซ้าย #2 ศศลักษณ์ ไหลให้ #55 ธีราทร ปาดเรียดเข้ามา #19 คิงส์ลีย์ ชินด์เลอร์ วิ่งหลอกตัวประกบ บอลมาถึง #33 ธนกฤต ยิงเข้าไปก่อนหมดครึ่งแรก"
+    },
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 19,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The goal came out of a goalmouth scramble, so there is no assist.",
+      "assistNoteTh": "ประตูมาจากบอลชุลมุนหน้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Ball into the box blocked, pressed, loose ball hit with the left foot",
+      "patternTh": "บอลหน้ากรอบโดนสกัด เข้าไปปั๊ม บอลทะลักมา ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 204,
+        "goal": 212,
+        "replay": 218
+      },
+      "how": "A ball played in front of the box is cleared poorly, #2 Sasalak presses and the ball spills loose to #19 Kingsley Schindler, who wrong-foots #27 James Beresford and shoots with his left foot past #1 Patiwat.",
+      "howTh": "บอลวางหน้ากรอบโดนสกัดไม่ดี #2 ศศลักษณ์ เข้าไปปั๊ม บอลทะลักมาถึง #19 คิงส์ลีย์ ชินด์เลอร์ หลอก #27 เจมส์ เบเรสฟอร์ด แล้วยิงซ้าย #1 ปฏิวัติ หมดสิทธิ์เซฟ"
+    },
+    {
+      "id": "g51",
+      "minute": "51",
+      "team": "home",
+      "scorer": 30,
+      "score": "3-0",
+      "assist": 2,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, left-foot finish",
+      "patternTh": "เปิดเข้ามา ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 239,
+        "goal": 245,
+        "replay": 251
+      },
+      "how": "A minute later #39 Jakkapan comes inside to #55 Theerathon, #2 Sasalak crosses and #30 Stefan Schimmer finishes decisively with his left foot.",
+      "howTh": "ผ่านไปนาทีเดียว #39 จักรพัน เข้ามาตรงกลางให้ #55 ธีราทร #2 ศศลักษณ์ เปิดเข้ามา #30 สเตฟาน ชิมเมอร์ ยิงด้วยซ้ายอย่างเด็ดขาด"
+    }
+  ]
+}

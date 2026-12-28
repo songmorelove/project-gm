@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37515,
+  "date": "2026-12-26",
+  "home": "Port FC",
+  "away": "Uthai Thani FC",
+  "score": "0-1",
+  "video": {
+    "title": "[ไฮไลต์] การท่าเรือ เอฟซี พบ อุทัยธานี เอฟซี | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=l7rwSUBlEV0",
+    "youtubeId": "l7rwSUBlEV0",
+    "viewedAt": "2026-12-28T20:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g77",
+      "minute": "77",
+      "team": "away",
+      "scorer": 35,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary names the passer only by a nickname that does not match the line-up, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายเรียกผู้จ่ายด้วยชื่อเล่นที่ไม่ตรงกับรายชื่อในใบส่งตัว จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Carry into the box, ball laid back, dipping shot",
+      "patternTh": "พาบอลเข้ากรอบ คืนกลับมา ยิงบอลตกพื้นแล้วเสียบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 218,
+        "goal": 228,
+        "replay": 236
+      },
+      "how": "Uthai Thani, down to ten men since #2 Jaime Giraldo was sent off after a VAR check in the first half, break: #10 Ben Davis carries it into the box and plays it back, a team-mate lays it on and #35 Sirod hits a fine shot that dips and goes in. The commentary calls the last passer by a name that matches nobody in the Uthai line-up, so the assist is left open.",
+      "howTh": "อุทัยธานีที่เหลือ 10 คนตั้งแต่ #2 ไกเม่ จิรัลโด โดนใบแดงหลังดู VAR ในครึ่งแรก ได้พื้นที่ #10 เบน เดวิส พาบอลเข้ากรอบแล้วคืนกลับมา เพื่อนแปะต่อให้ #35 สิโรจน์ ยิงสวยมาก บอลตกพื้นแล้วเสียบเข้าไป ผู้บรรยายเรียกชื่อผู้จ่ายคนสุดท้ายไม่ตรงกับใครในรายชื่ออุทัยธานี จึงยังไม่ระบุผู้จ่าย"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37511,
+  "date": "2026-12-27",
+  "home": "Chonburi FC",
+  "away": "Sukhothai FC",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ ชลบุรี เอฟซี พบ สุโขทัย เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 27-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=BUTZe6jG2h4",
+    "youtubeId": "BUTZe6jG2h4",
+    "viewedAt": "2026-12-28T20:25+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-0",
+      "assist": 18,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Cut inside from the left, ball slipped to an unmarked runner",
+      "patternTh": "ล็อกเข้าซ้าย ไหลให้คนที่วิ่งเข้ามาโล่งๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 175,
+        "goal": 185,
+        "replay": 194
+      },
+      "how": "#23 Santipharp passes on to #18 Stenio Junior, who cuts in from the left past his man and slides it inside, where #8 Yotsakon arrives completely unmarked and passes it in: Chonburi's first shot on target and the opening goal.",
+      "howTh": "#23 สันติภาพ แปต่อให้ #18 สเตนิโอ จูเนียร์ ล็อกเข้าซ้ายหลบตัวประกบแล้วไหลเข้ามาข้างใน #8 ยศกร วิ่งมาโล่งๆ แปเข้าไป ยิงเข้ากรอบครั้งแรกของชลบุรีก็เป็นประตูเลย"
+    },
+    {
+      "id": "g90+6",
+      "minute": "90+6",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Counter, ball played to a free man, calm finish to the far post",
+      "patternTh": "สวนกลับ ส่งให้คนที่ว่าง ยิงนิ่มๆ เสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 266,
+        "goal": 274,
+        "replay": 284
+      },
+      "how": "With Sukhothai pushing forward in stoppage time, #8 Yotsakon plays the ball out to #10 Guilherme, alone and onside, who carries it at #99 Kittipun and calmly rolls it in at the far post.",
+      "howTh": "ช่วงทดเวลาที่สุโขทัยเทขึ้นมา #8 ยศกร ออกบอลให้ #10 กิลแยร์เม ที่อยู่คนเดียวโล่งๆ ไม่ล้ำหน้า พาบอลดวลกับ #99 กิตติพันธ์ แล้วยิงนิ่มๆ เข้าเสาไกล"
+    }
+  ]
+}
