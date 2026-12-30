@@ -36,12 +36,12 @@
   "goal_for": 8
  },
  {
-  "person_id": 94816,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-094456-90169525-0cf3-4e04-8c05-d81a5f7b28a0.png",
-  "first_name": "JEFESSON VIEIRA",
-  "last_name": "EUFRAZIO",
-  "first_name_en": "JEFESSON VIEIRA",
-  "last_name_en": "EUFRAZIO",
+  "person_id": 87882,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-101414-ce3e9461-8f0b-40d2-a0ed-9d3b76a8b03c.png",
+  "first_name": "JORGE EDUARDO",
+  "last_name": "SILVA COSTA",
+  "first_name_en": "JORGE EDUARDO",
+  "last_name_en": "SILVA COSTA",
   "goal_for": 7
  },
  {
@@ -51,6 +51,15 @@
   "last_name": "SCHIMMER",
   "first_name_en": "STEFAN",
   "last_name_en": "SCHIMMER",
+  "goal_for": 7
+ },
+ {
+  "person_id": 94816,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-094456-90169525-0cf3-4e04-8c05-d81a5f7b28a0.png",
+  "first_name": "JEFESSON VIEIRA",
+  "last_name": "EUFRAZIO",
+  "first_name_en": "JEFESSON VIEIRA",
+  "last_name_en": "EUFRAZIO",
   "goal_for": 7
  },
  {
@@ -78,15 +87,6 @@
   "last_name": "OSMAN",
   "first_name_en": "MOHAMMED",
   "last_name_en": "OSMAN",
-  "goal_for": 7
- },
- {
-  "person_id": 64037,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250902-114227-3dd965af-664c-4cf9-bdee-a835c4c1e9eb.png",
-  "first_name": "พงศกร ",
-  "last_name": "สังขโสภา",
-  "first_name_en": "PHONGSAKON",
-  "last_name_en": "SANGKASOPHA",
   "goal_for": 7
  }
 ]
