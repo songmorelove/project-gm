@@ -9,39 +9,21 @@
   "goal_for": 4
  },
  {
-  "person_id": 94699,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260825-165443-1723cac0-4e91-4365-812a-b5e90fc65f8f.png",
-  "first_name": "ALEXANDRU",
-  "last_name": "TUDORIE",
-  "first_name_en": "ALEXANDRU",
-  "last_name_en": "TUDORIE",
-  "goal_for": 3
- },
- {
-  "person_id": 94893,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-230255-2984b6d2-8597-418a-8416-b3a413f523a1.png",
-  "first_name": "ALISSON",
-  "last_name": "VALDELI SPIER DA SILVA",
-  "first_name_en": "ALISSON",
-  "last_name_en": "VALDELI SPIER DA SILVA",
-  "goal_for": 3
- },
- {
-  "person_id": 37296,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260902-160740-021fcc96-eaa9-4d44-a616-68af2a13bb84.png",
-  "first_name": "CARLOS EDUARDO",
-  "last_name": "DOS SANTOS LIMA",
-  "first_name_en": "CARLOS EDUARDO",
-  "last_name_en": "DOS SANTOS LIMA",
-  "goal_for": 3
- },
- {
   "person_id": 53815,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-202515-a9539a16-fbab-46dc-b4eb-40bb426073d1.png",
   "first_name": "ฐิติภัส",
   "last_name": "เอกอรัญพงศ์",
   "first_name_en": "THITIPAT",
   "last_name_en": "EKARUNPONG",
+  "goal_for": 3
+ },
+ {
+  "person_id": 94699,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260825-165443-1723cac0-4e91-4365-812a-b5e90fc65f8f.png",
+  "first_name": "ALEXANDRU",
+  "last_name": "TUDORIE",
+  "first_name_en": "ALEXANDRU",
+  "last_name_en": "TUDORIE",
   "goal_for": 3
  },
  {
@@ -63,13 +45,22 @@
   "goal_for": 3
  },
  {
-  "person_id": 94912,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260901-111323-a9ce06a9-020e-4c0c-9111-332cb800db08.png",
-  "first_name": "CAUA",
-  "last_name": "COSTA MACEDO VIEIRA DA SILVA",
-  "first_name_en": "CAUA",
-  "last_name_en": "COSTA MACEDO VIEIRA DA SILVA",
-  "goal_for": 2
+  "person_id": 94893,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-230255-2984b6d2-8597-418a-8416-b3a413f523a1.png",
+  "first_name": "ALISSON",
+  "last_name": "VALDELI SPIER DA SILVA",
+  "first_name_en": "ALISSON",
+  "last_name_en": "VALDELI SPIER DA SILVA",
+  "goal_for": 3
+ },
+ {
+  "person_id": 37296,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260902-160740-021fcc96-eaa9-4d44-a616-68af2a13bb84.png",
+  "first_name": "CARLOS EDUARDO",
+  "last_name": "DOS SANTOS LIMA",
+  "first_name_en": "CARLOS EDUARDO",
+  "last_name_en": "DOS SANTOS LIMA",
+  "goal_for": 3
  },
  {
   "person_id": 6128,
@@ -81,12 +72,21 @@
   "goal_for": 2
  },
  {
-  "person_id": 39073,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-201710-516cb57e-195c-4f3d-af63-0f2cda63d9a4",
-  "first_name": "ทาวิน",
-  "last_name": "อาจจินดา",
-  "first_name_en": "THAWIN",
-  "last_name_en": "ARTJINDA",
+  "person_id": 8510,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-193705-b6e4e580-2138-4caf-98b6-45829ae9364e.png",
+  "first_name": "ชิดชนก",
+  "last_name": "ไชยแสนสุรินธร",
+  "first_name_en": "CHITCHANOK",
+  "last_name_en": "XAYSENSOURINTHONE",
+  "goal_for": 2
+ },
+ {
+  "person_id": 94912,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260901-111323-a9ce06a9-020e-4c0c-9111-332cb800db08.png",
+  "first_name": "CAUA",
+  "last_name": "COSTA MACEDO VIEIRA DA SILVA",
+  "first_name_en": "CAUA",
+  "last_name_en": "COSTA MACEDO VIEIRA DA SILVA",
   "goal_for": 2
  }
 ]

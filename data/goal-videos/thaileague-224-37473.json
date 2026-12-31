@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37473,
+  "date": "2026-12-30",
+  "home": "Buriram United",
+  "away": "BG Pathum United",
+  "score": "0-2",
+  "video": {
+    "title": "[ไฮไลต์] บุรีรัมย์ ยูไนเต็ด พบ บีจี ปทุม ยูไนเต็ด | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=zjXWTA5YLVs",
+    "youtubeId": "zjXWTA5YLVs",
+    "viewedAt": "2026-12-31T19:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "away",
+      "scorer": 11,
+      "score": "0-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Counter, ball poked through, run in on goal, finish past the keeper",
+      "patternTh": "สวนกลับ จิ้มบอลต่อ หลุดเข้าไป ยิงหนีผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 204,
+        "goal": 222,
+        "replay": 236
+      },
+      "how": "BG break, #7 Raniel pokes the ball on and #11 Patrik Gustavsson gets away, takes it into range and shoots past #13 Neil Etheridge.",
+      "howTh": "บีจีสวนกลับ #7 รานิว จิ้มต่อมา #11 พาตริก กุสตาฟส์สัน หลุดเข้าไป แต่งจนเข้าระยะแล้วยิงหนี #13 นีล เอเธอริดจ์ เข้าไป"
+    },
+    {
+      "id": "g90+5",
+      "minute": "90+5",
+      "team": "away",
+      "scorer": 11,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The scorer won the ball or ran with it himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลหรือเลี้ยงมาเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Advantage played, long run, beats the last defender, shot through the keeper's legs",
+      "patternTh": "ได้เปรียบ เลี้ยงขึ้นมาเอง ผ่านแบ็ค ยิงลอดขาผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 248,
+        "goal": 259,
+        "replay": 276
+      },
+      "how": "On another BG break a foul is waved on for advantage; #11 Patrik Gustavsson carries the ball up on his own, gets past #39 Jakkapan into the box and shoots through #13 Neil Etheridge's legs for his second.",
+      "howTh": "บีจีสวนกลับอีกครั้ง โดนทำฟาวล์แต่ผู้ตัดสินให้ได้เปรียบ #11 พาตริก กุสตาฟส์สัน พาบอลขึ้นมาเอง ผ่าน #39 จักรพัน เข้ากรอบแล้วยิงลอดขา #13 นีล เอเธอริดจ์ เป็นประตูที่สองของเขา"
+    }
+  ]
+}
