@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37631,
+  "date": "2026-12-30",
+  "home": "Singha Chiangrai United",
+  "away": "Port FC",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ สิงห์ เชียงราย ยูไนเต็ด พบ การท่าเรือ เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27|30-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=lutoTM_0FAs",
+    "youtubeId": "lutoTM_0FAs",
+    "viewedAt": "2026-12-31T19:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Cross half-cleared, ball laid back, shot through the legs",
+      "patternTh": "เปิดเข้ามาเคลียร์ไม่ขาด แปบอลกลับ ยิงลอดขา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 194,
+        "goal": 210,
+        "replay": 233
+      },
+      "how": "Chiangrai keep the ball alive around the Port box after #33 Ricardo Gomes's cross is only half-cleared; #8 Wanderson lays it back to #10 Jorge Eduardo, who shoots through a defender's legs and sends #93 Falkesgaard the wrong way.",
+      "howTh": "ลูกเปิดของ #33 ริคาร์โด โกเมซ แนวรับการท่าเรือเคลียร์ไม่ขาด บอลไหลต่อมาจน #8 วันเดอร์สัน แปบอลกลับให้ #10 ฮอร์เก้ เอดูอาร์โด ยิงลอดขาเข้าไป #93 ฟัลเกสการ์ด ล้มผิดทาง"
+    }
+  ]
+}
