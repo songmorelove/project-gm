@@ -22,7 +22,7 @@ highlight job, AGENTS.md and other notes point to it.)
 ## Status log
 
 - 2 Jan 2027 (owner: "เว็บเรามีเหมือนประวิตืทีมที่เคยสังกัดยังครับผม", chose "ปรับทั้ง 3 จุด", then "ต้องคล้ายๆ linkin ครับ") — **A player's teams
-  look and work like LinkedIn's Experience section; on dev, waiting for "ขึ้น live".** The list (team, position played, level, dates with the years
+  look and work like LinkedIn's Experience section; LIVE 2 Jan 2027 (owner chose "ขึ้น live" on the card).** The list (team, position played, level, dates with the years
   counted, details) is now newest first on `/p`, `/me` and the หาทีม page, and the level, which was asked for but never shown, shows. The sign-up form
   takes the teams one by one, into the same list `/me` edits (`gm:net:<space>:extras`), in place of one free-text box; text typed in that box
   before stays and can be moved by its owner. `/me` has a + beside the pencil. Files: `app/network-career.tsx` (shared list and form),
