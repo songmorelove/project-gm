@@ -44,7 +44,8 @@ export const SPORTS: Record<SportId, SportConfig> = {
 
 export type ClipProvider = "youtube" | "tiktok" | "facebook" | "official";
 export type Clip = { provider: ClipProvider; url: string; title: string; note?: string; times?: string; pinned?: boolean };
-export type CareerEntry = { team: string; level?: string; started?: string; ended?: string; note?: string; source: "self" | "official" };
+/** `position`: an id from the sport's list; years are ค.ศ.; no `ended` with a `started` means still there. */
+export type CareerEntry = { team: string; position?: string; level?: string; started?: string; ended?: string; note?: string; source: "self" | "official" };
 export type Endorsement = { by: string; role: string; verified: boolean; quote: string };
 export type SeasonStats = { season: string; apps: number | null; starts: number | null; goals: number | null; minutes: number | null; assists?: number | null; yellow?: number | null; red?: number | null };
 
@@ -103,6 +104,19 @@ export const initials = (name: string) => {
 export const levelLabel = (sport: SportId, id?: string) => SPORTS[sport].levels.find(l => l.id === id)?.th ?? id ?? "";
 /** The level line on a card: where the player plays now, or else what they are after ("อยากเล่น ไทยลีก 3"). */
 export const levelLine = (p: Pick<NetworkProfile, "sport" | "level" | "wantLevels">) => p.level ? levelLabel(p.sport, p.level) : p.wantLevels?.length ? `อยากเล่น ${levelLabel(p.sport, p.wantLevels[0])}` : "";
+/**
+ * A player's teams the way LinkedIn lists jobs (owner 2 Jan 2027): the current ones first, then by the year left,
+ * newest first. Teams without a year keep their own order at the end.
+ */
+export function newestFirst<T>(rows: readonly T[], years: (r: T) => { from?: string; to?: string }): T[] {
+  const rank = (r: T) => { const { from, to } = years(r); return from && !to ? [9999, Number(from)] : [Number(to) || 0, Number(from) || 0]; };
+  return rows.map((r, i) => ({ r, i, k: rank(r) })).sort((a, b) => b.k[0] - a.k[0] || b.k[1] - a.k[1] || a.i - b.i).map(x => x.r);
+}
+/** Whole years at a team, from the years alone: null when unknown or under one. */
+export function yearsAt(c: Pick<CareerEntry, "started" | "ended">, thisYear: number): number | null {
+  const n = (Number(c.ended) || thisYear) - Number(c.started || NaN);
+  return n >= 1 ? n : null;
+}
 export const positionLabel = (sport: SportId, id: string) => SPORTS[sport].positions.find(p => p.id === id)?.th ?? id;
 
 /** A clip link the profile may embed: the provider's own player, never a copy of the file. */

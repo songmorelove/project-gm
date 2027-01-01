@@ -8,12 +8,13 @@ import {Check,ChevronRight,ExternalLink,Pencil,Plus,Trash2} from 'lucide-react';
 import {loadMemberStatus,useMemberStatus,membershipOnPage,SignIn} from './membership';
 import {SPORTS} from '@/application/players-network';
 import {yearTh} from '@/application/thai-year';
-import {LIMITS,LINK_KINDS,SKILL_IDEAS,emptyExtras,type ProfileExtras} from '@/application/players-network-extras';
+import {LIMITS,LINK_KINDS,SKILL_IDEAS,careerEntries,careerForForm,emptyCareer,emptyExtras,type ProfileExtras} from '@/application/players-network-extras';
 import {MINOR_PRIVACY,type SeekPublic} from '@/application/seeking';
 import {ParentAsks} from './network-ask';
 import {MyTeams} from './network-teams';
 import {JoinCard} from './network-join';
 import {AccountLink} from './network-account';
+import {CareerFields,CareerList} from './network-career';
 import {MePhoto} from './me-photo';
 
 type Core=SeekPublic&{expiresAt:number};
@@ -65,7 +66,7 @@ export function MeEditor(){
  // Owner 20 Dec 2026: no extra limits for under-18s (MINOR_PRIVACY off); a child's profile edits like an adult's.
  const minor=core.minor&&MINOR_PRIVACY;
  const s=strength(core,extras);
- const edit=(k:Section)=>{setDraft({...structuredClone(extras),career:extras.career.map(c=>({...c,from:yearTh(c.from),to:yearTh(c.to)})),awards:extras.awards.map(a=>({...a,year:yearTh(a.year)}))});setOpen(k);setNote(null)};
+ const edit=(k:Section,add=false)=>{setDraft({...structuredClone(extras),career:[...(add?[emptyCareer()]:[]),...careerForForm(extras.career)],awards:extras.awards.map(a=>({...a,year:yearTh(a.year)}))});setOpen(k);setNote(null)};
  const save=async()=>{if(saving)return;setSaving(true);setNote(null);
   try{const r=await fetch('/api/network/profile',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({extras:draft})});const j=await r.json().catch(()=>({}));
    if(j.ok){setLoad({...load,extras:{...emptyExtras(),...j.extras}});setOpen(null);setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}
@@ -76,7 +77,7 @@ export function MeEditor(){
   catch{setNote({ok:false,text:ERR.store})}finally{setSaving(false)}};
  const hidden=core.status==='hidden',seeking=core.status==='active'&&core.expiresAt>Date.now();
  const card=(k:Section,title:string,view:ReactNode,form:ReactNode,hint?:string)=><section className="me-card" aria-labelledby={`me-${k}`}>
-  <header><h2 id={`me-${k}`}>{title}</h2>{open===k?null:<button type="button" className="me-pencil" onClick={()=>edit(k)} aria-label={`แก้ ${title}`}><Pencil size={16} aria-hidden/></button>}</header>
+  <header><h2 id={`me-${k}`}>{title}</h2>{open===k?null:<span className="me-tools">{k==='career'&&extras.career.length<LIMITS.career?<button type="button" className="me-pencil" onClick={()=>edit(k,true)} aria-label="เพิ่มทีม"><Plus size={20} aria-hidden/></button>:null}<button type="button" className="me-pencil" onClick={()=>edit(k)} aria-label={`แก้ ${title}`}><Pencil size={16} aria-hidden/></button></span>}</header>
   {open===k?<div className="me-form">{hint?<p className="me-hint">{hint}</p>:null}{form}<div className="me-actions"><button type="button" className="me-btn" disabled={saving} onClick={()=>void save()}>{saving?'กำลังบันทึก…':'บันทึก'}</button><button type="button" className="me-btn ghost" disabled={saving} onClick={()=>setOpen(null)}>ยกเลิก</button></div></div>:view}
  </section>;
  const set=(p:Partial<ProfileExtras>)=>setDraft(d=>({...d,...p}));
@@ -104,14 +105,8 @@ export function MeEditor(){
    <SkillsForm value={draft.skills} onChange={skills=>set({skills})}/>,`เลือกได้ ${LIMITS.skills} อย่าง`)}
 
   {card('career',minor?'เส้นทางฟุตบอล':'เส้นทางค้าแข้ง',
-   extras.career.length?<ol className="me-list">{extras.career.map((c,i)=><li key={i}><b>{c.team}</b><span>{[c.from?`${yearTh(c.from)}–${c.to?yearTh(c.to):'ปัจจุบัน'}`:'',sport.levels.find(l=>l.id===c.level)?.th,c.note].filter(Boolean).join(' · ')}</span></li>)}</ol>:empty,
-   <Rows rows={draft.career} max={LIMITS.career} add={()=>set({career:[...draft.career,{team:'',level:'',from:'',to:'',note:''}]})} remove={i=>set({career:draft.career.filter((_,j)=>j!==i)})} addLabel="เพิ่มทีม"
-    row={(c,i)=>{const up=(p:Partial<typeof c>)=>set({career:draft.career.map((x,j)=>j===i?{...x,...p}:x)});return <>
-     <label className="me-field wide"><span>ทีม / สโมสร / อะคาเดมี</span><input value={c.team} maxLength={60} onChange={e=>up({team:e.target.value})}/></label>
-     <label className="me-field"><span>ระดับ</span><select value={c.level} onChange={e=>up({level:e.target.value})}><option value="">—</option>{sport.levels.map(l=><option key={l.id} value={l.id}>{l.th}</option>)}</select></label>
-     <label className="me-field small"><span>ปีที่เริ่ม (พ.ศ.)</span><input inputMode="numeric" value={c.from} maxLength={4} placeholder="2565" onChange={e=>up({from:e.target.value.replace(/\D/g,'')})}/></label>
-     <label className="me-field small"><span>ปีที่ออก (ว่าง = ปัจจุบัน)</span><input inputMode="numeric" value={c.to} maxLength={4} onChange={e=>up({to:e.target.value.replace(/\D/g,'')})}/></label>
-     <label className="me-field wide"><span>หมายเหตุ</span><input value={c.note} maxLength={120} placeholder="เช่น กัปตันทีม, ตัวจริง 20 นัด" onChange={e=>up({note:e.target.value})}/></label></>}}/>,
+   core.official||extras.career.length?<CareerList items={[...(core.official?[{team:core.official.club,level:core.official.league,source:'official' as const}]:[]),...careerEntries(extras.career)]}/>:<button type="button" className="me-btn ghost" onClick={()=>edit('career',true)}><Plus size={15} aria-hidden/>เพิ่มทีมแรก</button>,
+   <CareerFields rows={draft.career} onChange={career=>set({career})}/>,
    minor?'ใส่ชื่อทีมหรืออะคาเดมีได้ แต่ไม่ต้องใส่ชื่อโรงเรียน เพื่อความปลอดภัยของน้อง':'ทีมที่เป็นข้อมูลทางการไทยลีกจะขึ้นให้เองพร้อมป้าย "ทางการ"')}
 
   {card('awards','รางวัลและการศึกษา',

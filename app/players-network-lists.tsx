@@ -53,7 +53,7 @@ export function PeopleView({ q, results, demo, total = results.length, page = 1,
         {near ? <p className="ls-also">เฉพาะคนที่ระบุว่าอยู่{q.prov} <Link href={peopleHref(q, { prov: "", reg: near })}>{near === "BKK" ? "ดูกรุงเทพฯ และปริมณฑลทั้งหมด" : `ดูทั้ง${REGION_TH[near]}`}</Link></p> : null}
         {demo ? <p className="pn-demo">ยังไม่มีโปรไฟล์ที่ตรงกับการค้นหา รายชื่อด้านล่างเป็นตัวอย่าง ชื่อและทีมสมมติทั้งหมด</p> : null}
         {results.length ? <ul className="ls-people">{results.map(p => { const minor = isMinor(p), name = publicName(p.name, minor && !p.minorShort);
-          const team = p.career.find(c => c.source === "official")?.team ?? p.career[p.career.length - 1]?.team;
+          const team = p.career.find(c => c.source === "official")?.team ?? p.career[0]?.team;
           return <li key={p.handle}>
             <Link href={`/p/${p.handle}`} className={`ls-av${p.seeking ? " open" : ""}`} aria-hidden tabIndex={-1}><Face name={name} photo={p.photo} />{p.seeking ? <i>หาทีม</i> : null}</Link>
             <div className="ls-who"><Link href={`/p/${p.handle}`} className="ls-name">{name}{p.demo ? <span className="pn-sample">ตัวอย่าง</span> : null}{p.official ? <span className="ls-ok" title="นักเตะทางการ ไทยลีก">✓</span> : null}</Link>

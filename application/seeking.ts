@@ -9,7 +9,7 @@
 import { exactProvince } from "./thai-provinces";
 
 export const SEEK_DAYS = 60;
-export const SEEK_MAX_BYTES = 8000;
+export const SEEK_MAX_BYTES = 14000;
 export const ADULT_AGE = 18;
 /**
  * Extra privacy for players under 18 (short name, no expected pay, locked clips, no personal links, no comments,
