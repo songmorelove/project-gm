@@ -9,7 +9,8 @@
 import {useEffect,useMemo,useState,useSyncExternalStore,type FormEvent,type ReactNode} from 'react';
 import {AlertTriangle,BadgeCheck,Check,ChevronLeft,Copy,Film,Flag,LogIn,Search,SlidersHorizontal,UserRound,X} from 'lucide-react';
 import {contactHref} from '@/application/contact-links';
-import {SPORTS} from '@/application/players-network';
+import {SPORTS,type CareerEntry} from '@/application/players-network';
+import {careerForForm,type ExtraCareer} from '@/application/players-network-extras';
 import {dataVersion,onSeasonData,seasonData} from '@/application/football-store';
 import {searchRows,type SearchRow} from '@/application/player-search';
 import {bangkokToday} from '@/application/matchday-fixture-state.mjs';
@@ -19,6 +20,7 @@ import {PlayerLink} from './app-links';
 import {useI18n} from './i18n';
 import {JoinCard} from './network-join';
 import {ProvinceSelect} from './network-area';
+import {CareerFields,CareerList} from './network-career';
 import {AskParent} from './network-ask';
 
 const POS_LABEL:Record<PositionGroup,string>={GK:'Goalkeeper',DF:'Defender',MF:'Midfielder',FW:'Forward'};
@@ -123,11 +125,13 @@ export function FindTeamRoute(){
  const [query,setQuery]=useState('');
  const [chosen,setChosen]=useState<SearchRow|null>(null);
  const [input,setInput]=useState<SeekInput>(emptyInput);
+ // null: not read yet, so a save leaves the stored teams alone.
+ const [career,setCareer]=useState<ExtraCareer[]|null>(null);
  const [error,setError]=useState<string|null>(null),[busy,setBusy]=useState(false);
  const [bad,setBad]=useState<Missing[]>([]);
  useEffect(()=>{setBad(b=>b.length?missingOf(ready4send(input,today),today):b)},[input,today]);
  useEffect(()=>{if(!signedIn)return;let live=true;
-  fetch('/api/seeking/mine',{cache:'no-store'}).then(r=>r.json()).then((d:{ok?:boolean;profile?:SeekProfile|null})=>{if(!live)return;const p=d?.ok?d.profile??null:null;setMine(p);
+  fetch('/api/seeking/mine',{cache:'no-store'}).then(r=>r.json()).then((d:{ok?:boolean;profile?:SeekProfile|null;career?:ExtraCareer[]})=>{if(!live)return;if(d?.ok&&d.career)setCareer(careerForForm(d.career));const p=d?.ok?d.profile??null:null;setMine(p);
    if(p){const {id:_i,owner:_o,status:_s,createdAt:_c,updatedAt:_u,expiresAt:_e,...rest}=p;void _i;void _o;void _s;void _c;void _u;void _e;setInput({...emptyInput(),...rest});setStep(2)}}).catch(()=>live&&setMine(null));
   return()=>{live=false}},[signedIn]);
  const found=useMemo(()=>{const q=norm(query);if(q.length<2)return [];
@@ -148,7 +152,7 @@ export function FindTeamRoute(){
   const miss=missingOf(ready4send(input,today),today);setBad(miss);
   if(miss.length){document.getElementById(MISSING_AT[miss[0]])?.scrollIntoView({behavior:'smooth',block:'center'});return}
   setBusy(true);
-  const body=JSON.stringify({profile:ready4send(input,today)});
+  const body=JSON.stringify({profile:ready4send(input,today),...(career?{career}:{})});
   const r=await fetch('/api/seeking/mine',{method:'POST',headers:{'content-type':'application/json'},body}).catch(()=>null);
   const d=r?await r.json().catch(()=>null) as {ok?:boolean;error?:string;profile?:SeekProfile}|null:null;setBusy(false);
   if(!d?.ok||!d.profile){setError(t(ERROR_TEXT[d?.error??'store']??ERROR_TEXT.store));return}
@@ -206,8 +210,10 @@ export function FindTeamRoute(){
     <label className="sk-field"><span>{t('Shirt number')}</span><input inputMode="numeric" value={input.shirt??''} onChange={e=>set('shirt',e.target.value?Number(e.target.value.replace(/\D/g,'').slice(0,2)):null)}/></label>
    </div>
    <label className="sk-field"><span>{parent?t('About my child (short)'):t('About me (short)')}</span><textarea rows={3} value={input.bio} onChange={e=>set('bio',e.target.value)} maxLength={400} placeholder={t('How you play, what you are looking for')}/></label>
-   {!input.official?<label className="sk-field"><span>{t('Clubs, schools and teams so far')}</span><textarea rows={3} value={input.history} onChange={e=>set('history',e.target.value)} maxLength={400}/></label>:null}
+   {!input.official&&mine?.history?<label className="sk-field"><span>{t('Teams you typed before (move them to the list below, then clear this)')}</span><textarea rows={3} value={input.history} onChange={e=>set('history',e.target.value)} maxLength={400}/></label>:null}
   </section>
+  <section className="sk-card"><h2>{t('Clubs, schools and teams so far')}</h2><p className="sk-muted">{input.official?t('Your official club is added automatically. Add the teams before it here.'):t('One team at a time. The newest shows first on the profile.')}</p>
+   <CareerFields rows={career??[]} onChange={setCareer}/></section>
   <section className="sk-card"><h2>{t('What the player is looking for')}</h2>
    <Pills label={t('Contract')} values={CONTRACTS} picked={[input.contract]} many={false} text={v=>t(CONTRACT_LABEL[v])} onToggle={v=>set('contract',v)}/>
    <div className="sk-grid2">
@@ -253,7 +259,7 @@ export function FindTeamRoute(){
       <label className="sk-switch"><input type="checkbox" checked={input.contacts[k].show} onChange={e=>set('contacts',{...input.contacts,[k]:{...input.contacts[k],show:e.target.checked}})}/><span>{t('Teams can see')}</span></label></div>)}</div></details>
     </section>}
     <label id="sk-consent" className={'sk-check sk-consent'+(bad.includes('consent')?' is-bad':'')}><input type="checkbox" checked={input.consent} onChange={e=>set('consent',e.target.checked)}/><span>{parent&&minor?t('I am the parent or guardian of this child and agree that Project GM shows this profile on "Players seeking a team", as in the'):t('I agree that Project GM shows this profile on "Players seeking a team", as in the')} <a href="/privacy" target="_blank" rel="noopener">{t('privacy policy')}</a>{t('. I can delete it at any time.')}</span></label>
-    <details className="sk-more" open={!!mine}><summary><b>{t('Add more so teams notice (optional)')}</b><small>{t('Height, stronger foot, level wanted, regions, video clips')}</small></summary>{optional}</details>
+    <details className="sk-more" open={!!mine}><summary><b>{t('Add more so teams notice (optional)')}</b><small>{t('Teams played for, height, stronger foot, level wanted, regions, video clips')}</small></summary>{optional}</details>
    </div>
    <aside className="sk-form-side"><p className="sk-label">{t('Preview')}</p><ProfileCard p={{...preview,name:minor&&MINOR_PRIVACY?shortName(preview.name):preview.name}} row={null} preview/>
     {bad.length?<div className="sk-error" role="alert"><p>{t('Still needed:')}</p><ul>{bad.map(k=><li key={k}><a href={'#'+MISSING_AT[k]} onClick={e=>{e.preventDefault();document.getElementById(MISSING_AT[k])?.scrollIntoView({behavior:'smooth',block:'center'})}}>{t(ERROR_TEXT[k])}</a></li>)}</ul></div>:null}
@@ -362,11 +368,12 @@ function ProfileView({id}:{id:string}){
  const {byPerson}=useSeasonRows();
  const {enabled,signedIn,canSignIn}=useSignedIn();
  const [p,setP]=useState<SeekPublic|null|false>(null);
+ const [career,setCareer]=useState<CareerEntry[]>([]);
  const [mineId,setMineId]=useState<string|null>(null);
  const [contact,setContact]=useState<{minor:boolean;name?:string;items:{kind:string;label:string;value:string}[]}|null>(null),[cError,setCError]=useState<string|null>(null);
  const [copied,setCopied]=useState(false),[ask,setAsk]=useState(false);
  const saved=useParam('saved')==='1';
- useEffect(()=>{let live=true;setP(null);setContact(null);fetch(`/api/seeking?id=${encodeURIComponent(id)}`).then(r=>r.json()).then((d:{ok?:boolean;profile?:SeekPublic})=>{if(live)setP(d?.ok&&d.profile?d.profile:false)}).catch(()=>live&&setP(false));return()=>{live=false}},[id]);
+ useEffect(()=>{let live=true;setP(null);setContact(null);fetch(`/api/seeking?id=${encodeURIComponent(id)}`).then(r=>r.json()).then((d:{ok?:boolean;profile?:SeekPublic;career?:CareerEntry[]})=>{if(live)setCareer(d?.career??[]);if(live)setP(d?.ok&&d.profile?d.profile:false)}).catch(()=>live&&setP(false));return()=>{live=false}},[id]);
  useEffect(()=>{if(!signedIn)return;fetch('/api/seeking/mine',{cache:'no-store'}).then(r=>r.json()).then((d:{profile?:SeekProfile|null})=>setMineId(d?.profile?.id??null)).catch(()=>{})},[signedIn]);
  const row=p&&p.official?byPerson.get(p.official.personId)??null:null;
  const here=typeof window!=='undefined'?window.location.pathname+'?p='+id:'/players-seeking';
@@ -395,6 +402,7 @@ function ProfileView({id}:{id:string}){
    <div className="sk-profile-main">
     <section className="sk-card"><dl className="sk-facts">{facts.filter(([,v])=>v!=='—'&&v!=='— / —'&&v!=='').map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
      {p.bio?<p className="sk-bio">“{p.bio}”</p>:null}{!p.official&&p.history?<><h3>{t('Clubs and teams so far')}</h3><p className="sk-pre">{p.history}</p></>:null}</section>
+    {career.length?<section className="sk-card"><h2>{t('Clubs and teams so far')}</h2><CareerList items={career}/></section>:null}
     <section className="sk-card"><div className="sk-card-head"><h2>{t('Official figures')}</h2>{p.official?<span className="sk-tag">{t('From Thai League reports')}</span>:null}</div>
      {!p.official?<p className="sk-muted">{t('Self-reported profile: no official Thai League figures.')}</p>:!row?<p className="sk-muted">{t('No official figures for this season yet.')}</p>
       :<><table className="sk-table"><thead><tr><th scope="col">{t('Season · club')}</th><th scope="col">{t('Apps')}</th><th scope="col">{t('Min')}</th><th scope="col">{t('Goals')}</th><th scope="col">{t('YC')}</th></tr></thead>

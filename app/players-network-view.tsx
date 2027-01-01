@@ -11,6 +11,7 @@ import { MINOR_PRIVACY } from "@/application/seeking";
 import { ContactButton } from "./network-contact";
 import { PitchMark } from "./network-visuals";
 import { yearTh } from "@/application/thai-year";
+import { CareerList } from "./network-career";
 import { Face } from "./network-face";
 import { ReportProfile } from "./network-report";
 import { clipEmbed, isMinor, levelLine, positionLabel, positionShort, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
@@ -100,9 +101,7 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
       <div><dt>ประตู</dt><dd>{n(p.stats.goals)}</dd></div><div><dt>นาที</dt><dd>{n(p.stats.minutes)}</dd></div></dl>
       <p className="pn-src-line">ที่มา: รายงานทางการไทยลีก · อัปเดตอัตโนมัติ</p></section> : null}
 
-    {p.career.length ? <section className="pn-card"><h2>{kid ? "เส้นทางฟุตบอล" : "เส้นทางค้าแข้ง"}</h2><ol className="pn-tl">
-      {p.career.map((c, i) => <li key={i} className={c.source}><b>{c.team}</b><span>{[c.started ? `${yearTh(c.started)}–${c.ended ? yearTh(c.ended) : "ปัจจุบัน"}` : "", c.note].filter(Boolean).join(" · ")} <span className={`pn-tag${c.source === "self" ? " self" : ""}`}>{c.source === "official" ? "ทางการ" : "แจ้งเอง"}</span></span></li>)}
-    </ol></section> : null}
+    {p.career.length ? <section className="pn-card"><h2>{kid ? "เส้นทางฟุตบอล" : "เส้นทางค้าแข้ง"}</h2><CareerList items={p.career} /></section> : null}
 
     {p.awards.length ? <section className="pn-card"><h2>รางวัลและการศึกษา</h2><dl className="pn-kv">{p.awards.map((a, i) => <div key={i}><dt>{a.title}</dt><dd>{yearTh(a.year)}</dd></div>)}</dl></section> : null}
     {!minor && p.links?.length ? <section className="pn-card"><h2>ช่องทางของนักเตะ <span className="pn-tag self">แจ้งเอง</span></h2><ul className="pn-chips pn-linkchips">{p.links.map(l => <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer nofollow">{LINK_NAME[l.kind]}</a></li>)}</ul></section> : null}

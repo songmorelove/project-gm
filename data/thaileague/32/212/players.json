@@ -2,7 +2,7 @@
  {
   "team": 6535,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=212&tournament_team=6535&page=1",
-  "retrievedAt": "2026-12-31T10:38:59.719Z",
+  "retrievedAt": "2027-01-01T10:58:50.629Z",
   "players": [
    {
     "id": 23780,
@@ -72,13 +72,13 @@
  {
   "team": 6534,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=212&tournament_team=6534&page=1",
-  "retrievedAt": "2026-12-31T10:38:59.533Z",
+  "retrievedAt": "2027-01-01T10:58:50.474Z",
   "players": []
  },
  {
   "team": 6533,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=212&tournament_team=6533&page=1",
-  "retrievedAt": "2026-12-31T10:39:00.136Z",
+  "retrievedAt": "2027-01-01T10:58:51.096Z",
   "players": [
    {
     "id": 24964,
@@ -1317,7 +1317,7 @@
  {
   "team": 6532,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=212&tournament_team=6532&page=1",
-  "retrievedAt": "2026-12-31T10:38:59.868Z",
+  "retrievedAt": "2027-01-01T10:58:50.805Z",
   "players": [
    {
     "id": 26834,
@@ -1773,7 +1773,7 @@
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
-    "age": 19,
+    "age": 20,
     "nationality": {
      "code": "TH",
      "name": "Thailand"
@@ -1828,7 +1828,7 @@
  {
   "team": 6531,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=212&tournament_team=6531&page=1",
-  "retrievedAt": "2026-12-31T10:39:00.185Z",
+  "retrievedAt": "2027-01-01T10:58:51.082Z",
   "players": [
    {
     "id": 45568,
@@ -2268,7 +2268,7 @@
  {
   "team": 6530,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=212&tournament_team=6530&page=1",
-  "retrievedAt": "2026-12-31T10:39:00.252Z",
+  "retrievedAt": "2027-01-01T10:58:51.104Z",
   "players": [
    {
     "id": 45153,
@@ -2401,13 +2401,13 @@
  {
   "team": 6529,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=212&tournament_team=6529&page=1",
-  "retrievedAt": "2026-12-31T10:39:00.224Z",
+  "retrievedAt": "2027-01-01T10:58:51.122Z",
   "players": []
  },
  {
   "team": 6528,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=212&tournament_team=6528&page=1",
-  "retrievedAt": "2026-12-31T10:39:00.748Z",
+  "retrievedAt": "2027-01-01T10:58:51.671Z",
   "players": [
    {
     "id": 34541,
@@ -2729,7 +2729,7 @@
  {
   "team": 6527,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=212&tournament_team=6527&page=1",
-  "retrievedAt": "2026-12-31T10:39:00.692Z",
+  "retrievedAt": "2027-01-01T10:58:51.584Z",
   "players": [
    {
     "id": 33575,
@@ -2739,8 +2739,8 @@
     "last_name_en": "BOONMALERT",
     "full_name": "ปวริศ บุญมาเลิศ",
     "full_name_en": "PAVARIT BOONMALERT",
-    "club_name": "โปลิศ เทโร เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20250825-154310-bc1065fe-9331-4d4b-9b33-22c33a30a6e2.png",
+    "club_name": "อุทัยธานี เอฟซี",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20210609-114529-a5e393c2-1725-47a9-868c-8e158d42dae5.png",
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
@@ -2781,17 +2781,17 @@
     "second_yellow_count": 0,
     "goal_against": 0,
     "shirt_name": "FITRI",
-    "shirt_number": 77,
+    "shirt_number": 67,
     "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260917-175710-ea3110b3-cb49-4278-bce3-2f7dd9f62d6f.png",
-    "loan_source_club_shirt_name": "FITRI",
-    "loan_source_club_shirt_number": 67,
-    "club": 94,
+    "loan_source_club_shirt_name": null,
+    "loan_source_club_shirt_number": null,
+    "club": 114,
     "person": 55621,
     "position": 3,
     "contract": 100827,
-    "loan_contract": 134367,
-    "loan_source_club": 114,
-    "loan_source_club_position": 3,
+    "loan_contract": null,
+    "loan_source_club": null,
+    "loan_source_club_position": null,
     "academies": []
    }
   ]
@@ -2799,7 +2799,7 @@
  {
   "team": 6526,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=212&tournament_team=6526&page=1",
-  "retrievedAt": "2026-12-31T10:39:01.200Z",
+  "retrievedAt": "2027-01-01T10:58:52.039Z",
   "players": [
    {
     "id": 45099,
@@ -3381,7 +3381,7 @@
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
-    "age": 18,
+    "age": 19,
     "nationality": {
      "code": "TH",
      "name": "Thailand"
@@ -4052,7 +4052,7 @@
  {
   "team": 6525,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=212&tournament_team=6525&page=1",
-  "retrievedAt": "2026-12-31T10:39:00.932Z",
+  "retrievedAt": "2027-01-01T10:58:51.746Z",
   "players": [
    {
     "id": 20269,
@@ -4500,7 +4500,7 @@
  {
   "team": 6524,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=212&tournament_team=6524&page=1",
-  "retrievedAt": "2026-12-31T10:39:01.231Z",
+  "retrievedAt": "2027-01-01T10:58:52.087Z",
   "players": [
    {
     "id": 29526,
@@ -4560,69 +4560,6 @@
     "person": 51092,
     "position": 4,
     "contract": 27833,
-    "loan_contract": null,
-    "loan_source_club": null,
-    "loan_source_club_position": null,
-    "academies": []
-   },
-   {
-    "id": 46971,
-    "first_name": "พลพิทักษ์",
-    "last_name": "รุ่งเรือง",
-    "first_name_en": "PHONPHITHAK",
-    "last_name_en": "RUNGRUEANG",
-    "full_name": "พลพิทักษ์ รุ่งเรือง",
-    "full_name_en": "PHONPHITHAK RUNGRUEANG",
-    "club_name": "บุรีรัมย์ ยูไนเต็ด",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20200206-164623-362ddbd5-5719-4578-8e35-af04772310a7.png",
-    "position_name": "กองกลาง",
-    "position_name_en": "Midfielder",
-    "position_short_name": "MF",
-    "age": 17,
-    "nationality": {
-     "code": "TH",
-     "name": "Thailand"
-    },
-    "gender": null,
-    "weight": 59,
-    "height": 169,
-    "birth_date": "2009-09-15",
-    "nationality_zone": null,
-    "age_zone": "U21",
-    "banned": false,
-    "waiting_payment": false,
-    "tnm_shirt_number": 65,
-    "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20250917-120010-0efea6cb-ec94-478a-92f2-aaaa658efe28.jpg",
-    "total_line_up": 0,
-    "total_subtitutes_on_bench": 6,
-    "total_man_of_the_match": 0,
-    "total_substitute_in": 3,
-    "total_substitute_out": 0,
-    "total_assist": 0,
-    "total_time": 59,
-    "match_count": 3,
-    "clean_sheet": 0,
-    "goal_for": 0,
-    "penalty_goal": 0,
-    "penalty_goal_miss": 0,
-    "own_goal": 0,
-    "yellow_card_acc": 0,
-    "red_card_serious_foul_play_acc": 0,
-    "red_card_violent_conduct_acc": 0,
-    "yellow_card": 0,
-    "red_card_serious_foul_play": 0,
-    "red_card_violent_conduct": 0,
-    "second_yellow_count": 0,
-    "goal_against": 0,
-    "shirt_name": "PHONPHITHAK",
-    "shirt_number": 65,
-    "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250917-104352-e23251ce-ca4b-4d74-a87f-41db17cb68d6.png",
-    "loan_source_club_shirt_name": null,
-    "loan_source_club_shirt_number": null,
-    "club": 11,
-    "person": 73188,
-    "position": 3,
-    "contract": 117191,
     "loan_contract": null,
     "loan_source_club": null,
     "loan_source_club_position": null,
@@ -4689,6 +4626,67 @@
     "loan_contract": 132844,
     "loan_source_club": 11,
     "loan_source_club_position": 3,
+    "academies": []
+   },
+   {
+    "id": 46971,
+    "first_name": "พลพิทักษ์",
+    "last_name": "รุ่งเรือง",
+    "first_name_en": "PHONPHITHAK",
+    "last_name_en": "RUNGRUEANG",
+    "full_name": "พลพิทักษ์ รุ่งเรือง",
+    "full_name_en": "PHONPHITHAK RUNGRUEANG",
+    "position_name": "กองกลาง",
+    "position_name_en": "Midfielder",
+    "position_short_name": "MF",
+    "age": 17,
+    "nationality": {
+     "code": "TH",
+     "name": "Thailand"
+    },
+    "gender": null,
+    "weight": 59,
+    "height": 169,
+    "birth_date": "2009-09-15",
+    "nationality_zone": null,
+    "age_zone": "U21",
+    "banned": false,
+    "waiting_payment": false,
+    "tnm_shirt_number": 65,
+    "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20250917-120010-0efea6cb-ec94-478a-92f2-aaaa658efe28.jpg",
+    "total_line_up": 0,
+    "total_subtitutes_on_bench": 6,
+    "total_man_of_the_match": 0,
+    "total_substitute_in": 3,
+    "total_substitute_out": 0,
+    "total_assist": 0,
+    "total_time": 59,
+    "match_count": 3,
+    "clean_sheet": 0,
+    "goal_for": 0,
+    "penalty_goal": 0,
+    "penalty_goal_miss": 0,
+    "own_goal": 0,
+    "yellow_card_acc": 0,
+    "red_card_serious_foul_play_acc": 0,
+    "red_card_violent_conduct_acc": 0,
+    "yellow_card": 0,
+    "red_card_serious_foul_play": 0,
+    "red_card_violent_conduct": 0,
+    "second_yellow_count": 0,
+    "goal_against": 0,
+    "shirt_name": "PHONPHITHAK",
+    "shirt_number": 65,
+    "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250917-104352-e23251ce-ca4b-4d74-a87f-41db17cb68d6.png",
+    "loan_source_club_shirt_name": null,
+    "loan_source_club_shirt_number": null,
+    "club": null,
+    "person": 73188,
+    "position": 3,
+    "contract": null,
+    "loan_contract": null,
+    "loan_source_club": null,
+    "loan_source_club_position": null,
     "academies": []
    }
   ]

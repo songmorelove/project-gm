@@ -20,7 +20,7 @@ async function load(rel) {
   cache.set(url, mod);
   return mod;
 }
-const { publicName, isMinor, clipEmbed, initials, SPORTS } = (await load("../application/players-network.ts")).m;
+const { publicName, isMinor, clipEmbed, initials, SPORTS, yearsAt } = (await load("../application/players-network.ts")).m;
 const { DEMO_PROFILES } = (await load("../application/players-network-demo.ts")).m;
 
 // Owner 20 Dec 2026: "ไม่ต้องสนใจข้อมูลเด็กอายุต่ำกว่า 18 แล้วครับ … โชว์หมดครับ" (MINOR_PRIVACY off in seeking.ts).
@@ -270,4 +270,19 @@ test("a team's contact line becomes buttons only for what is really in it", asyn
   assert.deepEqual(contactActions("LINE: @teamgm").map(a => a.href), ["https://line.me/R/ti/p/%40teamgm"]);
   assert.deepEqual(contactActions("ทักเพจ ทีมบ้านหนองแค"), []);
   assert.equal(contactHref("line", "javascript:alert(1)"), null);
+});
+
+// Owner 2 Jan 2027: a player's teams like LinkedIn's Experience section, newest first, one list for /me and /find-team.
+test("teams are newest first: current ones, then by the year left, undated last", () => {
+  const rows = [{ team: "โรงเรียน", from: "2555", to: "2561" }, { team: "ไม่มีปี" }, { team: "ปัจจุบัน", from: "2567", position: "CB", level: "T3" }, { team: "มหาลัย", from: "2561", to: "2565" }, { team: "สลับปี", from: "2567", to: "2565", position: "XX" }];
+  const x = parseExtras({ career: rows }, false);
+  assert.deepEqual(x.career.map(c => c.team), ["ปัจจุบัน", "สลับปี", "มหาลัย", "โรงเรียน", "ไม่มีปี"]);
+  assert.deepEqual([x.career[1].from, x.career[1].to, x.career[1].position], ["2022", "2024", ""]);
+  const shown = withExtras({ career: [], positions: [], clips: [] }, x, false);
+  assert.deepEqual([shown.career[0].position, shown.career[0].level, shown.level], ["CB", "T3", "T3"]);
+});
+test("years at a team come from the years alone", () => {
+  assert.equal(yearsAt({ started: "2022" }, 2027), 5);
+  assert.equal(yearsAt({ started: "2022", ended: "2022" }, 2027), null);
+  assert.equal(yearsAt({ ended: "2022" }, 2027), null);
 });
