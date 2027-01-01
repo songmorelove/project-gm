@@ -37,9 +37,18 @@
 .pn-bio{font-size:14px;line-height:1.65;margin:0}
 .pn-chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0 0}.pn-chips li{font-size:13px;padding:5px 11px;border-radius:99px;background:var(--pn-bg);border:1px solid var(--pn-line)}
 .pn-src-line{font-size:12px;color:var(--gm-muted,#53647A);margin:8px 0 0}
-.pn-tl{list-style:none;margin:0;padding:0 0 0 18px;position:relative}.pn-tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--pn-line)}
-.pn-tl li{position:relative;margin-bottom:12px}.pn-tl li::before{content:"";position:absolute;left:-17px;top:5px;width:10px;height:10px;border-radius:50%;background:#C9A13B}.pn-tl li.official::before{background:var(--gm-accent,#B5122F)}
-.pn-tl b{display:block;font-size:14px}.pn-tl span{font-size:12px;color:var(--gm-muted,#53647A)}
+/* A player's teams, LinkedIn's Experience section as the model (owner 2 Jan 2027): app/network-career.tsx. */
+.nc-list{list-style:none;margin:6px 0 0;padding:0}
+.nc-list li{position:relative;display:flex;gap:12px;padding:0 0 18px;min-width:0}.nc-list li:last-child{padding-bottom:2px}
+.nc-list li:not(:last-child)::before{content:"";position:absolute;left:23px;top:54px;bottom:6px;width:2px;background:#DDE3EA}
+.nc-logo{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:8px;background:#EEF1F5;color:#53647A;overflow:hidden}
+.nc-logo.crest{background:#fff;border:1px solid #E3E8EE;box-sizing:border-box}.nc-logo .md-crest{width:38px;height:38px}
+.nc-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px;font-size:14px;line-height:1.5;color:#0F2239;overflow-wrap:anywhere}
+.nc-body b{font-size:15px;line-height:1.4}.nc-when{color:#53647A;font-size:13px}.nc-note{margin-top:4px;white-space:pre-line}
+.nc-body .pn-tag{margin-left:6px;font-weight:600;vertical-align:1px}
+.nc-more summary{cursor:pointer;padding:10px 0;border-top:1px solid #EEF1F4;text-align:center;font-weight:700;font-size:14px;color:#53647A;list-style:none}.nc-more summary::-webkit-details-marker{display:none}.nc-more[open] summary{display:none}
+.nc-more .nc-list{margin-top:16px}
+.me-tools{display:flex;gap:2px}
 .pn-kv{margin:0}.pn-kv div{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--pn-line)}.pn-kv div:last-child{border:0}
 .pn-kv dt{color:var(--gm-muted,#53647A)}.pn-kv dd{margin:0;font-weight:700;text-align:right}
 .pn-endo{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--pn-line)}.pn-endo:last-child{border:0}

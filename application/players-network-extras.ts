@@ -7,9 +7,9 @@
  * Minors: no personal links are kept, clips show only to signed-in visitors (app/players-network-view.tsx).
  */
 import { MINOR_PRIVACY, cleanUrl } from "./seeking";
-import { SPORTS, type CareerEntry, type Clip, type NetworkProfile } from "./players-network";
+import { SPORTS, newestFirst, type CareerEntry, type Clip, type NetworkProfile } from "./players-network";
 import { clipProvider } from "./players-network-seek";
-import { yearCe } from "./thai-year";
+import { yearCe, yearTh } from "./thai-year";
 
 export const LINK_KINDS = ["facebook", "instagram", "tiktok", "youtube"] as const;
 export type LinkKind = (typeof LINK_KINDS)[number];
@@ -19,7 +19,7 @@ export const EXTRAS_MAX_BYTES = 12000;
 /** Suggested skills (a player may type others). */
 export const SKILL_IDEAS = ["เลี้ยงบอล", "จ่ายบอลไกล", "จ่ายสั้น", "ยิงไกล", "จบสกอร์", "โหม่ง", "ความเร็ว", "อึด วิ่งทั้งเกม", "แย่งบอล", "อ่านเกม", "ลูกตั้งเตะ", "เปิดบอล", "ใช้ได้สองเท้า", "เซฟลูกยิง", "ออกบอลด้วยเท้า", "ผู้นำในสนาม"];
 
-export type ExtraCareer = { team: string; level: string; from: string; to: string; note: string };
+export type ExtraCareer = { team: string; position: string; level: string; from: string; to: string; note: string };
 export type ExtraClip = { url: string; title: string; note: string };
 export type ProfileExtras = {
   nickname: string;
@@ -45,6 +45,22 @@ const LINK_HOST: Record<LinkKind, RegExp> = {
 };
 const hostOf = (url: string) => { try { return new URL(url).hostname.toLowerCase(); } catch { return ""; } };
 
+export const emptyCareer = (): ExtraCareer => ({ team: "", position: "", level: "", from: "", to: "", note: "" });
+/** The teams as the form shows them: years in พ.ศ. */
+export const careerForForm = (rows: readonly ExtraCareer[]): ExtraCareer[] => rows.map(c => ({ ...c, from: yearTh(c.from), to: yearTh(c.to) }));
+/** The teams a person sent, cleaned and newest first. /me and the sign-up form (/find-team) both save them through here. */
+export function parseCareer(v: unknown): ExtraCareer[] {
+  const sport = SPORTS.football;
+  const rows = list(v).map(x => { const c = (x ?? {}) as Record<string, unknown>; const lv = str(c.level, 12), pos = str(c.position, 6), from = year(c.from), to = year(c.to);
+    // Years typed the wrong way round are turned, not refused.
+    const turned = !!from && !!to && to < from;
+    return { team: str(c.team, 60), position: sport.positions.some(p => p.id === pos) ? pos : "", level: sport.levels.some(l => l.id === lv) ? lv : "",
+      from: turned ? to : from, to: turned ? from : to, note: str(c.note, 120) }; }).filter(c => c.team).slice(0, LIMITS.career);
+  return newestFirst(rows, c => c);
+}
+export const careerEntries = (rows: readonly ExtraCareer[]): CareerEntry[] =>
+  rows.map(c => ({ team: c.team, position: c.position || undefined, level: c.level || undefined, started: c.from || undefined, ended: c.to || undefined, note: c.note || undefined, source: "self" }));
+
 /**
  * What a person sent, cleaned: unknown fields dropped, lengths and counts capped, links only to the sites named,
  * levels and positions only from the sport's list. A minor keeps no personal links.
@@ -54,9 +70,7 @@ export function parseExtras(body: unknown, minor: boolean, now = Date.now()): Pr
   const sport = SPORTS.football;
   const positions = list(b.positions).map(x => str(x, 6).toUpperCase()).filter((x, i, a) => sport.positions.some(p => p.id === x) && a.indexOf(x) === i).slice(0, LIMITS.positions);
   const skills = list(b.skills).map(x => str(x, 30)).filter((x, i, a) => x && a.indexOf(x) === i).slice(0, LIMITS.skills);
-  const career = list(b.career).map(x => { const c = (x ?? {}) as Record<string, unknown>; const lv = str(c.level, 12);
-    return { team: str(c.team, 60), level: sport.levels.some(l => l.id === lv) ? lv : "", from: year(c.from), to: year(c.to), note: str(c.note, 120) }; })
-    .filter(c => c.team).slice(0, LIMITS.career);
+  const career = parseCareer(b.career);
   const awards = list(b.awards).map(x => { const a = (x ?? {}) as Record<string, unknown>; return { title: str(a.title, 80), year: year(a.year) }; }).filter(a => a.title).slice(0, LIMITS.awards);
   const clips = list(b.clips).map(x => { const c = (x ?? {}) as Record<string, unknown>; const url = cleanUrl(c.url) ?? "";
     return { url: url && clipProvider(url) ? url : "", title: str(c.title, 60), note: str(c.note, 80) }; }).filter(c => c.url).slice(0, LIMITS.clips);
@@ -74,7 +88,7 @@ export function readExtras(json: unknown): ProfileExtras | null {
 export function withExtras(p: NetworkProfile, x: ProfileExtras | null, minor: boolean): NetworkProfile {
   if (!x) return p;
   const official = p.career.filter(c => c.source === "official");
-  const own: CareerEntry[] = x.career.map(c => ({ team: c.team, level: c.level || undefined, started: c.from || undefined, ended: c.to || undefined, note: c.note || undefined, source: "self" }));
+  const own = careerEntries(newestFirst(x.career, c => c));
   const clips: Clip[] = x.clips.length
     ? x.clips.map((c, i) => ({ provider: clipProvider(c.url) ?? "youtube", url: c.url, title: c.title || `คลิปที่ ${i + 1}`, note: c.note || undefined, pinned: i === 0 }))
     : p.clips;

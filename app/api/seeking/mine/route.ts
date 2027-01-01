@@ -3,6 +3,7 @@ import { randomToken } from "@/application/membership";
 import { sameOrigin, statusFor } from "@/application/member-status.server";
 import { parseInput, SEEK_DAYS, SEEK_MAX_BYTES, type SeekProfile } from "@/application/seeking";
 import { bump, deleteProfile, isBanned, profileOf, saveProfile, seekStoreKind } from "@/application/seeking-store.server";
+import { emptyExtras, parseCareer } from "@/application/players-network-extras";
 import { getExtras, saveExtras } from "@/application/players-network-store.server";
 import { bangkokDay, seekJson } from "@/application/seeking-http.server";
 
@@ -16,10 +17,13 @@ export async function GET(request: Request) {
   const { status, member } = await statusFor(request);
   if (!status.enabled) return seekJson({ ok: false, error: "off" }, 409);
   if (!member) return seekJson({ ok: false, error: "signin" }, 401);
-  try { return seekJson({ ok: true, profile: await profileOf(member.id) }); } catch { return seekJson({ ok: false, error: "store" }, 503); }
+  try {
+    const profile = await profileOf(member.id);
+    return seekJson({ ok: true, profile, career: profile ? (await getExtras(profile.id))?.career ?? [] : [] });
+  } catch { return seekJson({ ok: false, error: "store" }, 503); }
 }
 
-/** { profile: {...} } saves; { action: "found" | "stop" | "hide" | "show" | "renew" | "delete" } acts on it. */
+/** { profile: {...}, career?: [...] } saves (the teams go to the profile's own parts, the same list /me edits); { action: "found" | "stop" | "hide" | "show" | "renew" | "delete" } acts on it. */
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return seekJson({ ok: false, error: "origin" }, 403);
   if (!seekStoreKind()) return seekJson({ ok: false, error: "store" }, 503);
@@ -55,10 +59,16 @@ export async function POST(request: Request) {
     if (!parsed.ok) return seekJson({ ok: false, error: parsed.error }, 400);
     const profile: SeekProfile = { ...parsed.input, id: mine?.id ?? randomToken(9), owner: member.id, status: "active",
       createdAt: mine?.createdAt ?? now, updatedAt: now, expiresAt: now + SEEK_DAYS * DAY };
+    // Read before anything is saved: if the other parts cannot be read, nothing is written over them.
+    const career = Array.isArray(body.career) ? parseCareer(body.career) : null;
+    const parts = mine && career ? await getExtras(mine.id) : null;
     await saveProfile(profile);
     // The form has exact positions since 23 Dec 2026: a change here replaces the ones picked on /me, which would hide it.
-    if (mine && (["position", "positionDetail", "secondPosition"] as const).some(k => mine[k] !== profile[k])) {
-      const x = await getExtras(mine.id).catch(() => null);
+    const moved = !!mine && (["position", "positionDetail", "secondPosition"] as const).some(k => mine[k] !== profile[k]);
+    if (career && JSON.stringify(career) !== JSON.stringify(parts?.career ?? []))
+      await saveExtras(profile.id, { ...(parts ?? emptyExtras()), career, ...(moved ? { positions: [] } : {}), updatedAt: now });
+    else if (mine && moved) {
+      const x = parts ?? await getExtras(mine.id).catch(() => null);
       if (x?.positions.length) await saveExtras(mine.id, { ...x, positions: [], updatedAt: now }).catch(() => {});
     }
     if (!mine) await alertOwner("player", profile.id, request.url);
