@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T10:58:56.240Z",
+ "generatedAt": "2027-01-01T22:29:38.964Z",
  "season": 33,
  "seasons": [
   33,
@@ -76,7 +76,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "02837c2290d9e478346dfec98632f2b2219703b25422cafed233b2b70b45e579"
+     "sha256": "b0a51554168d7ae12f81c486ad8a19d0a4e224cd9927aa35fdc8624037e0cb30"
     }
    ]
   },
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "5a1ddd982438a3a936b7ee494db05a3ebf30e2aeaf607f1547ac938c2158a12b"
+     "sha256": "d10217bd56ffce2e0af83a799eb450e99d333ad793f7e12f2d6260e81a8c8c64"
     }
    ]
   },
@@ -167,7 +167,7 @@
    "matches": 729,
    "finished": 364,
    "teams": 69,
-   "players": 2237,
+   "players": 2236,
    "checks": [
     {
      "name": "Every finished match has a score",
@@ -182,7 +182,7 @@
     {
      "name": "Player appearances never exceed team games",
      "ok": true,
-     "detail": "2220 players"
+     "detail": "2219 players"
     },
     {
      "name": "Implausible or missing heights shown as unknown",
@@ -214,7 +214,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "491d9484ca6ce498ecdeb94b8f3679191ebfa026136951442a42a4455557332d"
+     "sha256": "4548d46320d401f53c4f138ce78e7c37fbc4b46cbcf58d13ced98779ad062494"
     }
    ]
   },
@@ -278,7 +278,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "f401dfc3ea6c1971ee116c2e0ff8d425cea66bd70063e85c307b5dcb9fa171e5"
+     "sha256": "7944918f4e8ebb7c4fe5485092c6e177a9cd7db043b70c486cdef791f51b258f"
     }
    ]
   },
@@ -342,7 +342,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "5cd576c544df8ea53a4f933ba196efdfaadaaadeede309c344cdcd6b9c9343e4"
+     "sha256": "1e795aa79ed7a0053a85b7bdf817ec25f869e474a697fa6c943d96e037f175d6"
     }
    ]
   },
@@ -359,7 +359,7 @@
    "matches": 71,
    "finished": 59,
    "teams": 80,
-   "players": 2426,
+   "players": 2425,
    "checks": [
     {
      "name": "Every finished match has a score",
@@ -374,7 +374,7 @@
     {
      "name": "Player appearances never exceed team games",
      "ok": true,
-     "detail": "2402 players"
+     "detail": "2401 players"
     },
     {
      "name": "Implausible or missing heights shown as unknown",
@@ -406,7 +406,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "a85e0ec88bcac4a587e0f1a018121b0845ab7196b698a59ed41a77e2646bb319"
+     "sha256": "d56c0621478951c3910445a8024de665b75abbc45ca78dfd1171c056529e7839"
     }
    ]
   },
@@ -480,7 +480,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "43c5c3310e4afee194fcb50c2dffe01cf1c58eba68e7a3066db3fbc85792da81"
+     "sha256": "87fbb6b6d617e924649dfc9ac7fa17c922382216ddabd7e0fd83ea615fb4008b"
     }
    ]
   },
@@ -544,7 +544,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "f39b1d91f87d25539954dc9e25e8eda828d302d91d8c63eac002875ed75f5387"
+     "sha256": "e55b3d283767bf9354b718ee8ab637cc53d3734c277f93f87ab4fd3f3ff809fb"
     }
    ]
   },
@@ -608,7 +608,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "af1364529ed4192ae8935320f112cb88062f3c7dddc454f3c25ea2dee9f39113"
+     "sha256": "b9b56155baa400d206dfe8332faf953517e8aad4e31b86dddf27f32a52e9f730"
     }
    ]
   },
@@ -672,7 +672,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "8ce0f2a4bc5c848b15d4008ab22716a3999917bcaae333996e61404cda8ba3fe"
+     "sha256": "e5370a0ae062cdebe4239c7efac0dbff3cd32090d0a6a90d06f492c0599fc93f"
     }
    ]
   },
@@ -736,7 +736,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "fc5edae2fc99ee39dac8e81caa6243e3e50203882edf0cd1c3d15d0d251080bd"
+     "sha256": "b4e96dccab38fe76b640b0478578e985a038d4302359c4a701c7f49710fd081d"
     }
    ]
   },
@@ -800,7 +800,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "042e0e8a106f18d4e746f0bcfa64018545bfdd10580e4ce01a274de786caafac"
+     "sha256": "f5201da4e1f4dcf423a3566645fd9e98c8bef18bfc7cb7325a4618331e751a53"
     }
    ]
   }
